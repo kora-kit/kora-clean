@@ -1,6 +1,6 @@
 # Brick Clean — easy wins
 
-Status: draft for owner review. Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation, a format specification and published papers listed under Sources. No other app was operated or inspected, and no algorithm was taken from another implementation.
+Status: draft; the owner accepted every recommended answer to its open questions on 2026-12-09 (see Decisions). Awaiting final approval. Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation, a format specification and published papers listed under Sources. No other app was operated or inspected, and no algorithm was taken from another implementation.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -57,13 +57,13 @@ Out of scope: recognising faces, people, objects, text or scenes; judging aesthe
 
 1. Two items are identical when their media kind matches and the bytes of every part are equal (R10). For a single-part item, that is the whole file.
 2. Candidates are items on the device with a known byte size that is shared by at least one other candidate. Items not on the device are excluded (R8).
-3. For each candidate, the app computes a content hash over all bytes of each part, read sequentially in bounded chunks without holding the file in memory. Items whose hashes are equal are then confirmed equal byte for byte before they are grouped, so a hash collision can never produce a wrong group.
+3. For each candidate, the platform adapter streams the bytes of each part to the engine in order, in chunks of at most 1 MiB, and the engine computes a content hash over them without holding the file in memory. A chunk out of order or past the size reported for the part ends that item's hashing as undecodable. Items whose hashes are equal are then confirmed equal byte for byte before they are grouped, so a hash collision can never produce a wrong group.
 4. Suggestion: keep the member with the earliest capture time; ties keep the one first added to the library; the rest are suggested remove.
 5. A file that changes during hashing (size or modification time differs before and after) is recorded as skipped and hashed again in a later scan.
 
 ### B4. Look-alike series
 
-1. Two photos are look-alike when they were captured within a time window of each other (proposal: 120 seconds) and the distance between their gradient fingerprints is within a tolerance (proposal: 10 of 64 bits). A series is a group of photos connected by look-alike pairs, limited to 50 members; a larger connected set is split at its largest time gaps.
+1. Two photos are look-alike when they were captured within 120 seconds of each other and their gradient fingerprints differ in at most 10 of 64 bits. A series is a group of photos connected by look-alike pairs, limited to 50 members; a larger connected set is split at its largest time gaps.
 2. A gradient fingerprint is computed from the system preview reduced to a small grey grid, recording for each cell whether brightness rises or falls toward its neighbour. It MUST be stable under re-encoding at a lower quality and under resizing, and MUST differ for unrelated images (acceptance checks 1 and 2).
 3. Look-alike is a suggestion only (R10). A series is never pre-marked: its suggestion is shown, and decisions are recorded only when the user accepts it.
 4. Suggestion: keep the sharpest member by the B6 score; ties keep the earliest. Others are suggested remove. The user can keep any number of members.
@@ -72,13 +72,13 @@ Out of scope: recognising faces, people, objects, text or scenes; judging aesthe
 
 ### B5. Screen captures
 
-1. An item is a screen capture when the platform marks it as one. On iOS the platform marks screenshot photos. On Android, where no such mark exists, an item is a screen capture when it sits in the platform's standard screenshots folder; this test reads the folder name only for the test and never stores it.
+1. An item is a screen capture when the platform marks it as a still screen capture; screen recordings are not included and appear in the large-videos list when large enough. On iOS the platform marks screenshot photos. On Android, where no such mark exists, an item is a screen capture when it sits in the platform's standard screenshots folder; this test reads the folder name only for the test and never stores it.
 2. The list is ordered oldest first. It is a single-item list reviewed in the deck; nothing is pre-marked.
 3. The list does not need a scan; it is computed from metadata.
 
 ### B6. Soft shots
 
-1. A soft shot is a photo whose sharpness score is below a threshold (proposal: the lowest 5% of the user's own photos, and never above a fixed ceiling chosen by the owner). The score is a focus measure computed on the system preview: the variance of a second-derivative response over the grey image, normalised for preview size.
+1. A soft shot is a photo whose sharpness score is among the lowest 5% of the user's scanned photos and is also below half the median score of those photos, so a library of uniformly sharp photos yields few or none. The score is a focus measure computed on the system preview: the variance of a second-derivative response over the grey image, normalised for preview size.
 2. The score MUST be monotone with blur: a generated image blurred by increasing amounts gets a non-increasing score (acceptance check 4).
 3. Screen captures, videos and images with very little texture (almost uniform previews) are excluded, because the score is not meaningful for them.
 4. The list is ordered softest first and reviewed in the deck; nothing is pre-marked.
@@ -115,7 +115,7 @@ A compound item is one thing in the user's eyes but several resources in the lib
 
 ### B9. Large videos
 
-1. A large video is a video whose known size is at or above a threshold (proposal: 100 MB), ordered largest first. Videos of unknown size are listed after them, labelled "size unknown".
+1. A large video is a video whose known size is 100 MB or more, ordered largest first. Videos of unknown size are listed after them, labelled "size unknown".
 2. The list is a single-item list reviewed in the deck; nothing is pre-marked.
 3. The list does not need a scan; it is computed from metadata.
 
@@ -124,7 +124,7 @@ A compound item is one thing in the user's eyes but several resources in the lib
 | Command | Input | Output | Failures |
 | --- | --- | --- | --- |
 | `clean.scan.start` | kinds | scan id, candidate count, progress stream of finished and total counts per kind | locked, no access, scan already running |
-| `clean.scan.submit` | scan, item, preview pixels (grey or colour, at most 256 px) or a local file reference for hashing | accepted | unknown scan, scan cancelled, undecodable (recorded, not fatal), too large |
+| `clean.scan.submit` | scan, item, and either preview pixels (grey or colour, at most 256 px) or the next chunk of one part of an original (at most 1 MiB, with its offset and whether it is the last) | accepted | unknown scan, scan cancelled, undecodable (recorded, not fatal), too large |
 | `clean.scan.cancel` | scan | stopped, finished count | unknown scan |
 | `clean.group.list` | list kind | groups with members and suggestion, or single items in list order, and the count not yet scanned | locked, scan not run |
 
@@ -146,12 +146,14 @@ Run on generated fixture images and a fake library adapter, never on photos from
 8. R11: cancelling a scan halfway and starting it again submits only the unfinished half; the final groups equal those of an uninterrupted scan; the same after an engine restart.
 9. Bounded work: during a scan of 50,000 fixture items, the number of items in flight never exceeds the configured bound.
 
-## 8. Open questions
+## 8. Decisions
 
-1. Proposed defaults to confirm: look-alike window 120 seconds, distance 10 of 64 bits, series limit 50, large-video threshold 100 MB, soft-shot threshold lowest 5% with an owner-set ceiling.
-2. Should the screen-capture list include screen recordings where the platform marks them?
-3. Bursts as one decision (as specified) or frame by frame?
-4. On iOS, identical copies need the original bytes, which have no public file path (see `brick-clean-mvp.md` open question 3). If hashing on iOS is not approved, should the identical-copies list be offered on Android only, or fall back to equal size plus equal gradient fingerprint labelled "probably identical"?
+The owner accepted the recommended answers on 2026-12-09.
+
+1. Defaults: look-alike window 120 seconds, distance at most 10 of 64 bits, series limit 50, large video 100 MB or more, soft shots as in B6.1.
+2. Screen recordings are not in the screen-capture list (B5.1).
+3. A burst is one decision (B7.3).
+4. Identical copies are offered on both platforms. On iOS the adapter streams the bytes as in B3.3, or uses a private temporary copy deleted right after hashing (`brick-clean-mvp.md` Decisions 3).
 
 ## 9. Sources
 

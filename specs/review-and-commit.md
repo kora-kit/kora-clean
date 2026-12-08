@@ -1,6 +1,6 @@
 # Brick Clean — review and commit
 
-Status: draft for owner review. Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation listed under Sources. No other app was operated or inspected.
+Status: draft; the owner accepted every recommended answer to its open questions on 2026-12-09 (see Decisions). Awaiting final approval. Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation listed under Sources. No other app was operated or inspected.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -84,7 +84,7 @@ Out of scope: how suggestion lists are built (`easy-wins.md`), access states (`l
 1. Preparing a batch takes the tray as it is now and freezes it: every item in it is locked until the batch is settled.
 2. A batch contains only items whose current decision is remove (R1). An empty tray returns "empty tray".
 3. Only one batch per session may be pending. Preparing another returns "batch already pending".
-4. On a platform version without a system trash request, prepare returns "removal not supported" (`brick-clean-mvp.md` B1.2).
+4. Every supported platform version offers a system trash request (`brick-clean-mvp.md` B1.2).
 5. Preparing changes nothing in the library (R2). Only after prepare returns does the app hand the batch's ids to the system.
 6. If the platform limits how many items one system request may hold, the app splits the batch into consecutive requests of at most that many items, each with its own system confirmation, and settles the batch once all have returned. The user is told how many confirmations to expect before the first one.
 
@@ -123,7 +123,7 @@ After the system returns, the platform adapter reports which of the batch's ids 
 | `clean.session.resume` | session | position, next items | not found, closed |
 | `clean.decision.record` | session, item, keep or remove or skip | next items, tray count, tray known size, tray unknown-size count | session closed, unknown item, item unavailable, item locked in a pending batch |
 | `clean.decision.undo` | session | restored item, its restored decision, restored position | nothing to undo |
-| `clean.batch.prepare` | session | batch id, item ids in order, count, known size, number of system requests needed | empty tray, batch already pending, removal not supported |
+| `clean.batch.prepare` | session | batch id, item ids in order, count, known size, number of system requests needed | empty tray, batch already pending |
 | `clean.batch.settle` | batch, ids now gone or trashed, outcome kind | per-item results, space freed, dropped items with reasons, updated statistics | unknown batch, already settled |
 | `clean.stats.read` | none | totals and per-session figures | none |
 
@@ -143,11 +143,13 @@ Session, decision, batch and batch item, as listed in `brick-clean-mvp.md` secti
 8. A decision on an item in a pending batch is refused, and accepted again after the batch settles.
 9. A batch larger than the fake's per-request limit is split into the expected number of requests and settled once.
 
-## 8. Open questions
+## 8. Decisions
 
-1. When a session ends with skipped items, should a later session of the same queue show them first, last, or in their normal order?
-2. Should the tray be per session (as specified) or one tray across all open sessions?
-3. Is undo history kept after the app restarts (as specified, since decisions are stored), or cleared on restart?
+The owner accepted the recommended answers on 2026-12-09.
+
+1. Skipped items return in a later session of the same queue in their normal queue order.
+2. The tray belongs to one session, as specified in B4.
+3. Decisions and undo history are stored, so undo works after the app restarts, within the limits of B3.
 
 ## 9. Sources
 

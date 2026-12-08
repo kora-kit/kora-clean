@@ -1,6 +1,6 @@
 # Brick Clean MVP — behavioural specification
 
-Status: draft for owner review. Written with the `brick-clean-room-spec` skill. This document describes behaviour only. It contains no code, no algorithm taken from another implementation, and no wording, artwork or names from another product. No other photo-cleaning or library-review app was installed, operated, searched for or inspected to write it. Sources are platform developer documentation, store policy pages and published papers; see Sources.
+Status: draft; the owner accepted every recommended answer to its open questions on 2026-12-09 (see Decisions). Awaiting final approval. Written with the `brick-clean-room-spec` skill. This document describes behaviour only. It contains no code, no algorithm taken from another implementation, and no wording, artwork or names from another product. No other photo-cleaning or library-review app was installed, operated, searched for or inspected to write it. Sources are platform developer documentation, store policy pages and published papers; see Sources.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -105,7 +105,7 @@ Detailed behaviour is in the companion specs. The relations below are the contra
 ### B1. Platform floor
 
 1. Review, undo, tray and statistics MUST work on every supported OS version.
-2. Removal requires a system trash request with its own confirmation. On Android this exists from Android 11. On an older Android version the commit MUST return the typed failure "removal not supported on this version" and the screen MUST say so; it MUST NOT fall back to a permanent delete.
+2. Removal requires a system trash request with its own confirmation. The minimum Android version is Android 11, the first that offers it. The app MUST NOT fall back to a permanent delete.
 3. The app MUST NOT request the Android permission that lets an app skip the system confirmation for media changes.
 
 ### B2. Unlock
@@ -136,10 +136,10 @@ Names follow `clean.<noun>.<verb>`. Inputs and outputs are described, not typed.
 | `clean.session.resume` | session | position and the next items | not found, closed |
 | `clean.decision.record` | session, item, keep or remove or skip | next items, tray count and tray size | session closed, unknown item, item unavailable, item locked in a pending batch |
 | `clean.decision.undo` | session | the restored item, its previous decision and position | nothing to undo |
-| `clean.batch.prepare` | session | batch id, item ids to hand to the system, item count and known size | empty tray, batch already pending, removal not supported |
+| `clean.batch.prepare` | session | batch id, item ids to hand to the system, item count and known size | empty tray, batch already pending |
 | `clean.batch.settle` | batch, ids the system reports removed or the ids the library still holds, outcome kind | items removed, space freed, items dropped with reasons, updated statistics | unknown batch, already settled |
 | `clean.scan.start` | kinds of list | scan id and a progress stream | locked, no access, scan already running |
-| `clean.scan.submit` | scan, item, thumbnail pixels or a local file reference | accepted | unknown scan, scan cancelled, undecodable (recorded against the item, not fatal), too large |
+| `clean.scan.submit` | scan, item, and either preview pixels or the next chunk of one part of an original with its offset and whether it is the last | accepted | unknown scan, scan cancelled, undecodable (recorded against the item, not fatal), too large |
 | `clean.scan.cancel` | scan | stopped, with the count of finished items | unknown scan |
 | `clean.group.list` | list kind | groups or items, each with its suggestion | locked, scan not run |
 | `clean.stats.read` | none | totals and per-session figures | none |
@@ -178,20 +178,22 @@ Each is a relation, checked through a fake library adapter on generated fixture 
 | R10 | Items in an identical group have equal bytes; two files differing in one byte are never in the same identical group; look-alike groups are never pre-marked without the user accepting a suggestion. |
 | R11 | Cancelling a scan midway and starting it again submits only items without a finished fingerprint; a restart of the engine between the two gives the same result. |
 | Similarity | A fixture image, its re-encoded copy at lower quality and its resized copy fall in one look-alike group; unrelated generated images do not. |
-| Scale | A synthetic sync of 50,000 items in pages completes; peak memory during it is within 25% of peak memory during a 5,000-item sync with the same page size, and below the ceiling the owner sets (open question 4). |
+| Scale | A synthetic sync of 50,000 items in pages completes; peak memory during it is within 25% of peak memory during a 5,000-item sync with the same page size, and peak memory above idle stays below 64 MB on the reference device. |
 
-## 9. Open questions
+## 9. Decisions
 
-1. Minimum Android version: support Android 8 to 10 for review only, with commit refused (B1.2), or set the minimum to Android 11?
-2. Hashing input on Android: the plan passes a local file path to Rust, but rule 61 says never follow a path outside the app's own storage, and library files are outside it. Accept a path the platform adapter obtained from the system library as an exception, or have the adapter stream bytes to Rust in bounded chunks instead?
-3. Hashing input on iOS: library items have no public file path. Accept writing the locally available original into the app's private temporary storage for hashing and deleting it immediately after, or hash only on Android and use the gradient fingerprint for identical copies on iOS?
-4. Memory ceiling for the 50,000-item sync on a reference device (proposal: 64 MB above idle).
-5. Byte sizes on iOS are not exposed by a documented API without reading the data. Accept "size unknown" for those items until a scan has read them, with space figures shown as "at least"?
-6. Suggestion lists without the unlock: show the item count of each list as a preview, or show nothing until unlocked?
-7. Bursts: one decision for the whole burst in the MVP (as R9 implies), or let the user keep one frame and remove the rest, which would make burst members separate items?
-8. Screen recordings: include them in the screen-capture list where the platform marks them, or leave them to the large-videos list?
-9. Defaults for tolerances in `easy-wins.md`: the look-alike time window, the look-alike distance, the large-video threshold and the soft-shot threshold.
-10. Google Play: confirm the broad-access declaration as a library manager, with partial access as the fallback, before M2.
+The owner accepted the recommended answer to each open question on 2026-12-09.
+
+1. Minimum Android version: Android 11. Earlier versions are not supported (B1.2).
+2. Hashing input: the platform adapter streams an original's bytes to the engine in ordered chunks of at most 1 MiB. No path outside the app's own storage is passed to or opened by the engine, so rule 61 holds without an exception.
+3. iOS hashing: the adapter streams the locally available bytes of each part the same way. If the platform cannot stream a part, the adapter MAY write it to the app's private temporary storage, stream it from there, and MUST delete the copy as soon as hashing ends or fails, including on cancel and on the next launch after a crash.
+4. Memory ceiling for the 50,000-item sync: 64 MB above idle on the reference device.
+5. Byte sizes the platform does not report are "unknown" until a scan has read the item. Space figures that include such items are shown as "at least" the known sum.
+6. Suggestion lists without the unlock show what each list is and how to unlock, and no counts or results (B2.1).
+7. A burst is one decision in the MVP (R9).
+8. Screen recordings are not in the screen-capture list; large ones appear in the large-videos list.
+9. Tolerance defaults are as proposed in `easy-wins.md`: look-alike window 120 seconds, distance at most 10 of 64 bits, series limit 50, large video 100 MB or more, soft shots as defined in `easy-wins.md` B6.
+10. Google Play: the app submits the broad-access declaration as a library manager, and partial access remains the working fallback.
 
 ## 10. Sources
 

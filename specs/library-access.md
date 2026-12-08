@@ -1,6 +1,6 @@
 # Brick Clean — library access
 
-Status: draft for owner review. Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation and store policy pages listed under Sources. No other app was operated or inspected.
+Status: draft; the owner accepted every recommended answer to its open questions on 2026-12-09 (see Decisions). Awaiting final approval. Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation and store policy pages listed under Sources. No other app was operated or inspected.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -128,10 +128,12 @@ The asset record in `brick-clean-mvp.md` section 7 holds availability and the la
 5. A page with a duplicate id, a negative size, or 1,001 items is refused whole and leaves the store unchanged.
 6. For items the fake marks as not on the device, the fake records no request with network allowed and no content hash is computed (R8).
 
-## 8. Open questions
+## 8. Decisions
 
-1. When access expires on Android for previously selected items, should the app show a banner inviting re-selection, or only drop the items silently with the tray notice?
-2. Should restricted access (device policy) be distinguished in the UI from denied, or share one screen with different wording?
+The owner accepted the recommended answers on 2026-12-09.
+
+1. When Android access to previously selected items expires, the items become unavailable with the tray notice of B4.2, and the home screen shows the partial-access banner inviting the user to change the selection (W2).
+2. Denied and restricted access share one screen with different wording; only denied offers to ask again or open settings.
 
 ## 9. Sources
 
