@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appTitle": "Brick Clean",
+  "homeTitle": "Brick Clean",
+  "homeReadyTitle": "Nothing to review yet",
+  "homeReadyMessage": "Your decisions will be stored encrypted on this device. Reviewing your photos and videos is not available in this version.",
+  "homeRetry": "Try again",
+  "homeFailureLocked": "Your review data could not be unlocked on this device.",
+  "homeFailureNewerData": "This data was saved by a newer version of Brick Clean. Update the app to open it.",
+  "homeFailureUnexpected": "Something went wrong ({code}).",
+  "@homeFailureUnexpected": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  }
+}
