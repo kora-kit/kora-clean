@@ -1,6 +1,6 @@
 # Brick Clean — easy wins
 
-Status: draft; the owner accepted every recommended answer to its open questions on 2026-12-09 (see Decisions). Awaiting final approval. Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation, a format specification and published papers listed under Sources. No other app was operated or inspected, and no algorithm was taken from another implementation.
+Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation, a format specification and published papers listed under Sources. No other app was operated or inspected, and no algorithm was taken from another implementation.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 

@@ -1,6 +1,6 @@
 # Brick Clean MVP — behavioural specification
 
-Status: draft; the owner accepted every recommended answer to its open questions on 2026-12-09 (see Decisions). Awaiting final approval. Written with the `brick-clean-room-spec` skill. This document describes behaviour only. It contains no code, no algorithm taken from another implementation, and no wording, artwork or names from another product. No other photo-cleaning or library-review app was installed, operated, searched for or inspected to write it. Sources are platform developer documentation, store policy pages and published papers; see Sources.
+Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Written with the `brick-clean-room-spec` skill. This document describes behaviour only. It contains no code, no algorithm taken from another implementation, and no wording, artwork or names from another product. No other photo-cleaning or library-review app was installed, operated, searched for or inspected to write it. Sources are platform developer documentation, store policy pages and published papers; see Sources.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
