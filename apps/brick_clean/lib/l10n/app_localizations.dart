@@ -106,41 +106,137 @@ abstract class AppLocalizations {
   /// **'Brick Clean'**
   String get homeTitle;
 
-  /// No description provided for @homeReadyTitle.
+  /// No description provided for @accessExplainerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Nothing to review yet'**
-  String get homeReadyTitle;
+  /// **'Your photos stay where they are'**
+  String get accessExplainerTitle;
 
-  /// No description provided for @homeReadyMessage.
+  /// No description provided for @accessExplainerMessage.
   ///
   /// In en, this message translates to:
-  /// **'Your decisions will be stored encrypted on this device. Reviewing your photos and videos is not available in this version.'**
-  String get homeReadyMessage;
+  /// **'Brick Clean reads the list of your photos and videos and small previews, on this device only. It never uploads anything, and nothing is removed unless you confirm it in the system\'s own dialog.'**
+  String get accessExplainerMessage;
 
-  /// No description provided for @homeRetry.
+  /// No description provided for @accessContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get accessContinue;
+
+  /// No description provided for @accessDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brick Clean can\'t see your photos'**
+  String get accessDeniedTitle;
+
+  /// No description provided for @accessDeniedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Without access there is nothing to review. You can allow access in Settings at any time; your past decisions are kept.'**
+  String get accessDeniedMessage;
+
+  /// No description provided for @accessOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get accessOpenSettings;
+
+  /// No description provided for @accessAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask again'**
+  String get accessAskAgain;
+
+  /// No description provided for @accessRestrictedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access is turned off on this device'**
+  String get accessRestrictedTitle;
+
+  /// No description provided for @accessRestrictedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A device setting, such as parental controls, prevents access to photos. Only the person who manages this device can change it.'**
+  String get accessRestrictedMessage;
+
+  /// No description provided for @accessPartialMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Brick Clean sees only the photos and videos you selected.'**
+  String get accessPartialMessage;
+
+  /// No description provided for @accessChangeSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Change selection'**
+  String get accessChangeSelection;
+
+  /// No description provided for @libraryPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No photos} =1{1 photo} other{{count} photos}}'**
+  String libraryPhotos(int count);
+
+  /// No description provided for @libraryVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No videos} =1{1 video} other{{count} videos}}'**
+  String libraryVideos(int count);
+
+  /// No description provided for @libraryReviewLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewing these one by one is not available in this version yet.'**
+  String get libraryReviewLater;
+
+  /// No description provided for @libraryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos or videos found'**
+  String get libraryEmptyTitle;
+
+  /// No description provided for @libraryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'When you take photos or share more of your library, they will appear here.'**
+  String get libraryEmptyMessage;
+
+  /// No description provided for @libraryRetry.
   ///
   /// In en, this message translates to:
   /// **'Try again'**
-  String get homeRetry;
+  String get libraryRetry;
 
-  /// No description provided for @homeFailureLocked.
+  /// No description provided for @libraryFailureLocked.
   ///
   /// In en, this message translates to:
   /// **'Your review data could not be unlocked on this device.'**
-  String get homeFailureLocked;
+  String get libraryFailureLocked;
 
-  /// No description provided for @homeFailureNewerData.
+  /// No description provided for @libraryFailureNewerData.
   ///
   /// In en, this message translates to:
   /// **'This data was saved by a newer version of Brick Clean. Update the app to open it.'**
-  String get homeFailureNewerData;
+  String get libraryFailureNewerData;
 
-  /// No description provided for @homeFailureUnexpected.
+  /// No description provided for @libraryFailureInvalidPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your library could not be read completely. Try again.'**
+  String get libraryFailureInvalidPage;
+
+  /// No description provided for @libraryFailureStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Your library changed while it was being read. Try again.'**
+  String get libraryFailureStale;
+
+  /// No description provided for @libraryFailureUnexpected.
   ///
   /// In en, this message translates to:
   /// **'Something went wrong ({code}).'**
-  String homeFailureUnexpected(String code);
+  String libraryFailureUnexpected(String code);
 }
 
 class _AppLocalizationsDelegate

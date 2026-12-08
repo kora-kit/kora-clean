@@ -2,13 +2,39 @@
   "@@locale": "en",
   "appTitle": "Brick Clean",
   "homeTitle": "Brick Clean",
-  "homeReadyTitle": "Nothing to review yet",
-  "homeReadyMessage": "Your decisions will be stored encrypted on this device. Reviewing your photos and videos is not available in this version.",
-  "homeRetry": "Try again",
-  "homeFailureLocked": "Your review data could not be unlocked on this device.",
-  "homeFailureNewerData": "This data was saved by a newer version of Brick Clean. Update the app to open it.",
-  "homeFailureUnexpected": "Something went wrong ({code}).",
-  "@homeFailureUnexpected": {
+  "accessExplainerTitle": "Your photos stay where they are",
+  "accessExplainerMessage": "Brick Clean reads the list of your photos and videos and small previews, on this device only. It never uploads anything, and nothing is removed unless you confirm it in the system's own dialog.",
+  "accessContinue": "Continue",
+  "accessDeniedTitle": "Brick Clean can't see your photos",
+  "accessDeniedMessage": "Without access there is nothing to review. You can allow access in Settings at any time; your past decisions are kept.",
+  "accessOpenSettings": "Open Settings",
+  "accessAskAgain": "Ask again",
+  "accessRestrictedTitle": "Photo access is turned off on this device",
+  "accessRestrictedMessage": "A device setting, such as parental controls, prevents access to photos. Only the person who manages this device can change it.",
+  "accessPartialMessage": "Brick Clean sees only the photos and videos you selected.",
+  "accessChangeSelection": "Change selection",
+  "libraryPhotos": "{count, plural, =0{No photos} =1{1 photo} other{{count} photos}}",
+  "@libraryPhotos": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "libraryVideos": "{count, plural, =0{No videos} =1{1 video} other{{count} videos}}",
+  "@libraryVideos": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "libraryReviewLater": "Reviewing these one by one is not available in this version yet.",
+  "libraryEmptyTitle": "No photos or videos found",
+  "libraryEmptyMessage": "When you take photos or share more of your library, they will appear here.",
+  "libraryRetry": "Try again",
+  "libraryFailureLocked": "Your review data could not be unlocked on this device.",
+  "libraryFailureNewerData": "This data was saved by a newer version of Brick Clean. Update the app to open it.",
+  "libraryFailureInvalidPage": "Your library could not be read completely. Try again.",
+  "libraryFailureStale": "Your library changed while it was being read. Try again.",
+  "libraryFailureUnexpected": "Something went wrong ({code}).",
+  "@libraryFailureUnexpected": {
     "placeholders": {
       "code": { "type": "String" }
     }

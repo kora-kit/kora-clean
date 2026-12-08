@@ -1,4 +1,4 @@
-import 'package:brick_clean/features/home/presentation/home_screen.dart';
+import 'package:brick_clean/features/library_access/presentation/library_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -13,7 +13,7 @@ GoRouter appRouter(Ref ref) => GoRouter(
   routes: [
     GoRoute(
       path: AppRoutes.home,
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => const LibraryScreen(),
     ),
   ],
 );

@@ -124,10 +124,12 @@ MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. When you depart from a S
 | Path | What it holds |
 | --- | --- |
 | `specs/` | The clean-room behavioural specs: `brick-clean-mvp.md` (relations R1 to R11, commands, data proposal) and its companions. Implementation follows them; change the spec first when behaviour changes |
+| `crates/brick-clean-domain/src/commands/` | Domain commands (`clean.<noun>.<verb>`) and their `register` function |
 | `crates/brick-clean-domain/src/api/` | The bridge root: `CleanEngine` (opaque), DTOs and `CleanFailure` |
+| `crates/brick-clean-domain/migrations/clean/` | Human-locked schema: numbered SQL and `schema.lock` |
 | `crates/brick-clean-domain/src/frb_generated.rs`, `apps/brick_clean/lib/src/rust/` | Generated bindings. Committed, never hand-edited |
 | `apps/brick_clean/lib/app/` | App wiring: `BrickCleanApp`, `AppRoutes` and router, `Result`, engine and key providers |
-| `apps/brick_clean/lib/features/<feature>/` | Feature slices: `domain`, `data`, `presentation`. `home` is the reference slice |
+| `apps/brick_clean/lib/features/<feature>/` | Feature slices: `domain`, `data`, `presentation`. `library_access` is the reference slice; platform plugins live only in its `data/` adapters |
 | `apps/brick_clean/lib/l10n/app_en.arb` | Every user-facing string |
 | `apps/brick_clean/rust_builder/` | Build glue from `flutter_rust_bridge` (cargokit). Do not edit |
 | `apps/brick_clean/test/` | Widget tests against in-memory repositories |
@@ -141,7 +143,7 @@ Clean-room boundary for this repository:
 
 Schema lock for this repository:
 
-- The `clean` namespace has no migrations yet. The data proposal in `specs/brick-clean-mvp.md` section 7 waits for the owner, who adds each numbered migration under `crates/brick-clean-domain/migrations/clean/` and its `schema.lock` line. Agents never edit either.
+- Committed migrations under `crates/brick-clean-domain/migrations/clean/` and their `schema.lock` lines are never edited. A schema change is a new numbered migration, and it needs the owner's approval before it is written. Migration 1 (library) was written with the owner's go-ahead on 2026-12-09.
 - `unsafe_code` is `deny` in this workspace and allowed only for the generated `frb_generated` module.
 
 Privacy for this repository:

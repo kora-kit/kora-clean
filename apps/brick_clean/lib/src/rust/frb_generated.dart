@@ -4,6 +4,7 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api/engine.dart';
+import 'api/library.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -67,7 +68,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 333957621;
+  int get rustContentHash => 1505809256;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -87,9 +88,18 @@ abstract class RustLibApi extends BaseApi {
     required CleanEngine that,
   });
 
+  Future<CleanLibraryStatus> crateApiEngineCleanEngineLibraryStatus({
+    required CleanEngine that,
+  });
+
   Future<CleanEngine> crateApiEngineCleanEngineOpen({
     required String databasePath,
     required List<int> key,
+  });
+
+  Future<CleanSyncCounts> crateApiEngineCleanEngineSyncLibraryPage({
+    required CleanEngine that,
+    required CleanSyncPage page,
   });
 
   RustArcIncrementStrongCountFnType
@@ -177,6 +187,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<CleanLibraryStatus> crateApiEngineCleanEngineLibraryStatus({
+    required CleanEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 3,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_library_status,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineLibraryStatusConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineLibraryStatusConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_library_status",
+        argNames: ["that"],
+      );
+
+  @override
   Future<CleanEngine> crateApiEngineCleanEngineOpen({
     required String databasePath,
     required List<int> key,
@@ -190,7 +236,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 3,
+            funcId: 4,
             port: port_,
           );
         },
@@ -210,6 +256,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(
         debugName: "CleanEngine_open",
         argNames: ["databasePath", "key"],
+      );
+
+  @override
+  Future<CleanSyncCounts> crateApiEngineCleanEngineSyncLibraryPage({
+    required CleanEngine that,
+    required CleanSyncPage page,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_clean_sync_page(page, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 5,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_sync_counts,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineSyncLibraryPageConstMeta,
+        argValues: [that, page],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineSyncLibraryPageConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_sync_library_page",
+        argNames: ["that", "page"],
       );
 
   RustArcIncrementStrongCountFnType
@@ -254,6 +338,64 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  bool dco_decode_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as bool;
+  }
+
+  @protected
+  CleanSyncPage dco_decode_box_autoadd_clean_sync_page(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_clean_sync_page(raw);
+  }
+
+  @protected
+  double dco_decode_box_autoadd_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as double;
+  }
+
+  @protected
+  PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_i_64(raw);
+  }
+
+  @protected
+  CleanAccessLevel dco_decode_clean_access_level(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return CleanAccessLevel.values[raw as int];
+  }
+
+  @protected
+  CleanAssetMetadata dco_decode_clean_asset_metadata(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 12)
+      throw Exception('unexpected arr length: expect 12 but see ${arr.length}');
+    return CleanAssetMetadata(
+      platformId: dco_decode_String(arr[0]),
+      mediaKind: dco_decode_clean_media_kind(arr[1]),
+      compoundKind: dco_decode_clean_compound_kind(arr[2]),
+      partCount: dco_decode_i_64(arr[3]),
+      capturedAtMs: dco_decode_i_64(arr[4]),
+      pixelWidth: dco_decode_i_64(arr[5]),
+      pixelHeight: dco_decode_i_64(arr[6]),
+      durationSeconds: dco_decode_opt_box_autoadd_f_64(arr[7]),
+      byteSize: dco_decode_opt_box_autoadd_i_64(arr[8]),
+      onDevice: dco_decode_bool(arr[9]),
+      screenCapture: dco_decode_bool(arr[10]),
+      burstKey: dco_decode_opt_String(arr[11]),
+    );
+  }
+
+  @protected
+  CleanCompoundKind dco_decode_clean_compound_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return CleanCompoundKind.values[raw as int];
+  }
+
+  @protected
   CleanEngineInfo dco_decode_clean_engine_info(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -278,9 +420,80 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanLibraryStatus dco_decode_clean_library_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return CleanLibraryStatus(
+      generation: dco_decode_i_64(arr[0]),
+      syncComplete: dco_decode_bool(arr[1]),
+      availablePhotos: dco_decode_u_32(arr[2]),
+      availableVideos: dco_decode_u_32(arr[3]),
+    );
+  }
+
+  @protected
+  CleanMediaKind dco_decode_clean_media_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return CleanMediaKind.values[raw as int];
+  }
+
+  @protected
+  CleanSyncCounts dco_decode_clean_sync_counts(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return CleanSyncCounts(
+      added: dco_decode_u_32(arr[0]),
+      changed: dco_decode_u_32(arr[1]),
+      unavailable: dco_decode_u_32(arr[2]),
+    );
+  }
+
+  @protected
+  CleanSyncPage dco_decode_clean_sync_page(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return CleanSyncPage(
+      generation: dco_decode_i_64(arr[0]),
+      access: dco_decode_clean_access_level(arr[1]),
+      items: dco_decode_list_clean_asset_metadata(arr[2]),
+      last: dco_decode_bool(arr[3]),
+    );
+  }
+
+  @protected
+  double dco_decode_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as double;
+  }
+
+  @protected
+  int dco_decode_i_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
+  }
+
+  @protected
+  PlatformInt64 dco_decode_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeI64(raw);
+  }
+
+  @protected
   List<String> dco_decode_list_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_String).toList();
+  }
+
+  @protected
+  List<CleanAssetMetadata> dco_decode_list_clean_asset_metadata(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_clean_asset_metadata).toList();
   }
 
   @protected
@@ -293,6 +506,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Uint8List;
+  }
+
+  @protected
+  String? dco_decode_opt_String(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_String(raw);
+  }
+
+  @protected
+  double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
+  }
+
+  @protected
+  PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_i_64(raw);
   }
 
   @protected
@@ -363,6 +594,81 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  bool sse_decode_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint8() != 0;
+  }
+
+  @protected
+  CleanSyncPage sse_decode_box_autoadd_clean_sync_page(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_clean_sync_page(deserializer));
+  }
+
+  @protected
+  double sse_decode_box_autoadd_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_f_64(deserializer));
+  }
+
+  @protected
+  PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_i_64(deserializer));
+  }
+
+  @protected
+  CleanAccessLevel sse_decode_clean_access_level(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return CleanAccessLevel.values[inner];
+  }
+
+  @protected
+  CleanAssetMetadata sse_decode_clean_asset_metadata(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_platformId = sse_decode_String(deserializer);
+    var var_mediaKind = sse_decode_clean_media_kind(deserializer);
+    var var_compoundKind = sse_decode_clean_compound_kind(deserializer);
+    var var_partCount = sse_decode_i_64(deserializer);
+    var var_capturedAtMs = sse_decode_i_64(deserializer);
+    var var_pixelWidth = sse_decode_i_64(deserializer);
+    var var_pixelHeight = sse_decode_i_64(deserializer);
+    var var_durationSeconds = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_byteSize = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_onDevice = sse_decode_bool(deserializer);
+    var var_screenCapture = sse_decode_bool(deserializer);
+    var var_burstKey = sse_decode_opt_String(deserializer);
+    return CleanAssetMetadata(
+      platformId: var_platformId,
+      mediaKind: var_mediaKind,
+      compoundKind: var_compoundKind,
+      partCount: var_partCount,
+      capturedAtMs: var_capturedAtMs,
+      pixelWidth: var_pixelWidth,
+      pixelHeight: var_pixelHeight,
+      durationSeconds: var_durationSeconds,
+      byteSize: var_byteSize,
+      onDevice: var_onDevice,
+      screenCapture: var_screenCapture,
+      burstKey: var_burstKey,
+    );
+  }
+
+  @protected
+  CleanCompoundKind sse_decode_clean_compound_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return CleanCompoundKind.values[inner];
+  }
+
+  @protected
   CleanEngineInfo sse_decode_clean_engine_info(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_version = sse_decode_String(deserializer);
@@ -382,6 +688,76 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanLibraryStatus sse_decode_clean_library_status(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_generation = sse_decode_i_64(deserializer);
+    var var_syncComplete = sse_decode_bool(deserializer);
+    var var_availablePhotos = sse_decode_u_32(deserializer);
+    var var_availableVideos = sse_decode_u_32(deserializer);
+    return CleanLibraryStatus(
+      generation: var_generation,
+      syncComplete: var_syncComplete,
+      availablePhotos: var_availablePhotos,
+      availableVideos: var_availableVideos,
+    );
+  }
+
+  @protected
+  CleanMediaKind sse_decode_clean_media_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return CleanMediaKind.values[inner];
+  }
+
+  @protected
+  CleanSyncCounts sse_decode_clean_sync_counts(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_added = sse_decode_u_32(deserializer);
+    var var_changed = sse_decode_u_32(deserializer);
+    var var_unavailable = sse_decode_u_32(deserializer);
+    return CleanSyncCounts(
+      added: var_added,
+      changed: var_changed,
+      unavailable: var_unavailable,
+    );
+  }
+
+  @protected
+  CleanSyncPage sse_decode_clean_sync_page(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_generation = sse_decode_i_64(deserializer);
+    var var_access = sse_decode_clean_access_level(deserializer);
+    var var_items = sse_decode_list_clean_asset_metadata(deserializer);
+    var var_last = sse_decode_bool(deserializer);
+    return CleanSyncPage(
+      generation: var_generation,
+      access: var_access,
+      items: var_items,
+      last: var_last,
+    );
+  }
+
+  @protected
+  double sse_decode_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getFloat64();
+  }
+
+  @protected
+  int sse_decode_i_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getInt32();
+  }
+
+  @protected
+  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getPlatformInt64();
+  }
+
+  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -389,6 +765,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <String>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_String(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<CleanAssetMetadata> sse_decode_list_clean_asset_metadata(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <CleanAssetMetadata>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_clean_asset_metadata(deserializer));
     }
     return ans_;
   }
@@ -405,6 +795,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
     return deserializer.buffer.getUint8List(len_);
+  }
+
+  @protected
+  String? sse_decode_opt_String(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_String(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_f_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_i_64(deserializer));
+    } else {
+      return null;
+    }
   }
 
   @protected
@@ -428,18 +851,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   BigInt sse_decode_usize(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getBigUint64();
-  }
-
-  @protected
-  int sse_decode_i_32(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return deserializer.buffer.getInt32();
-  }
-
-  @protected
-  bool sse_decode_bool(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return deserializer.buffer.getUint8() != 0;
   }
 
   @protected
@@ -488,6 +899,74 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_bool(bool self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint8(self ? 1 : 0);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_clean_sync_page(
+    CleanSyncPage self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_clean_sync_page(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_i_64(
+    PlatformInt64 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_access_level(
+    CleanAccessLevel self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_asset_metadata(
+    CleanAssetMetadata self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.platformId, serializer);
+    sse_encode_clean_media_kind(self.mediaKind, serializer);
+    sse_encode_clean_compound_kind(self.compoundKind, serializer);
+    sse_encode_i_64(self.partCount, serializer);
+    sse_encode_i_64(self.capturedAtMs, serializer);
+    sse_encode_i_64(self.pixelWidth, serializer);
+    sse_encode_i_64(self.pixelHeight, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.durationSeconds, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.byteSize, serializer);
+    sse_encode_bool(self.onDevice, serializer);
+    sse_encode_bool(self.screenCapture, serializer);
+    sse_encode_opt_String(self.burstKey, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_compound_kind(
+    CleanCompoundKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_clean_engine_info(
     CleanEngineInfo self,
     SseSerializer serializer,
@@ -505,11 +984,85 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_clean_library_status(
+    CleanLibraryStatus self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.generation, serializer);
+    sse_encode_bool(self.syncComplete, serializer);
+    sse_encode_u_32(self.availablePhotos, serializer);
+    sse_encode_u_32(self.availableVideos, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_media_kind(
+    CleanMediaKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_sync_counts(
+    CleanSyncCounts self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.added, serializer);
+    sse_encode_u_32(self.changed, serializer);
+    sse_encode_u_32(self.unavailable, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_sync_page(
+    CleanSyncPage self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.generation, serializer);
+    sse_encode_clean_access_level(self.access, serializer);
+    sse_encode_list_clean_asset_metadata(self.items, serializer);
+    sse_encode_bool(self.last, serializer);
+  }
+
+  @protected
+  void sse_encode_f_64(double self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putFloat64(self);
+  }
+
+  @protected
+  void sse_encode_i_32(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putInt32(self);
+  }
+
+  @protected
+  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putPlatformInt64(self);
+  }
+
+  @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_String(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_clean_asset_metadata(
+    List<CleanAssetMetadata> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_clean_asset_metadata(item, serializer);
     }
   }
 
@@ -536,6 +1089,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_String(String? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_String(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_f_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_i_64(
+    PlatformInt64? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_i_64(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_u_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint32(self);
@@ -556,18 +1142,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_usize(BigInt self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putBigUint64(self);
-  }
-
-  @protected
-  void sse_encode_i_32(int self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    serializer.buffer.putInt32(self);
-  }
-
-  @protected
-  void sse_encode_bool(bool self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    serializer.buffer.putUint8(self ? 1 : 0);
   }
 }
 
@@ -595,4 +1169,13 @@ class CleanEngineImpl extends RustOpaque implements CleanEngine {
 
   Future<CleanEngineInfo> engineInfo() =>
       RustLib.instance.api.crateApiEngineCleanEngineEngineInfo(that: this);
+
+  Future<CleanLibraryStatus> libraryStatus() =>
+      RustLib.instance.api.crateApiEngineCleanEngineLibraryStatus(that: this);
+
+  Future<CleanSyncCounts> syncLibraryPage({required CleanSyncPage page}) =>
+      RustLib.instance.api.crateApiEngineCleanEngineSyncLibraryPage(
+        that: this,
+        page: page,
+      );
 }
