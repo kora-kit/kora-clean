@@ -1,12 +1,12 @@
 # Brick Clean — easy wins
 
-Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation, a format specification and published papers listed under Sources. No other app was operated or inspected, and no algorithm was taken from another implementation.
+Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Extended the same day with the owner-approved feature-audit additions (Decisions 5 to 10). Companion to `brick-clean-mvp.md`, which defines the relations R1 to R17 referenced here. Behaviour only; written from platform developer documentation, a format specification and published papers listed under Sources, and for the additions also from the owner-approved feature audit of public store listings, help pages and reviews. No other app was operated or inspected, no app is named, and no algorithm was taken from another implementation.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
 ## 1. Scope
 
-In scope: the five suggestion lists (identical copies, look-alike series, screen captures, large videos, soft shots), their definitions and tolerances, how groups and suggestions are formed, compound items, and scans that compute what the lists need.
+In scope: the suggestion lists (identical copies, look-alike series, look-alike screen captures, look-alike videos, screen captures, large videos, soft shots), their definitions and tolerances, how groups and suggestions are formed, the suggested best shot, the burst picker, protected and favourite items, compound items, and scans that compute what the lists need.
 
 Out of scope: recognising faces, people, objects, text or scenes; judging aesthetic quality; any automatic removal.
 
@@ -16,8 +16,9 @@ Out of scope: recognising faces, people, objects, text or scenes; judging aesthe
 2. Exact claims are made only when exact: "identical" means equal bytes (R10). Every other list is worded as "may be".
 3. A group suggestion always keeps at least one member (R6).
 4. Work happens on the device, in the app's own process, while the app is open. Scans can be cancelled and resume without redoing finished items (R11).
-5. Inputs are system-decoded previews of at most 256 pixels on the longer side and, for identical copies only, the bytes of originals that are on the device. Full originals are never decoded by the app.
-6. The lists need the unlock. Without it, `clean.scan.start` and `clean.group.list` return "locked".
+5. Inputs are system-decoded previews of at most 256 pixels on the longer side (for videos, previews of single frames) and, for identical copies only, the bytes of originals that are on the device. Full originals are never decoded by the app.
+6. Identical copies, screen captures and large videos are free. Look-alike series, look-alike screen captures, look-alike videos, the burst picker and soft shots need the unlock. Without it, `clean.scan.start` and `clean.group.list` return "locked" for the locked kinds only, and the free kinds work in full (R16).
+7. What the user protects, and what the system marks favourite, is never suggested remove (R12, B10).
 
 ## 3. Workflows
 
@@ -45,12 +46,13 @@ Out of scope: recognising faces, people, objects, text or scenes; judging aesthe
 2. Each list is recomputed from stored fingerprints and metadata when opened. Items synced since the last scan are listed as "not yet scanned" for kinds that need fingerprints.
 3. An item may appear in more than one list.
 4. A decision already recorded for an item is shown in every list it appears in.
+5. A protected item appears in no list and no group. A favourite item appears in no single-item list (screen captures, large videos, soft shots) and, in a group, is always suggested keep (B10).
 
 ### B2. Groups and suggestions
 
 1. A group has two or more members. A group that falls to one member (by unavailability or decisions) is closed.
 2. A suggestion marks at least one member keep (R6). This MUST hold for every group, including groups where every member is a screen capture, soft or large.
-3. Members already decided keep stay keep in the suggestion. If the user has already decided remove for every member but one, the suggestion keeps that one.
+3. Members already decided keep stay keep in the suggestion, and so do favourite members (B10). If the user has already decided remove for every member but one, the suggestion keeps that one.
 4. A suggestion is not a decision. Opening, viewing or scrolling a group records nothing.
 
 ### B3. Identical copies
@@ -66,15 +68,17 @@ Out of scope: recognising faces, people, objects, text or scenes; judging aesthe
 1. Two photos are look-alike when they were captured within 120 seconds of each other and their gradient fingerprints differ in at most 10 of 64 bits. A series is a group of photos connected by look-alike pairs, limited to 50 members; a larger connected set is split at its largest time gaps.
 2. A gradient fingerprint is computed from the system preview reduced to a small grey grid, recording for each cell whether brightness rises or falls toward its neighbour. It MUST be stable under re-encoding at a lower quality and under resizing, and MUST differ for unrelated images (acceptance checks 1 and 2).
 3. Look-alike is a suggestion only (R10). A series is never pre-marked: its suggestion is shown, and decisions are recorded only when the user accepts it.
-4. Suggestion: keep the sharpest member by the B6 score; ties keep the earliest. Others are suggested remove. The user can keep any number of members.
-5. Videos are not grouped as look-alike in the MVP.
+4. Suggestion: keep the sharpest member by the B6 score; ties keep the earliest. Others are suggested remove. The kept member is labelled as the suggested best shot, and the label says it was chosen for sharpness only. The user can keep any number of members.
+5. Videos are grouped by B11, not here.
 6. Items with no local preview are excluded and listed as "not yet scanned".
+7. Look-alike screen captures: screen captures (B5) are grouped by the same fingerprint distance, at most 10 of 64 bits, with a window of 24 hours instead of 120 seconds, and the same series limit. Their suggestion keeps the most recent member, because a later capture of the same screen usually holds the newer content; ties keep the latest added. Sharpness is not used for them. Screen captures are not mixed into photo series.
 
 ### B5. Screen captures
 
 1. An item is a screen capture when the platform marks it as a still screen capture; screen recordings are not included and appear in the large-videos list when large enough. On iOS the platform marks screenshot photos. On Android, where no such mark exists, an item is a screen capture when it sits in the platform's standard screenshots folder; this test reads the folder name only for the test and never stores it.
 2. The list is ordered oldest first. It is a single-item list reviewed in the deck; nothing is pre-marked.
 3. The list does not need a scan; it is computed from metadata.
+4. Screen recordings MAY form their own list, ordered largest first, only on a platform whose public reference documents a mark for them, read without the file name. Neither platform documents one today (`brick-clean-mvp.md` Open questions 2), so the list is not offered and recordings stay in the large-videos list.
 
 ### B6. Soft shots
 
@@ -97,9 +101,10 @@ A compound item is one thing in the user's eyes but several resources in the lib
 
 1. A compound item takes one decision, appears once in the deck, the tray and a batch, and its size is the sum of its parts' sizes (R9). If any part's size is unknown, the item's size is unknown.
 2. On Android, a raw and processed pair is two library entries with the same base name in the same folder captured within one second; the adapter reports them as one compound item. If either entry becomes unavailable, the other is shown alone.
-3. A burst is shown by its representative preview with a count of frames. Removing it removes every frame.
+3. A burst is shown by its representative preview with a count of frames. In the deck, the tray and suggestion lists it is one decision, and removing it removes every frame (R9).
 4. A still with an embedded video is a single file; it is labelled as such and its size is its file size.
 5. For identical copies, a compound item matches another only when both have the same parts and each part's bytes are equal.
+6. Burst picker (unlock): from a burst the user MAY open the picker, which shows the burst's frames as one group. The suggestion keeps the sharpest frame by the B6 score, labelled as the suggested best shot; ties keep the representative. Accepting records a decision per frame; frames decided remove join the tray as their own items and are removed in the usual batch, and the burst's remaining frames stay one item. The picker keeps at least one frame (R6). Frame ids are read from the platform when the picker opens and are opaque like any asset id.
 
 ### B8. Scans
 
@@ -118,19 +123,37 @@ A compound item is one thing in the user's eyes but several resources in the lib
 1. A large video is a video whose known size is 100 MB or more, ordered largest first. Videos of unknown size are listed after them, labelled "size unknown".
 2. The list is a single-item list reviewed in the deck; nothing is pre-marked.
 3. The list does not need a scan; it is computed from metadata.
+4. Favourite and protected videos are not listed (B1.5). M7 offers compression from this list (`review-and-commit.md` B12).
+
+### B10. Protected and favourite items
+
+1. A protected item is one the user marked with `clean.protect.set`. The mark lives in the app's store, is never written to the library, and survives syncs while the item exists. If the item becomes unavailable and returns with the same id, its mark returns with it.
+2. A favourite item is one the platform marks favourite, read at sync (`library-access.md` B2). The app never changes the platform's favourite mark.
+3. Neither is ever suggested remove, in any list or group (R12). A group whose members are all favourite or protected is not shown.
+4. Protecting an item that is in the tray returns it to undecided with a notice, because a protected item cannot be removed; to remove it the user first removes the mark.
+5. Protecting is free and works with every access state that shows the item.
+
+### B11. Look-alike videos
+
+1. Two videos are look-alike when their durations differ by at most 10% of the longer one and, for each of three sample frames taken at 10%, 50% and 90% of their durations, their gradient fingerprints (B4.2) differ in at most 10 of 64 bits. Series are formed and limited as in B4.1, without a capture-time window.
+2. Sample frames are system-decoded previews of at most 256 pixels from videos on the device. Videos not on the device are excluded and listed as "not yet scanned"; no original is fetched (R8).
+3. Suggestion: keep the member with the most pixels, then the longest, then the earliest. Others are suggested remove. As with photo series, nothing is pre-marked (R10).
+4. Compound items whose parts include a video (paired still and video, still with embedded video) are not in this list; they are photos for B4.
 
 ## 5. Commands
 
 | Command | Input | Output | Failures |
 | --- | --- | --- | --- |
-| `clean.scan.start` | kinds | scan id, candidate count, progress stream of finished and total counts per kind | locked, no access, scan already running |
-| `clean.scan.submit` | scan, item, and either preview pixels (grey or colour, at most 256 px) or the next chunk of one part of an original (at most 1 MiB, with its offset and whether it is the last) | accepted | unknown scan, scan cancelled, undecodable (recorded, not fatal), too large |
+| `clean.scan.start` | kinds (identical copies, look-alike photos, look-alike screen captures, look-alike videos, soft shots) | scan id, candidate count, progress stream of finished and total counts per kind | locked (locked kinds only), no access, scan already running |
+| `clean.scan.submit` | scan, item, and either preview pixels (grey or colour, at most 256 px, with the sample position for a video frame) or the next chunk of one part of an original (at most 1 MiB, with its offset and whether it is the last) | accepted | unknown scan, scan cancelled, undecodable (recorded, not fatal), too large |
 | `clean.scan.cancel` | scan | stopped, finished count | unknown scan |
-| `clean.group.list` | list kind | groups with members and suggestion, or single items in list order, and the count not yet scanned | locked, scan not run |
+| `clean.group.list` | list kind | groups with members, suggestion and best-shot label, or single items in list order, and the count not yet scanned | locked (locked kinds only), scan not run |
+| `clean.burst.open` | session, burst item, and the frame ids read from the platform; frame previews follow through `clean.scan.submit` as for any photo | a group of frames with its suggestion | locked, not a burst, item unavailable |
+| `clean.protect.set` | items, protected or not | count changed | unknown item |
 
 ## 6. Data (proposal, human-locked)
 
-Fingerprint, group, group member and scan, as listed in `brick-clean-mvp.md` section 7. Fingerprints are keyed by asset, kind and version, so a restart or cancel never loses or duplicates work. No preview pixels are stored.
+Fingerprint, group, group member and scan, as listed in `brick-clean-mvp.md` section 7, and the protect mark and favourite flag added there. Fingerprints are keyed by asset, kind and version, so a restart or cancel never loses or duplicates work; look-alike videos add one fingerprint kind per sample position. Burst frames chosen in the picker are recorded as asset records of their own, with the burst key, so they can be decided and batched (proposal, human-locked). No preview pixels are stored.
 
 ## 7. Acceptance checks
 
@@ -145,6 +168,12 @@ Run on generated fixture images and a fake library adapter, never on photos from
 7. R9: a fixture paired still and video, a burst of five, and a raw and processed pair each appear once, take one decision, and report the summed size of their parts.
 8. R11: cancelling a scan halfway and starting it again submits only the unfinished half; the final groups equal those of an uninterrupted scan; the same after an engine restart.
 9. Bounded work: during a scan of 50,000 fixture items, the number of items in flight never exceeds the configured bound.
+10. R12: with random protect marks and favourite flags on fixture libraries, no protected item is in any list or group, no favourite is in a single-item list, and every favourite group member is suggested keep.
+11. R16: with the unlock absent, identical copies, screen captures and large videos return results, and every locked kind returns "locked".
+12. Look-alike screen captures: generated screen-like images re-encoded within 24 hours fall in one group whose suggested keep is the most recent; the same images more than 24 hours apart do not.
+13. Look-alike videos: a generated video and its re-encoding at lower quality fall in one series; two generated videos with different content or durations differing by more than 10% do not.
+14. Burst picker: for a fixture burst of five frames of increasing blur, the picker suggests keeping the sharpest; accepting puts exactly the other four in the tray as separate items, and the burst still shows as one item with one frame.
+15. Best shot: in every look-alike photo series, the member labelled best shot is the one suggested keep.
 
 ## 8. Decisions
 
@@ -155,6 +184,15 @@ The owner accepted the recommended answers on 2026-12-09.
 3. A burst is one decision (B7.3).
 4. Identical copies are offered on both platforms. On iOS the adapter streams the bytes as in B3.3, or uses a private temporary copy deleted right after hashing (`brick-clean-mvp.md` Decisions 3).
 
+The owner approved the feature-audit additions on 2026-12-09:
+
+5. Identical copies, screen captures and large videos are free; the other lists need the unlock (principle 6). This replaces "the lists need the unlock".
+6. Protected and favourite items are never suggested remove (B10).
+7. Look-alike screen captures with a 24-hour window, keeping the most recent (B4.7). The window is our own default and MAY be tuned on fixture results.
+8. Look-alike videos from three sample frames (B11), replacing the MVP's "videos are not grouped".
+9. A best-shot label on the kept member, and a burst picker; the burst remains one decision everywhere else (B4.4, B7.3, B7.6).
+10. Screen recordings get a list only where a platform documents their mark (B5.4).
+
 ## 9. Sources
 
 | Source | URL | Date read |
@@ -164,6 +202,10 @@ The owner accepted the recommended answers on 2026-12-09.
 | Apple: PHAsset burstIdentifier | https://developer.apple.com/documentation/photokit/phasset/1624770-burstidentifier | 2026-12-08 |
 | Android: Motion Photo format 1.0 | https://developer.android.com/media/platform/motion-photo-format | 2026-12-08 |
 | Android: MediaStore.MediaColumns reference | https://developer.android.com/reference/android/provider/MediaStore.MediaColumns | 2026-12-08 |
+| Android: MediaStore.MediaColumns reference, IS_FAVORITE | https://developer.android.com/reference/android/provider/MediaStore.MediaColumns | 2026-12-09 |
+| Apple: PHAsset reference, isFavorite | https://developer.apple.com/documentation/photos/phasset | 2026-12-09 |
+| Apple: PHAssetMediaSubtype, no screen-recording subtype listed | https://developer.apple.com/documentation/photos/phassetmediasubtype | 2026-12-09 |
+| Owner-approved feature audit (public store listings, help pages and published reviews; app names withheld) | owner document | 2026-12-09 |
 | Android: Access media files from shared storage | https://developer.android.com/training/data-storage/shared/media | 2026-12-08 |
 | Venkatesan, Koon, Jakubowski, Moulin, "Robust image hashing", Proc. ICIP 2000 | https://doi.org/10.1109/ICIP.2000.899541 | 2026-12-08 |
 | Zauner, "Implementation and Benchmarking of Perceptual Image Hash Functions", master's thesis, 2010 | thesis, cited for evaluation method only | 2026-12-08 |

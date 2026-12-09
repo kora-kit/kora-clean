@@ -1,6 +1,6 @@
 # Brick Clean MVP — behavioural specification
 
-Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Written with the `brick-clean-room-spec` skill. This document describes behaviour only. It contains no code, no algorithm taken from another implementation, and no wording, artwork or names from another product. No other photo-cleaning or library-review app was installed, operated, searched for or inspected to write it. Sources are platform developer documentation, store policy pages and published papers; see Sources.
+Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Extended the same day with the additions the owner approved from the feature audit (Decisions 11 to 17, milestones in section 10). Written with the `brick-clean-room-spec` skill. This document describes behaviour only. It contains no code, no algorithm taken from another implementation, and no wording, artwork or names from another product. No other photo-cleaning or library-review app was installed, operated or inspected to write it. The first version drew only on platform developer documentation, store policy pages and published papers. The additions also draw on the owner-approved feature audit, which read other apps' public store listings, help pages and published reviews, never the apps themselves (owner decision 7 of the audit); no app is named here and nothing is copied from those pages. See Sources.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -9,14 +9,14 @@ This is the umbrella spec. Detailed behaviour lives in companion specs, which wi
 | Spec | Covers |
 | --- | --- |
 | `library-access.md` | Access states, re-selection, library changes during a session, items not on the device, item metadata |
-| `review-and-commit.md` | Session state machine, decisions, undo, removal tray, batches and the outcomes of the system confirmation |
-| `easy-wins.md` | The five suggestion lists, their definitions and tolerances, groups, compound items, scans |
+| `review-and-commit.md` | Session state machine, queues, decisions, bulk selection, undo, removal tray, batch size, batches and the outcomes of the system confirmation, streaks, the home-screen widget, and conversions (M7) |
+| `easy-wins.md` | The suggestion lists, their definitions and tolerances, groups, compound items, scans, protected and favourite items |
 
 ## 1. Scope
 
-In scope: reviewing the device photo and video library one item at a time with keep, remove and skip; undoing any decision before removal; a removal tray that the user commits explicitly; removal only through the operating system's own confirmation into the system trash; five suggestion lists that gather likely clutter (identical copies, look-alike series, screen captures, large videos, soft shots); statistics of space returned; a versioned JSON export; full and partial library access; a one-time lifetime unlock.
+In scope: reviewing the device photo and video library one item at a time with keep, remove and skip; queues by month, by this day in earlier years, by one album, and of items set aside for later; selecting many items in a grid; undoing any decision before removal; a removal tray that the user commits explicitly, all at once or in a batch size they choose; removal only through the operating system's own confirmation into the system trash; suggestion lists that gather likely clutter (identical copies, look-alike series including look-alike screen captures and look-alike videos, screen captures, large videos, soft shots); a protect label and the system favourite mark, both keeping items out of every suggestion; statistics of space returned and review streaks; a home-screen widget; a versioned JSON export; full and partial library access; a one-time lifetime unlock; and, from milestone M7, two conversions that write a new item and send the original to the system trash through the same confirmation: compressing a video with the system encoder, and turning a paired still-and-video item into a still photo (iOS only).
 
-Out of scope: cloud libraries and any network use, editing or compressing media, albums, contacts, app caches or other storage, background or scheduled scans, face, person or content recognition, removal of any item without the user reviewing it, and emptying the system trash.
+Out of scope: cloud libraries and any network use, editing media other than the two M7 conversions (no trimming, speed change, enhancement or filters), creating, renaming or changing albums, contacts, app caches or other storage, background or scheduled scans, face, person, topic or content recognition, maps of photo places, a private vault, removal of any item without the user reviewing it, and emptying the system trash.
 
 ## 2. Principles
 
@@ -27,7 +27,7 @@ Out of scope: cloud libraries and any network use, editing or compressing media,
 5. Figures shown to the user count only what the system confirmed (relation R5). The app MUST NOT claim space it has not been told was freed.
 6. Every operation is a command on the Command Bus, so it can be automated and tested without the UI.
 7. Every screen is usable with a screen reader, by switch and keyboard, at double text size, right to left, and in light and dark themes. Every gesture has a visible button with the same effect.
-8. One-time lifetime unlock. Reviewing, undoing, committing, statistics and export are never locked. The five suggestion lists need the unlock.
+8. One-time lifetime unlock, with no daily limits, waiting periods, advertisements or account. Reviewing, every queue, undoing, committing, statistics, streaks, the widget, the protect label and export are never locked. The identical-copies, screen-captures and large-videos lists are free. The look-alike series (photos, screen captures and videos), soft shots and the M7 conversions need the unlock (B2).
 
 ## 3. Jobs
 
@@ -36,6 +36,9 @@ Out of scope: cloud libraries and any network use, editing or compressing media,
 - J3. When I change my mind, I want to reverse any choice before anything is removed, so that I am never afraid to go fast.
 - J4. When I finish, I want to see how much space I actually got back, so that I know the effort was worth it.
 - J5. When I have given the app access to only some photos, I want it to work on those, so that I do not have to hand over my whole library.
+- J6. When some photos matter to me, I want to mark them so the app never suggests removing them, so that a fast clean-up cannot cost me the only copy of something I love.
+- J7. When my library feels too big to face, I want to take it a month, a day or an album at a time, and to set hard items aside for later, so that each sitting is short and finishable.
+- J8. When a few huge videos fill my phone, I want to shrink them instead of losing them, so that I keep the memory and get the space back.
 
 ## 4. Workflows
 
@@ -47,9 +50,9 @@ Out of scope: cloud libraries and any network use, editing or compressing media,
 
 ### W2. Review a queue
 
-1. From the home screen the user picks a queue: everything, newest first, oldest first, largest first, one month, photos only or videos only, or a suggestion list (W5).
+1. From the home screen the user picks a queue: everything, newest first, oldest first, largest first, one month, this day in earlier years, one album, set aside for later, photos only or videos only, or a suggestion list (W5). Queues are listed in `review-and-commit.md` B1.
 2. The app starts or resumes a session for that queue and shows one item at a time, with its kind, capture date, size when known and a label when it is not on the device.
-3. The user decides keep, remove or skip, by gesture or by button. The next item appears.
+3. The user decides keep, remove or skip, by gesture or by button. The next item appears. Skip sets the item aside for later. The user MAY switch the queue to a grid and select many items at once (`review-and-commit.md` B9).
 4. The tray count and the total size of items marked for removal update after each decision.
 5. The user can undo the last decision at any time (W3). The user can leave and later resume at the same position.
 6. When the queue is exhausted, the app shows an end-of-queue state with the tray summary and the choice to open the tray.
@@ -62,21 +65,34 @@ Out of scope: cloud libraries and any network use, editing or compressing media,
 
 ### W4. Commit the tray
 
-1. The user opens the tray and chooses to remove the items in it. The app states how many items and how much space, and that they go to the system trash.
+1. The user opens the tray and chooses to remove the items in it, either all of them or a batch size they choose (`review-and-commit.md` B5.7). The app states how many items and how much space, and that they go to the system trash.
 2. The app hands the batch to the system, which shows its own confirmation.
 3. Outcomes: all removed; some removed; cancelled; failed. Each is described in `review-and-commit.md`. Only items the system reports or the library shows as removed count as removed.
 4. The app shows the result: items removed, space that will return when the system trash is emptied, and any items dropped from the batch with the reason.
 
 ### W5. Find easy wins
 
-1. With the unlock, the user opens the suggestion lists and starts a scan for one or more kinds. Without the unlock, the lists show what they are and how to unlock; the rest of the app is unaffected.
+1. The user opens the suggestion lists and starts a scan for one or more kinds. Identical copies, screen captures and large videos are free. Without the unlock, the locked lists show what they are and how to unlock; the free lists and the rest of the app are unaffected.
 2. The scan reports progress and can be cancelled. A cancelled or interrupted scan resumes later without redoing finished items.
 3. Each list shows its groups or items with a suggestion. The user resolves a group by accepting the suggestion, changing it, or dismissing the group. Accepting records ordinary remove and keep decisions; nothing is removed until W4.
 
 ### W6. Statistics and export
 
-1. The statistics screen shows items reviewed, kept and removed, and space returned, in total and per session.
+1. The statistics screen shows items reviewed, kept and removed, and space returned, in total and per session, and the current and longest review streaks (`review-and-commit.md` B10).
 2. The user exports their data as one JSON file to a place they choose. Export is never locked.
+3. The user MAY add a home-screen widget that shows how many items of the current month are left to review (`review-and-commit.md` B11).
+
+### W8. Protect items
+
+1. From the deck, a group or the grid, the user marks one or many items protected, or removes the mark. Protecting is never locked.
+2. Protected items and items the system marks favourite are never suggested for removal (R12). Protected items leave every queue; favourites stay in ordinary queues, where the user can still decide on them.
+3. Settings list the protected items, so the user can remove the mark.
+
+### W9. Convert to save space (M7, unlock)
+
+1. From a large video, or from a paired still-and-video item on iOS, the user chooses to compress the video or keep only the still.
+2. The app states the estimated size after conversion, then writes the new item into the library with the system's own tools.
+3. When the new item is confirmed present, the original is marked for removal and joins the tray; it leaves the library only through W4. Detailed in `review-and-commit.md` B12.
 
 ### W7. Unlock and restore
 
@@ -101,6 +117,12 @@ Detailed behaviour is in the companion specs. The relations below are the contra
 | R9 | A compound item is one decision, and its size is the sum of its parts. | `easy-wins.md` B7 |
 | R10 | Identical means equal bytes; look-alike is a suggestion only. | `easy-wins.md` B3, B4 |
 | R11 | Scans survive cancel and restart without redoing finished items. | `easy-wins.md` B8 |
+| R12 | A protected item or an item the system marks favourite is never suggested remove, and a protected item appears in no queue. | `easy-wins.md` B10, `review-and-commit.md` B1 |
+| R13 | One undo reverses one bulk action exactly, for every item it touched. | `review-and-commit.md` B3, B9 |
+| R14 | A batch prepared with a size of n holds at most n items, and the tray items left out are unchanged. | `review-and-commit.md` B5 |
+| R15 | A converted item's original enters the tray only after the new item is confirmed present in the library, and leaves the library only through the system confirmation. | `review-and-commit.md` B12 |
+| R16 | The free lists and every never-locked feature work without the unlock; a locked list shows no counts or results. | B2, `easy-wins.md` B1 |
+| R17 | The widget and the export never contain an asset identifier, a preview or a file name. | B3, `review-and-commit.md` B11 |
 
 ### B1. Platform floor
 
@@ -110,13 +132,25 @@ Detailed behaviour is in the companion specs. The relations below are the contra
 
 ### B2. Unlock
 
-1. Locked features fail closed: without the unlock a suggestion list shows a locked state, never partial or placeholder results.
+| Feature | Tier |
+| --- | --- |
+| Review in every queue, grid selection, undo, tray, batch size, commit | Free |
+| Protect label, favourites kept out of suggestions | Free |
+| Identical copies, screen captures, large videos | Free |
+| Statistics, streaks, home-screen widget, export | Free |
+| Look-alike series of photos, look-alike screen captures, look-alike videos, suggested best shot, burst picker | Unlock |
+| Soft shots | Unlock |
+| Video compression, paired still-and-video to still (M7) | Unlock |
+
+1. Locked features fail closed: without the unlock a locked list shows a locked state, never partial or placeholder results, and a conversion is refused with "locked" before any work starts (R16).
 2. The user's own data never fails closed: decisions, the tray, commit, statistics and export work without the unlock and after a failed purchase check.
+3. The app MUST NOT impose daily limits, waiting periods, advertisements or an account on any feature, free or unlocked.
+4. Losing the unlock (for example a refunded purchase) locks the locked lists and conversions again; decisions already recorded from them, and new items already written by a conversion, are kept.
 
 ### B3. Export
 
 1. Export writes one UTF-8 JSON file with a top-level format name and integer format version, the app version that wrote it, and the time it was written.
-2. It contains sessions, decisions, batches with their outcomes, and totals. It contains opaque asset identifiers only: no media, thumbnails, file names, paths, locations or captions.
+2. It contains sessions, decisions, batches with their outcomes, protect marks, conversions with their sizes and outcomes, and totals. It contains opaque asset identifiers only: no media, thumbnails, file names, paths, locations, captions or album names (R17).
 3. Every number in it is finite. A reader of this format MUST refuse a file whose format version is newer than it knows, naming the writing app version.
 4. Export MUST NOT be locked behind the unlock and MUST work offline.
 
@@ -144,6 +178,14 @@ Names follow `clean.<noun>.<verb>`. Inputs and outputs are described, not typed.
 | `clean.group.list` | list kind | groups or items, each with its suggestion | locked, scan not run |
 | `clean.stats.read` | none | totals and per-session figures | none |
 | `clean.data.export` | target location | file written, with its size | storage full, location not writable |
+| `clean.protect.set` | items (at most 1,000) and protected or not | count changed | unknown item |
+| `clean.protect.list` | page | protected items | none |
+| `clean.decision.record_many` | session, items (at most 1,000), keep or remove or skip | action id, tray count and size | as `clean.decision.record`, checked for every item before any is recorded |
+| `clean.widget.snapshot` | none | month, items left to review this month, items reviewed this month, current streak | none |
+| `clean.conversion.plan` | item, conversion kind | estimated size after, or not convertible with a reason | locked, unknown item, item unavailable, not on device, not convertible |
+| `clean.conversion.record` | plan, new item's platform id and size, or failure code | conversion settled as written, original marked remove in the session | unknown plan, new item not found, new item not smaller, already recorded |
+
+Changed in place: `clean.session.start` takes the new queue kinds (this day, album with the album's member ids, set aside for later); `clean.batch.prepare` takes an optional batch size; `clean.library.sync` pages carry the favourite flag; `clean.stats.read` adds streaks and conversion savings; `clean.scan.start` and `clean.group.list` return "locked" only for the locked kinds. Details are in the companion specs.
 
 ## 7. Data (proposal, human-locked)
 
@@ -158,7 +200,17 @@ Only the owner writes schema. This is a proposal at the level of entities, for t
 - Group: id, list kind, scan id, created time, state (open, resolved, dismissed); group member: group, asset, suggested (keep or remove), rank.
 - Scan: id, kinds, state (running, cancelled, finished), started time, finished count, total count.
 
-Statistics are derived from batches and batch items; they are not stored separately. Space freed is the sum of batch item sizes whose result is removed.
+- Additions (proposal, human-locked, each a new numbered migration; committed migrations are never edited):
+  - Asset record: favourite flag, as the platform reports it at sync.
+  - Protect mark: asset, created time. One row per protected asset; removing the mark deletes the row.
+  - Session: album platform id (opaque, only for album queues; never the album name), and the this-day month and day for this-day queues.
+  - Decision: action id (UUIDv7, optional), shared by every decision of one bulk action so one undo reverses them together.
+  - Batch: requested batch size, optional.
+  - Burst frames opened in the burst picker: an asset record per frame, with the burst key and compound kind "burst frame", so frames can be decided and batched on their own (`easy-wins.md` B7.6).
+  - Conversion: id, kind (video compression, paired still to still), original asset, new asset (once written), original size, new size, estimated size, state (planned, written, failed, settled), failure code, created and settled times.
+- Streaks and the widget figures are derived from decision times and are not stored.
+
+Statistics are derived from batches and batch items; they are not stored separately. Space freed is the sum of batch item sizes whose result is removed. For a removed original of a settled conversion, the space returned is its size minus the new item's size (`review-and-commit.md` B12).
 
 ## 8. Acceptance checks
 
@@ -178,6 +230,12 @@ Each is a relation, checked through a fake library adapter on generated fixture 
 | R10 | Items in an identical group have equal bytes; two files differing in one byte are never in the same identical group; look-alike groups are never pre-marked without the user accepting a suggestion. |
 | R11 | Cancelling a scan midway and starting it again submits only items without a finished fingerprint; a restart of the engine between the two gives the same result. |
 | Similarity | A fixture image, its re-encoded copy at lower quality and its resized copy fall in one look-alike group; unrelated generated images do not. |
+| R12 | Over any fixture library with random protect marks and favourite flags, no list, group suggestion or queue suggests remove for a protected or favourite item, and no queue contains a protected item. |
+| R13 | For any bulk action over k items followed by one undo, every one of the k items has exactly its previous decision, and items outside the action are unchanged. |
+| R14 | For a tray of t items and every n from 1 to t, the prepared batch holds min(n, t) items in tray order and the other items keep their decisions and stay unlocked. |
+| R15 | With the fake library, a conversion whose new item is never confirmed leaves the original's decision unchanged; a confirmed one puts the original in the tray and nothing in the library changes until the batch is accepted. |
+| R16 | With the unlock absent, every free list returns results and every locked list and conversion returns "locked" with no counts. |
+| R17 | Export files and widget snapshots of fixture libraries contain none of the fixture asset ids, file names or album names. |
 | Scale | A synthetic sync of 50,000 items in pages completes; peak memory during it is within 25% of peak memory during a 5,000-item sync with the same page size, and peak memory above idle stays below 64 MB on the reference device. |
 
 ## 9. Decisions
@@ -195,7 +253,38 @@ The owner accepted the recommended answer to each open question on 2026-12-09.
 9. Tolerance defaults are as proposed in `easy-wins.md`: look-alike window 120 seconds, distance at most 10 of 64 bits, series limit 50, large video 100 MB or more, soft shots as defined in `easy-wins.md` B6.
 10. Google Play: the app submits the broad-access declaration as a library manager, and partial access remains the working fallback.
 
-## 10. Sources
+The owner approved the feature audit's recommendations on 2026-12-09. They add:
+
+11. Tier split: identical copies, screen captures and large videos are free; look-alikes, soft shots, look-alike videos and conversions need the unlock (B2). This replaces the earlier rule that all five lists need the unlock; Decision 6 now applies to the locked lists only.
+12. No daily limits, waits, advertisements or account (B2.3).
+13. The protect label and favourites are kept out of every suggestion (R12).
+14. Month, this-day, album and set-aside queues; grid selection; batch size before commit (`review-and-commit.md` B1, B5, B9).
+15. Look-alike screen captures, look-alike videos, a labelled best shot and a burst picker (`easy-wins.md` B4, B11, B7).
+16. Streaks and a home-screen widget (`review-and-commit.md` B10, B11).
+17. A new milestone M7 for video compression and paired still-and-video to still, behind the unlock, using only the system encoder, through the same confirmation (`review-and-commit.md` B12). This narrows the earlier "editing or compressing media" exclusion to these two conversions.
+
+## 10. Milestones
+
+Relations stay numbered as above. The additions land in these milestones. M2 to M4 had already landed when the additions were approved, so their additions are follow-up work on those milestones, done before M5 closes.
+
+| Milestone | Original scope | Added scope |
+| --- | --- | --- |
+| M0 | Specs | These spec updates, with R12 to R17 as testable relations |
+| M1 | Scaffold and primitives | None |
+| M2 | Access and sync | Favourite flag in sync; protect label and favourites excluded from every suggestion (R12) |
+| M3 | Review, undo, tray, commit | This-day, album and set-aside queues (month exists); grid selection with one-step undo (R13); batch size before commit (R14) |
+| M4 | Identical copies, screen captures, large videos | Those three lists made free (R16); a screen-recordings list only where the platform marks recordings (`easy-wins.md` B5, Open questions) |
+| M5 | Look-alike series, soft shots | Labelled best shot in each series; look-alike screen captures; look-alike videos from a few frames each; burst picker |
+| M6 | Statistics, export, unlock store | Streaks; home-screen widget |
+| M7 (new) | None | Video compression and paired still-and-video to still (iOS), each writing a new item and sending the original through the same system confirmation (R15) |
+
+## 11. Open questions
+
+1. Widget storage: the widget runs outside the app and cannot open the encrypted store. Recommended: the app writes the four figures of `clean.widget.snapshot` (no identifiers) to the platform's widget-shared storage when it leaves the foreground, as a stated exception to rule 34 for derived counts only.
+2. Screen recordings: neither platform's public reference documents a mark for screen recordings. Recommended: no screen-recordings list until one is documented; recordings keep appearing in the large-videos list (Decision 8).
+3. Saved-from-messaging queue (Android, by folder): the audit ranked it but gave it no tier or milestone, so it is not specified here. Recommended: leave it out of 1.0.
+
+## 12. Sources
 
 | Source | URL | Date read |
 | --- | --- | --- |
@@ -219,3 +308,10 @@ The owner accepted the recommended answer to each open question on 2026-12-09.
 | Zauner, "Implementation and Benchmarking of Perceptual Image Hash Functions", master's thesis, 2010 | thesis, cited for evaluation method only | 2026-12-08 |
 | Pech-Pacheco, Cristóbal, Chamorro-Martínez, Fernández-Valdivia, "Diatom autofocusing in brightfield microscopy: a comparative study", Proc. ICPR 2000 | https://doi.org/10.1109/ICPR.2000.903548 | 2026-12-08 |
 | Pertuz, Puig, García, "Analysis of focus measure operators for shape-from-focus", Pattern Recognition 46(5), 2013 | https://doi.org/10.1016/j.patcog.2012.11.011 | 2026-12-08 |
+| Owner-approved feature audit (public store listings, help pages and published reviews of other apps; names withheld under its decision 7) | owner document | 2026-12-09 |
+| Android: MediaStore reference, favourite requests | https://developer.android.com/reference/android/provider/MediaStore | 2026-12-09 |
+| Android: MediaStore.MediaColumns reference, IS_FAVORITE and BUCKET_ID | https://developer.android.com/reference/android/provider/MediaStore.MediaColumns | 2026-12-09 |
+| Apple: PHAssetResourceType.pairedVideo | https://developer.apple.com/documentation/photos/phassetresourcetype/pairedvideo | 2026-12-09 |
+| Apple: PHAssetCreationRequest | https://developer.apple.com/documentation/photos/phassetcreationrequest | 2026-12-09 |
+| Apple: AVFoundation export presets | https://developer.apple.com/documentation/avfoundation/export-presets | 2026-12-09 |
+| Android: Best practices for sharing video | https://developer.android.com/media/optimize/sharing | 2026-12-09 |

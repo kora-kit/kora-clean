@@ -1,6 +1,6 @@
 # Brick Clean — library access
 
-Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Companion to `brick-clean-mvp.md`, which defines the relations R1 to R11 referenced here. Behaviour only; written from platform developer documentation and store policy pages listed under Sources. No other app was operated or inspected.
+Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Companion to `brick-clean-mvp.md`, which defines the relations R1 to R17 referenced here. Extended on 2026-12-09 with the favourite flag and album reading that the owner-approved feature-audit additions need (Decision 3). Behaviour only; written from platform developer documentation and store policy pages listed under Sources. No other app was operated or inspected.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -8,7 +8,7 @@ MUST, SHOULD and MAY are used as in RFC 2119.
 
 In scope: the states of the app's access to the system photo and video library, how each state is reached and left, the user re-selecting items under partial access, keeping the app's view of the library current, items whose original is not on the device, and the metadata the app reads for each item.
 
-Out of scope: any library other than the system one, cloud services, albums, and reading media content beyond what `easy-wins.md` needs.
+Out of scope: any library other than the system one, cloud services, creating or changing albums, and reading media content beyond what `easy-wins.md` and the M7 conversions need.
 
 ## 2. Principles
 
@@ -73,7 +73,8 @@ For each item the platform adapter reads, without downloading anything:
 - byte size, when the platform reports it without reading the data; otherwise "unknown";
 - whether the original is on the device (B5);
 - compound information: whether it is a paired still-and-video item, a burst member and its burst key, a raw-and-processed pair, or a still with an embedded video (`easy-wins.md` B7);
-- whether the platform marks it as a screen capture (`easy-wins.md` B5).
+- whether the platform marks it as a screen capture (`easy-wins.md` B5);
+- whether the platform marks it as a favourite (`easy-wins.md` B10). On Android this is the media store's favourite flag; on iOS the asset's favourite property. A change of the mark is a "changed" item at the next sync.
 
 1. The app MUST NOT read or store file names, folder names other than as a transient input to the screen-capture test, locations, captions or people.
 2. Hidden items and items in the system trash MUST NOT be read or offered for review.
@@ -97,7 +98,14 @@ An item is unavailable when a completed sync did not see it, when the platform r
 2. An unavailable item in the tray MUST be dropped from the tray with a notice that says how many items were dropped and why (R7). Its remove decision is kept in history but no longer counts toward the tray.
 3. An unavailable item in a group is removed from the group. A group left with one member is closed.
 4. None of this is an error. No command returns a failure because an item became unavailable, except `clean.decision.record` on an item that is unavailable at that moment, which returns "item unavailable" so the UI can move on.
-5. If the item becomes available again, it returns with its previous decision.
+5. If the item becomes available again, it returns with its previous decision and its protect mark.
+
+### B6. Albums
+
+1. For the album queue (`review-and-commit.md` B1.1), the adapter lists the system's albums with their names and member counts, read live from the platform. On iOS these are the user's albums and the system's smart albums; on Android they are the media store's buckets, the folders the system groups items by.
+2. Album names are shown to the user and never stored, logged or exported. An album's platform id is stored opaque, only on a session that reviews it.
+3. Under partial access an album lists only selected items; an album with no selected items is shown with a count of zero, not hidden.
+4. The app never creates, renames, reorders or deletes an album, and never adds or removes an item from one.
 
 ### B5. Items not on the device
 
@@ -134,6 +142,7 @@ The owner accepted the recommended answers on 2026-12-09.
 
 1. When Android access to previously selected items expires, the items become unavailable with the tray notice of B4.2, and the home screen shows the partial-access banner inviting the user to change the selection (W2).
 2. Denied and restricted access share one screen with different wording; only denied offers to ask again or open settings.
+3. The favourite mark and album membership are read from the platform; the app never writes them (B2, B6).
 
 ## 9. Sources
 
@@ -148,3 +157,6 @@ The owner accepted the recommended answers on 2026-12-09.
 | Android: Manifest.permission reference | https://developer.android.com/reference/android/Manifest.permission | 2026-12-08 |
 | Android: MediaStore.MediaColumns reference | https://developer.android.com/reference/android/provider/MediaStore.MediaColumns | 2026-12-08 |
 | Google Play: Photo and Video Permissions policy, required actions | https://support.google.com/googleplay/android-developer/answer/15800983 | 2026-12-08 |
+| Android: MediaStore.MediaColumns reference, IS_FAVORITE, BUCKET_ID, BUCKET_DISPLAY_NAME | https://developer.android.com/reference/android/provider/MediaStore.MediaColumns | 2026-12-09 |
+| Apple: PHAsset reference, isFavorite | https://developer.apple.com/documentation/photos/phasset | 2026-12-09 |
+| Apple: PHAssetCollection reference, albums | https://developer.apple.com/documentation/photos/phassetcollection | 2026-12-09 |
