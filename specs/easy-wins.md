@@ -78,7 +78,7 @@ Out of scope: recognising faces, people, objects, text or scenes; judging aesthe
 1. An item is a screen capture when the platform marks it as a still screen capture; screen recordings are not included and appear in the large-videos list when large enough. On iOS the platform marks screenshot photos. On Android, where no such mark exists, an item is a screen capture when it sits in the platform's standard screenshots folder; this test reads the folder name only for the test and never stores it.
 2. The list is ordered oldest first. It is a single-item list reviewed in the deck; nothing is pre-marked.
 3. The list does not need a scan; it is computed from metadata.
-4. Screen recordings MAY form their own list, ordered largest first, only on a platform whose public reference documents a mark for them, read without the file name. Neither platform documents one today (`brick-clean-mvp.md` Open questions 2), so the list is not offered and recordings stay in the large-videos list.
+4. Screen recordings MAY form their own list, ordered largest first, only on a platform whose public reference documents a mark for them, read without the file name. Neither platform documents one today (`brick-clean-mvp.md` Decision 20), so the list is not offered and recordings stay in the large-videos list.
 
 ### B6. Soft shots
 

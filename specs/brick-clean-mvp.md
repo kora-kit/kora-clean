@@ -255,6 +255,8 @@ The owner approved the feature audit's recommendations on 2026-12-09. They add:
 17. A new milestone M7 for video compression and paired still-and-video to still, using only the system encoder, through the same confirmation (`review-and-commit.md` B12). This narrows the earlier "editing or compressing media" exclusion to these two conversions.
 18. Everything is free (owner, 2026-12-09: a paid tier possibly much later; for now everything that exists is free). No feature is locked, no purchase flow ships, and a future paid tier needs its own approved spec change (B2, W7).
 19. Widget storage, resolved with the recommended answer: the widget runs outside the app and cannot open the encrypted store, so the app writes the four derived figures of `clean.widget.snapshot` (month, items left to review this month, items reviewed this month, current streak) to the platform's widget-shared storage, when it leaves the foreground and after each settled batch. This is a narrow exception to rule 34 for those four counts only: nothing else, and never an identifier, leaves the encrypted store this way (R17). The Android widget ships first; the iOS widget is deferred until app signing and an app group shared with the widget are set up (`review-and-commit.md` B11).
+20. Screen recordings: neither platform's public reference documents a mark for screen recordings, and guessing from file or folder names is not allowed (`library-access.md` B2.1). So there is no screen-recordings list in 1.0; recordings keep appearing in the large-videos list when large enough (Decision 8). If a platform later documents such a mark, the list is added as `easy-wins.md` B5.4 describes.
+21. Saved-from-messaging queue: left out of 1.0. It would depend on the folder names messaging apps choose, which no platform documents and which the app may not read or store (`library-access.md` B2.1), and it would exist only on Android. It may be reconsidered after 1.0 as its own spec.
 
 ## 10. Milestones
 
@@ -266,7 +268,7 @@ Relations stay numbered as above. The additions land in these milestones. M2 to 
 | M1 | Scaffold and primitives | None |
 | M2 | Access and sync | Favourite flag in sync; protect label and favourites excluded from every suggestion (R12) |
 | M3 | Review, undo, tray, commit | This-day, album and set-aside queues (month exists); grid selection with one-step undo (R13); batch size before commit (R14) |
-| M4 | Identical copies, screen captures, large videos | No list locked (R16); a screen-recordings list only where the platform marks recordings (`easy-wins.md` B5, Open questions) |
+| M4 | Identical copies, screen captures, large videos | No list locked (R16); no screen-recordings list in 1.0 (Decision 20) |
 | M5 | Look-alike series, soft shots | Labelled best shot in each series; look-alike screen captures; look-alike videos from three frames each (Android; iOS videos stay "not yet scanned") |
 | M6 | Statistics, export; the unlock store is deferred (Decision 18) | Streaks; home-screen widget on Android (iOS widget deferred until signing and an app group exist, Decision 19) |
 | M7 (new) | None | Video compression and paired still-and-video to still (iOS), each writing a new item and sending the original through the same system confirmation (R15); native iOS adapters for the burst picker and for look-alike video frames (`easy-wins.md` B7.6, B11.6) |
@@ -274,8 +276,10 @@ Relations stay numbered as above. The additions land in these milestones. M2 to 
 ## 11. Open questions
 
 1. Resolved (Decision 19): widget storage.
-2. Screen recordings: neither platform's public reference documents a mark for screen recordings. Recommended: no screen-recordings list until one is documented; recordings keep appearing in the large-videos list (Decision 8).
-3. Saved-from-messaging queue (Android, by folder): the audit ranked it but gave it no tier or milestone, so it is not specified here. Recommended: leave it out of 1.0.
+2. Resolved (Decision 20): screen recordings.
+3. Resolved (Decision 21): saved-from-messaging queue.
+
+No open questions remain.
 
 ## 12. Sources
 
