@@ -197,7 +197,7 @@ Only the owner writes schema. This is a proposal at the level of entities, for t
   - Session: album platform id (opaque, only for album queues; never the album name), and the this-day month and day for this-day queues.
   - Decision: action id (UUIDv7, optional), shared by every decision of one bulk action so one undo reverses them together.
   - Batch: requested batch size, optional.
-  - Burst frame: burst asset, frame platform id (opaque), size, availability. Kept apart from asset records so the representative frame, whose id is the burst's own, never clashes with it; decisions and batch items on frames refer to these records (`easy-wins.md` B7.6).
+  - Burst frame: an asset record of compound kind "burst frame" with the burst's asset id, created only for non-representative frames when the burst picker opens. Its platform id is the frame's own, so it never clashes with the burst's record; the representative never gets a frame record (R9). Decisions, tray and batch items refer to it like any asset (`easy-wins.md` B7.6, B7.7).
   - Conversion: id, kind (video compression, paired still to still), original asset, new asset (once written), original size, new size, estimated size, state (planned, written, failed, settled), failure code, created and settled times.
 - Streaks and the widget figures are derived from decision times and are not stored.
 

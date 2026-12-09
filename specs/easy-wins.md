@@ -108,9 +108,14 @@ A compound item is one thing in the user's eyes but several resources in the lib
    - Frames are read by a native iOS adapter that fetches every asset sharing the burst's identifier, with the fetch option that includes all burst assets, and reads each frame's burst selection type. Frame ids are opaque like any asset id. Android has no platform burst grouping, so the picker is not offered there.
    - The representative frame is the burst item itself: its platform id is the burst's id. It is always kept and is never offered for removal, so R9 holds and the burst remains one item in the deck, the tray and lists. To change the representative, the user uses the system's own photo app.
    - The suggestion keeps the representative, every frame the system marks as picked by the user, and the sharpest frame by the B6 score, labelled as the suggested best shot. Other frames are suggested remove. The picker always keeps at least the representative (R6).
-   - Accepting records a decision per non-representative frame. Frames decided remove join the tray as their own items and go through the usual batch. Frame records are kept apart from asset records (they never share the asset id column), keyed by burst and frame id.
+   - Accepting records a decision per non-representative frame. Frames decided remove join the tray as their own items and go through the usual batch. Frame records follow B7.7.
    - The picker is offered only when the burst has no current remove decision. If the user later decides remove for the whole burst, its frame decisions leave the tray with a notice, because removing the burst already removes every frame.
    - Until the native adapter exists, the picker is not shown; it is never shown with placeholder or partial frames (rule 23).
+7. Burst frame records: when the picker opens, each non-representative frame becomes an asset record of kind "burst frame" that names its burst. The representative never gets one.
+   - Sync does not create, change or mark unavailable a frame record. Its availability is checked by the frame adapter when the picker opens and before a batch holding it is prepared; a frame the platform no longer holds is unavailable as in `library-access.md` B4.
+   - When the burst becomes unavailable, every frame record of it becomes unavailable too.
+   - Frame records appear only in the burst picker: never in a queue, a suggestion list, a group other than the picker's, identical-copy candidates, library counts or the widget figures.
+   - Their decisions, tray entries, batch items and space freed count like any other item's, and export lists them with their burst.
 
 ### B8. Scans
 
@@ -161,7 +166,7 @@ A compound item is one thing in the user's eyes but several resources in the lib
 
 ## 6. Data (proposal, human-locked)
 
-Fingerprint, group, group member and scan, as listed in `brick-clean-mvp.md` section 7, and the protect mark and favourite flag added there. Fingerprints are keyed by asset, kind and version, so a restart or cancel never loses or duplicates work; look-alike videos add one fingerprint kind per sample position. Burst frames opened in the picker are recorded as burst-frame records, apart from asset records and keyed by burst and frame id, so they can be decided and batched without clashing with the burst's own id (proposal, human-locked). No preview pixels are stored.
+Fingerprint, group, group member and scan, as listed in `brick-clean-mvp.md` section 7, and the protect mark and favourite flag added there. Fingerprints are keyed by asset, kind and version, so a restart or cancel never loses or duplicates work; look-alike videos add one fingerprint kind per sample position. Burst frames opened in the picker are asset records of kind "burst frame" that name their burst (B7.7), so they can be decided and batched like any item without clashing with the burst's own id (proposal, human-locked). No preview pixels are stored.
 
 ## 7. Acceptance checks
 
@@ -183,6 +188,7 @@ Run on generated fixture images and a fake library adapter, never on photos from
 14. Burst picker: for a fixture burst of a representative and four frames of increasing blur, the picker suggests keeping the representative and the sharpest frame; accepting puts exactly the other three in the tray as separate items; the representative is never offered for removal and the burst still shows as one item.
 15. Best shot: in every look-alike photo series, the member labelled best shot is the one suggested keep.
 16. Look-alike videos: a fake adapter that supplies only one frame for some videos leaves them "not yet scanned" and never in a series.
+17. Burst frame records: after the picker creates frame records, a completed sync that does not list them leaves them available; they never appear in a queue, list or library count; and making the burst unavailable makes every one of its frame records unavailable.
 
 ## 8. Decisions
 
@@ -202,8 +208,9 @@ The owner approved the feature-audit additions on 2026-12-09:
 9. A best-shot label on the kept member, and a burst picker; the burst remains one decision everywhere else (B4.4, B7.3, B7.6).
 10. Screen recordings get a list only where a platform documents their mark (B5.4).
 11. Every list and the burst picker are free; the paid tier is deferred (owner, 2026-12-09; `brick-clean-mvp.md` Decision 18).
-12. Burst picker moves to M7 and iOS only, through a native adapter; the representative is always kept and frames are stored apart from assets (B7.6). Decided by the observer from Apple's PhotoKit reference when the cross-platform photo plugin turned out to have no burst support.
+12. Burst picker moves to M7 and iOS only, through a native adapter; the representative is always kept (B7.6). Frame storage is superseded by Decision 14. Decided by the observer from Apple's PhotoKit reference when the cross-platform photo plugin turned out to have no burst support.
 13. Look-alike videos compare all three sample frames, never a single poster frame; iOS needs a native adapter and its videos stay "not yet scanned" until M7 (B11.5, B11.6).
+14. Burst frames are asset records of kind "burst frame" that name their burst, for non-representative frames only, outside sync and every queue (B7.7). This replaces the separate frame records of Decision 12, at the implementer's proposal, with the same behaviour.
 
 ## 9. Sources
 
