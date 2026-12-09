@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:brick_clean/features/easy_wins/domain/media_reader.dart';
 import 'package:brick_clean/features/easy_wins/domain/scan.dart';
+import 'package:brick_clean_media/brick_clean_media.dart';
 import 'package:photo_manager/photo_manager.dart';
 
 class PhotoManagerReader implements MediaReader {
@@ -12,6 +13,7 @@ class PhotoManagerReader implements MediaReader {
 
   static const int _chunkBytes = 1 << 20;
   static const int _previewSide = 256;
+  static const _media = BrickCleanMedia();
   static const _unreadable = MediaReadException(MediaReadProblem.unreadable);
   static const _changed = MediaReadException(MediaReadProblem.changed);
 
@@ -35,14 +37,15 @@ class PhotoManagerReader implements MediaReader {
       if (entity == null || !await entity.isLocallyAvailable()) {
         throw _unreadable;
       }
-      final video = entity.type == AssetType.video;
-      if (video && !Platform.isAndroid) throw _unreadable;
-      final bytes = await entity.thumbnailDataWithOption(
-        ThumbnailOption(
-          size: const ThumbnailSize.square(_previewSide),
-          frame: video ? entity.videoDuration.inMicroseconds * frame ~/ 100 : 0,
-        ),
-      );
+      final bytes = entity.type == AssetType.video
+          ? await _media.videoFrame(
+              platformId,
+              percent: frame,
+              maxSide: _previewSide,
+            )
+          : await entity.thumbnailDataWithOption(
+              const ThumbnailOption(size: ThumbnailSize.square(_previewSide)),
+            );
       if (bytes == null) throw _unreadable;
       return await _decode(bytes);
     } on Exception catch (error) {

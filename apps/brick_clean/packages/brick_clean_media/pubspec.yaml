@@ -1,0 +1,24 @@
+name: brick_clean_media
+description: Brick Clean's own platform media adapters for video frames and conversions.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  very_good_analysis: ^11.1.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: dev.brick.brick_clean_media
+        pluginClass: BrickCleanMediaPlugin
+      ios:
+        pluginClass: BrickCleanMediaPlugin

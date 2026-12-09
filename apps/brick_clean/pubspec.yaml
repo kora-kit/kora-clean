@@ -10,6 +10,8 @@ environment:
 dependencies:
   brick_clean_domain:
     path: rust_builder
+  brick_clean_media:
+    path: packages/brick_clean_media
   brick_ui:
     path: ../../../brick-ui/packages/brick_ui
   file_picker: ^13.6.0
