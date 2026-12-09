@@ -13,6 +13,11 @@ pub const CLEAN_SCHEMA: SchemaSet = SchemaSet {
             name: "review",
             sql: include_str!("../migrations/clean/0002_review.sql"),
         },
+        Migration {
+            version: 3,
+            name: "easy_wins",
+            sql: include_str!("../migrations/clean/0003_easy_wins.sql"),
+        },
     ],
     lock: include_str!("../migrations/clean/schema.lock"),
 };
