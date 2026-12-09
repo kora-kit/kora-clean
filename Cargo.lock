@@ -148,6 +148,7 @@ dependencies = [
  "brick-engine",
  "flutter_rust_bridge",
  "image",
+ "serde_json",
  "sha2",
  "tempfile",
  "uuid",

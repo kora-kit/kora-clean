@@ -8,6 +8,7 @@
 
 import 'api/easy_wins.dart';
 import 'api/engine.dart';
+import 'api/insights.dart';
 import 'api/library.dart';
 import 'api/review.dart';
 
@@ -109,6 +110,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanEngineInfo dco_decode_clean_engine_info(dynamic raw);
 
   @protected
+  CleanExport dco_decode_clean_export(dynamic raw);
+
+  @protected
   CleanFailure dco_decode_clean_failure(dynamic raw);
 
   @protected
@@ -197,6 +201,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanUndoOutcome dco_decode_clean_undo_outcome(dynamic raw);
+
+  @protected
+  CleanWidgetSnapshot dco_decode_clean_widget_snapshot(dynamic raw);
 
   @protected
   double dco_decode_f_64(dynamic raw);
@@ -371,6 +378,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanEngineInfo sse_decode_clean_engine_info(SseDeserializer deserializer);
 
   @protected
+  CleanExport sse_decode_clean_export(SseDeserializer deserializer);
+
+  @protected
   CleanFailure sse_decode_clean_failure(SseDeserializer deserializer);
 
   @protected
@@ -477,6 +487,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanUndoOutcome sse_decode_clean_undo_outcome(SseDeserializer deserializer);
+
+  @protected
+  CleanWidgetSnapshot sse_decode_clean_widget_snapshot(
+    SseDeserializer deserializer,
+  );
 
   @protected
   double sse_decode_f_64(SseDeserializer deserializer);
@@ -701,6 +716,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_clean_export(CleanExport self, SseSerializer serializer);
+
+  @protected
   void sse_encode_clean_failure(CleanFailure self, SseSerializer serializer);
 
   @protected
@@ -856,6 +874,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_clean_undo_outcome(
     CleanUndoOutcome self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_widget_snapshot(
+    CleanWidgetSnapshot self,
     SseSerializer serializer,
   );
 

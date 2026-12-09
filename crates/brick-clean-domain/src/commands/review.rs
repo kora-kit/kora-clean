@@ -11,7 +11,7 @@ pub const LARGE_VIDEO_BYTES: i64 = 100_000_000;
 pub const MAX_BULK_ITEMS: usize = 1_000;
 const MAX_ALBUM_ITEMS: usize = 500_000;
 const MAX_ALBUM_ID_BYTES: usize = 512;
-const MAX_OFFSET_MINUTES: i32 = 18 * 60;
+pub(crate) const MAX_OFFSET_MINUTES: i32 = 18 * 60;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum QueueKind {
@@ -578,7 +578,7 @@ fn queue_all(
     Ok(items)
 }
 
-fn months(
+pub(crate) fn months(
     connection: &Connection,
     command: &ListMonths,
 ) -> Result<Result<Vec<MonthCount>, ReviewRefusal>, StorageError> {

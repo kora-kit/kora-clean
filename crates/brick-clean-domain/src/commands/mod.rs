@@ -1,5 +1,6 @@
 mod batch;
 mod groups;
+mod insights;
 mod library;
 mod protect;
 mod review;
@@ -18,6 +19,7 @@ pub use batch::{
 pub use groups::{
     DismissGroup, Group, GroupList, GroupListKind, GroupMember, GroupRefusal, GroupResolution, ListGroups, ResolveGroup,
 };
+pub use insights::{ExportData, ExportRefusal, ExportedData, ReadWidgetSnapshot, WidgetSnapshot};
 pub use library::{
     AccessLevel, AssetMetadata, CompoundKind, LibraryRefusal, LibraryStatus, MAX_PAGE_ITEMS, MediaKind,
     ReadLibraryStatus, SyncCounts, SyncLibraryPage,
@@ -33,7 +35,7 @@ pub use scan::{
     ScanWork, StartScan, SubmitScanInput,
 };
 pub use similarity::{PixelLayout, Preview};
-pub use stats::{ReadStats, SessionStats, Stats};
+pub use stats::{LocalClock, ReadStats, SessionStats, Stats};
 
 pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), CommandError> {
     library::register(bus, store)?;
@@ -42,6 +44,7 @@ pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), Command
     scan::register(bus, store)?;
     groups::register(bus, store)?;
     protect::register(bus, store)?;
+    insights::register(bus, store)?;
     stats::register(bus, store)
 }
 

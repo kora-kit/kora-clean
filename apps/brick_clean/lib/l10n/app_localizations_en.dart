@@ -740,4 +740,126 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String get statsEntry => 'Statistics and export';
+
+  @override
+  String statsReviewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items reviewed',
+      one: '1 item reviewed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsKeptSkipped(int kept, int skipped) {
+    return '$kept kept, $skipped set aside';
+  }
+
+  @override
+  String statsRemoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items moved to the system trash',
+      one: '1 item moved to the system trash',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsFreed(String size) {
+    return '$size moved to the system trash';
+  }
+
+  @override
+  String get statsFreedDetail =>
+      'The space returns when the system trash is emptied';
+
+  @override
+  String statsUnknownSize(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count removed items of unknown size',
+      one: '1 removed item of unknown size',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsCurrentStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count review days in a row',
+      one: '1 review day in a row',
+      zero: 'No review days in a row right now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsLongestStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Longest run: $count days',
+      one: 'Longest run: 1 day',
+      zero: 'No longest run yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsSessionsTitle => 'Sessions';
+
+  @override
+  String statsSession(int number) {
+    return 'Session $number';
+  }
+
+  @override
+  String statsSessionDetail(int reviewed, int removed, String size) {
+    return '$reviewed reviewed, $removed removed, $size moved to the system trash';
+  }
+
+  @override
+  String get statsEmptyTitle => 'Nothing reviewed yet';
+
+  @override
+  String get statsEmptyMessage =>
+      'Figures appear here after your first review.';
+
+  @override
+  String get exportTitle => 'Your data';
+
+  @override
+  String get exportExplain =>
+      'Save your review history as one JSON file in a place you choose. It holds decisions, sessions and totals, and no photos, file names or album names.';
+
+  @override
+  String get exportAction => 'Export my data';
+
+  @override
+  String get exportSaving => 'Preparing the export';
+
+  @override
+  String get exportSaved => 'Your data was saved';
+
+  @override
+  String get exportCancelled => 'Nothing was saved';
+
+  @override
+  String get exportFailed => 'The file could not be saved';
+
+  @override
+  String get insightsFailureNotWritable => 'The export could not be written';
 }

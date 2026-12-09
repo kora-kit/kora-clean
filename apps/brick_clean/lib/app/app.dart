@@ -1,3 +1,4 @@
+import 'package:brick_clean/app/home_widget_lifecycle.dart';
 import 'package:brick_clean/app/router.dart';
 import 'package:brick_clean/l10n/app_localizations.dart';
 import 'package:brick_ui/brick_ui.dart';
@@ -9,6 +10,7 @@ class BrickCleanApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(homeWidgetLifecycleProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: BrickTheme.light(),

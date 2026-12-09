@@ -9,6 +9,8 @@ import 'package:brick_clean/features/review/domain/review_item.dart';
 import 'package:brick_clean/features/review/domain/review_queue.dart';
 import 'package:flutter_riverpod/misc.dart';
 
+import 'insights_fixtures.dart';
+
 ReviewItem reviewItem(int index, {int? size = 1000000, bool onDevice = true}) =>
     ReviewItem(
       assetId: 'asset-$index',
@@ -38,6 +40,7 @@ List<Override> reviewOverrides({
     thumbnailSourceProvider.overrideWithValue(media),
     albumSourceProvider.overrideWithValue(albums ?? MemoryAlbumSource()),
     clockProvider.overrideWithValue(() => DateTime(2026, 12, 9)),
+    ...insightsOverrides(),
   ];
 }
 

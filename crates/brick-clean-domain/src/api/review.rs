@@ -191,6 +191,8 @@ pub struct CleanStats {
     pub removed: u32,
     pub freed_bytes: i64,
     pub removed_unknown_size: u32,
+    pub current_streak: u32,
+    pub longest_streak: u32,
     pub sessions: Vec<CleanSessionStats>,
 }
 
@@ -433,6 +435,8 @@ impl From<Stats> for CleanStats {
             removed: stats.removed,
             freed_bytes: stats.freed_bytes,
             removed_unknown_size: stats.removed_unknown_size,
+            current_streak: stats.streaks.current,
+            longest_streak: stats.streaks.longest,
             sessions: stats.sessions.into_iter().map(CleanSessionStats::from).collect(),
         }
     }

@@ -2,8 +2,31 @@ use brick_engine::sql::{Connection, params};
 use brick_engine::{Command, CommandBus, CommandError, SharedStore, StorageError};
 
 use super::count;
+use super::review::MAX_OFFSET_MINUTES;
 
-pub struct ReadStats;
+const SECONDS_PER_DAY: i64 = 86_400;
+
+pub(crate) const COUNTED_DECISION: &str = "superseded = 0 AND value IN ('keep', 'remove', 'skip')";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LocalClock {
+    pub now_ms: i64,
+    pub offset_minutes: i32,
+}
+
+impl LocalClock {
+    pub(crate) fn offset_seconds(self) -> i64 {
+        i64::from(self.offset_minutes.clamp(-MAX_OFFSET_MINUTES, MAX_OFFSET_MINUTES)) * 60
+    }
+
+    pub(crate) fn local_seconds(self) -> i64 {
+        self.now_ms.div_euclid(1000).saturating_add(self.offset_seconds())
+    }
+}
+
+pub struct ReadStats {
+    pub clock: LocalClock,
+}
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct SessionStats {
@@ -17,6 +40,12 @@ pub struct SessionStats {
     pub removed_unknown_size: u32,
 }
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Streaks {
+    pub current: u32,
+    pub longest: u32,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Stats {
     pub reviewed: u32,
@@ -25,6 +54,7 @@ pub struct Stats {
     pub removed: u32,
     pub freed_bytes: i64,
     pub removed_unknown_size: u32,
+    pub streaks: Streaks,
     pub sessions: Vec<SessionStats>,
 }
 
@@ -35,18 +65,21 @@ impl Command for ReadStats {
 
 pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), CommandError> {
     let s = store.clone();
-    bus.register(move |_: ReadStats| s.command::<ReadStats, _>(|store| read(store.connection())))?;
+    bus.register(move |command: ReadStats| s.command::<ReadStats, _>(|store| read(store.connection(), command.clock)))?;
     Ok(())
 }
 
-fn read(connection: &Connection) -> Result<Stats, StorageError> {
+pub(crate) fn read(connection: &Connection, clock: LocalClock) -> Result<Stats, StorageError> {
     let mut statement = connection.prepare("SELECT id, state FROM clean_sessions ORDER BY created_at, id;")?;
     let sessions = statement
         .query_map([], |row| {
             Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)? == "open"))
         })?
         .collect::<Result<Vec<_>, _>>()?;
-    let mut stats = Stats::default();
+    let mut stats = Stats {
+        streaks: streaks(connection, clock)?,
+        ..Stats::default()
+    };
     for (session_id, open) in sessions {
         let session = session_stats(connection, session_id, open)?;
         stats.reviewed = stats.reviewed.saturating_add(session.reviewed);
@@ -58,6 +91,34 @@ fn read(connection: &Connection) -> Result<Stats, StorageError> {
         stats.sessions.push(session);
     }
     Ok(stats)
+}
+
+pub(crate) fn streaks(connection: &Connection, clock: LocalClock) -> Result<Streaks, StorageError> {
+    let mut statement = connection.prepare(&format!(
+        "SELECT DISTINCT (recorded_at + ?1) / {SECONDS_PER_DAY} AS day FROM clean_decisions \
+         WHERE {COUNTED_DECISION} AND recorded_at >= 0 ORDER BY day;"
+    ))?;
+    let days = statement
+        .query_map(params![clock.offset_seconds()], |row| row.get::<_, i64>(0))?
+        .collect::<Result<Vec<_>, _>>()?;
+    let today = clock.local_seconds().div_euclid(SECONDS_PER_DAY);
+    let mut longest = 0_u32;
+    let mut run = 0_u32;
+    let mut previous: Option<i64> = None;
+    for &day in &days {
+        run = if previous == Some(day - 1) {
+            run.saturating_add(1)
+        } else {
+            1
+        };
+        longest = longest.max(run);
+        previous = Some(day);
+    }
+    let current = match previous {
+        Some(last) if last == today || last == today - 1 => run,
+        _ => 0,
+    };
+    Ok(Streaks { current, longest })
 }
 
 fn session_stats(connection: &Connection, session_id: String, open: bool) -> Result<SessionStats, StorageError> {

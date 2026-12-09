@@ -48,4 +48,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'95221caf2a4b16e5899e617450c947b19f52a724';
+String _$appRouterHash() => r'3df1234d360941a9ea6cdc53a60b232324bfd59f';

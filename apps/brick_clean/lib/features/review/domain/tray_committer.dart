@@ -6,10 +6,11 @@ import 'package:brick_clean/features/review/domain/review_failure.dart';
 import 'package:brick_clean/features/review/domain/review_repository.dart';
 
 class TrayCommitter {
-  const new(this._repository, this._remover);
+  const new(this._repository, this._remover, {this.onSettled});
 
   final ReviewRepository _repository;
   final MediaRemover _remover;
+  final Future<void> Function()? onSettled;
 
   int requestsFor(int count) {
     final limit = _remover.perRequestLimit;
@@ -63,11 +64,13 @@ class TrayCommitter {
     required bool failed,
   }) async {
     final gone = await _remover.goneOf(platformIds);
-    return await _repository.settle(
+    final settled = await _repository.settle(
       batchId,
       gone: platformIds.where(gone.contains).toList(growable: false),
       failed: failed,
     );
+    if (settled is Ok) await onSettled?.call();
+    return settled;
   }
 
   Iterable<List<String>> _chunks(List<String> ids) sync* {

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:brick_clean/app/clock.dart';
 import 'package:brick_clean/app/engine_providers.dart';
 import 'package:brick_clean/app/result.dart';
+import 'package:brick_clean/features/insights/data/insights_providers.dart';
 import 'package:brick_clean/features/review/data/bridge_review_repository.dart';
 import 'package:brick_clean/features/review/data/photo_manager_albums.dart';
 import 'package:brick_clean/features/review/data/photo_manager_remover.dart';
@@ -49,6 +50,7 @@ ThumbnailSource thumbnailSource(Ref ref) => const PhotoManagerThumbnails();
 TrayCommitter trayCommitter(Ref ref) => TrayCommitter(
   ref.watch(reviewRepositoryProvider),
   ref.watch(mediaRemoverProvider),
+  onSettled: () => ref.read(homeWidgetSyncProvider).refresh(),
 );
 
 @riverpod

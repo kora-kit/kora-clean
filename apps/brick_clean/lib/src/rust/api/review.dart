@@ -411,6 +411,8 @@ class CleanStats {
   final int removed;
   final PlatformInt64 freedBytes;
   final int removedUnknownSize;
+  final int currentStreak;
+  final int longestStreak;
   final List<CleanSessionStats> sessions;
 
   const CleanStats({
@@ -420,6 +422,8 @@ class CleanStats {
     required this.removed,
     required this.freedBytes,
     required this.removedUnknownSize,
+    required this.currentStreak,
+    required this.longestStreak,
     required this.sessions,
   });
 
@@ -431,6 +435,8 @@ class CleanStats {
       removed.hashCode ^
       freedBytes.hashCode ^
       removedUnknownSize.hashCode ^
+      currentStreak.hashCode ^
+      longestStreak.hashCode ^
       sessions.hashCode;
 
   @override
@@ -444,6 +450,8 @@ class CleanStats {
           removed == other.removed &&
           freedBytes == other.freedBytes &&
           removedUnknownSize == other.removedUnknownSize &&
+          currentStreak == other.currentStreak &&
+          longestStreak == other.longestStreak &&
           sessions == other.sessions;
 }
 

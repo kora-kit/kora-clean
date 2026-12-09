@@ -339,7 +339,7 @@ final class TrayCommitterProvider
   }
 }
 
-String _$trayCommitterHash() => r'97c3f1070b0f9fd0df6f37db41d3652a514b099c';
+String _$trayCommitterHash() => r'71499f2918528711be89d8f20e4b5dc13c9e014c';
 
 @ProviderFor(thumbnail)
 final thumbnailProvider = ThumbnailFamily._();

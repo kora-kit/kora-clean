@@ -442,5 +442,100 @@
         "type": "int"
       }
     }
-  }
+  },
+  "statsTitle": "Statistics",
+  "statsEntry": "Statistics and export",
+  "statsReviewed": "{count, plural, =1{1 item reviewed} other{{count} items reviewed}}",
+  "@statsReviewed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsKeptSkipped": "{kept} kept, {skipped} set aside",
+  "@statsKeptSkipped": {
+    "placeholders": {
+      "kept": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "statsRemoved": "{count, plural, =1{1 item moved to the system trash} other{{count} items moved to the system trash}}",
+  "@statsRemoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsFreed": "{size} moved to the system trash",
+  "@statsFreed": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "statsFreedDetail": "The space returns when the system trash is emptied",
+  "statsUnknownSize": "{count, plural, =1{1 removed item of unknown size} other{{count} removed items of unknown size}}",
+  "@statsUnknownSize": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsCurrentStreak": "{count, plural, =0{No review days in a row right now} =1{1 review day in a row} other{{count} review days in a row}}",
+  "@statsCurrentStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsLongestStreak": "{count, plural, =0{No longest run yet} =1{Longest run: 1 day} other{Longest run: {count} days}}",
+  "@statsLongestStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsSessionsTitle": "Sessions",
+  "statsSession": "Session {number}",
+  "@statsSession": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "statsSessionDetail": "{reviewed} reviewed, {removed} removed, {size} moved to the system trash",
+  "@statsSessionDetail": {
+    "placeholders": {
+      "reviewed": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "statsEmptyTitle": "Nothing reviewed yet",
+  "statsEmptyMessage": "Figures appear here after your first review.",
+  "exportTitle": "Your data",
+  "exportExplain": "Save your review history as one JSON file in a place you choose. It holds decisions, sessions and totals, and no photos, file names or album names.",
+  "exportAction": "Export my data",
+  "exportSaving": "Preparing the export",
+  "exportSaved": "Your data was saved",
+  "exportCancelled": "Nothing was saved",
+  "exportFailed": "The file could not be saved",
+  "insightsFailureNotWritable": "The export could not be written"
 }

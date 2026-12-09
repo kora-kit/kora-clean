@@ -1047,6 +1047,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Nothing stays in the tray} =1{1 item stays in the tray} other{{count} items stay in the tray}}'**
   String trayBatchLeft(int count);
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get statsTitle;
+
+  /// No description provided for @statsEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics and export'**
+  String get statsEntry;
+
+  /// No description provided for @statsReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item reviewed} other{{count} items reviewed}}'**
+  String statsReviewed(int count);
+
+  /// No description provided for @statsKeptSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{kept} kept, {skipped} set aside'**
+  String statsKeptSkipped(int kept, int skipped);
+
+  /// No description provided for @statsRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item moved to the system trash} other{{count} items moved to the system trash}}'**
+  String statsRemoved(int count);
+
+  /// No description provided for @statsFreed.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} moved to the system trash'**
+  String statsFreed(String size);
+
+  /// No description provided for @statsFreedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The space returns when the system trash is emptied'**
+  String get statsFreedDetail;
+
+  /// No description provided for @statsUnknownSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 removed item of unknown size} other{{count} removed items of unknown size}}'**
+  String statsUnknownSize(int count);
+
+  /// No description provided for @statsCurrentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No review days in a row right now} =1{1 review day in a row} other{{count} review days in a row}}'**
+  String statsCurrentStreak(int count);
+
+  /// No description provided for @statsLongestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No longest run yet} =1{Longest run: 1 day} other{Longest run: {count} days}}'**
+  String statsLongestStreak(int count);
+
+  /// No description provided for @statsSessionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get statsSessionsTitle;
+
+  /// No description provided for @statsSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session {number}'**
+  String statsSession(int number);
+
+  /// No description provided for @statsSessionDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{reviewed} reviewed, {removed} removed, {size} moved to the system trash'**
+  String statsSessionDetail(int reviewed, int removed, String size);
+
+  /// No description provided for @statsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing reviewed yet'**
+  String get statsEmptyTitle;
+
+  /// No description provided for @statsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Figures appear here after your first review.'**
+  String get statsEmptyMessage;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get exportTitle;
+
+  /// No description provided for @exportExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your review history as one JSON file in a place you choose. It holds decisions, sessions and totals, and no photos, file names or album names.'**
+  String get exportExplain;
+
+  /// No description provided for @exportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get exportAction;
+
+  /// No description provided for @exportSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the export'**
+  String get exportSaving;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data was saved'**
+  String get exportSaved;
+
+  /// No description provided for @exportCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved'**
+  String get exportCancelled;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be saved'**
+  String get exportFailed;
+
+  /// No description provided for @insightsFailureNotWritable.
+  ///
+  /// In en, this message translates to:
+  /// **'The export could not be written'**
+  String get insightsFailureNotWritable;
 }
 
 class _AppLocalizationsDelegate

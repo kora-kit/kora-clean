@@ -116,6 +116,12 @@ class LibrarySummary extends StatelessWidget {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push(AppRoutes.suggestions),
         ),
+        BrickListItem(
+          icon: Icons.insights_outlined,
+          title: l10n.statsEntry,
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(AppRoutes.stats),
+        ),
       ],
     );
   }

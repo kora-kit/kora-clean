@@ -11,6 +11,7 @@ use brick_clean_domain::api::review::{
 use crate::open;
 
 const DAY_MS: i64 = 86_400_000;
+const NOW_MS: i64 = 1_765_000_000_000;
 
 fn item(index: usize, size: Option<i64>) -> CleanAssetMetadata {
     CleanAssetMetadata {
@@ -113,7 +114,7 @@ fn tray(engine: &CleanEngine, session: &str) -> BTreeSet<String> {
 }
 
 fn stats(engine: &CleanEngine) -> (u32, u32, u32, u32, i64, u32) {
-    let s = engine.read_stats().unwrap();
+    let s = engine.read_stats(NOW_MS, 0).unwrap();
     (
         s.reviewed,
         s.kept,
@@ -439,7 +440,7 @@ fn an_empty_queue_is_refused_and_creates_no_session() {
         end_ms: DAY_MS,
     };
     assert_eq!(start(&engine, far).err().as_deref(), Some("clean.session.empty_queue"));
-    assert!(engine.read_stats().unwrap().sessions.is_empty());
+    assert!(engine.read_stats(NOW_MS, 0).unwrap().sessions.is_empty());
     let backwards = CleanQueue::Month {
         start_ms: DAY_MS,
         end_ms: 0,

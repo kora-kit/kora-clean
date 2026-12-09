@@ -2,6 +2,7 @@
 
 mod easy_wins;
 mod engine;
+mod insights;
 mod library;
 mod look_alike;
 mod queues;

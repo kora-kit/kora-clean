@@ -5,6 +5,7 @@
 
 import 'api/easy_wins.dart';
 import 'api/engine.dart';
+import 'api/insights.dart';
 import 'api/library.dart';
 import 'api/review.dart';
 
@@ -70,7 +71,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -741651890;
+  int get rustContentHash => -2136420767;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -103,6 +104,12 @@ abstract class RustLibApi extends BaseApi {
 
   Future<CleanEngineInfo> crateApiEngineCleanEngineEngineInfo({
     required CleanEngine that,
+  });
+
+  Future<CleanExport> crateApiEngineCleanEngineExportData({
+    required CleanEngine that,
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
   });
 
   Future<CleanLibraryStatus> crateApiEngineCleanEngineLibraryStatus({
@@ -149,6 +156,8 @@ abstract class RustLibApi extends BaseApi {
 
   Future<CleanStats> crateApiEngineCleanEngineReadStats({
     required CleanEngine that,
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
   });
 
   Future<CleanSessionSnapshot> crateApiEngineCleanEngineRecordDecision({
@@ -222,6 +231,12 @@ abstract class RustLibApi extends BaseApi {
   Future<CleanUndoOutcome> crateApiEngineCleanEngineUndoDecision({
     required CleanEngine that,
     required String sessionId,
+  });
+
+  Future<CleanWidgetSnapshot> crateApiEngineCleanEngineWidgetSnapshot({
+    required CleanEngine that,
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
   });
 
   RustArcIncrementStrongCountFnType
@@ -423,6 +438,46 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<CleanExport> crateApiEngineCleanEngineExportData({
+    required CleanEngine that,
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(nowMs, serializer);
+          sse_encode_i_32(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 6,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_export,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineExportDataConstMeta,
+        argValues: [that, nowMs, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineExportDataConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_export_data",
+        argNames: ["that", "nowMs", "offsetMinutes"],
+      );
+
+  @override
   Future<CleanLibraryStatus> crateApiEngineCleanEngineLibraryStatus({
     required CleanEngine that,
   }) {
@@ -437,7 +492,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 6,
+            funcId: 7,
             port: port_,
           );
         },
@@ -475,7 +530,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 7,
+            funcId: 8,
             port: port_,
           );
         },
@@ -515,7 +570,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 8,
+            funcId: 9,
             port: port_,
           );
         },
@@ -555,7 +610,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 10,
             port: port_,
           );
         },
@@ -590,7 +645,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 10,
+            funcId: 11,
             port: port_,
           );
         },
@@ -627,7 +682,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 11,
+            funcId: 12,
             port: port_,
           );
         },
@@ -669,7 +724,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 12,
+            funcId: 13,
             port: port_,
           );
         },
@@ -707,7 +762,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 13,
+            funcId: 14,
             port: port_,
           );
         },
@@ -731,6 +786,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @override
   Future<CleanStats> crateApiEngineCleanEngineReadStats({
     required CleanEngine that,
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -740,10 +797,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             that,
             serializer,
           );
+          sse_encode_i_64(nowMs, serializer);
+          sse_encode_i_32(offsetMinutes, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 14,
+            funcId: 15,
             port: port_,
           );
         },
@@ -752,7 +811,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeErrorData: sse_decode_clean_failure,
         ),
         constMeta: kCrateApiEngineCleanEngineReadStatsConstMeta,
-        argValues: [that],
+        argValues: [that, nowMs, offsetMinutes],
         apiImpl: this,
       ),
     );
@@ -761,7 +820,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiEngineCleanEngineReadStatsConstMeta =>
       const TaskConstMeta(
         debugName: "CleanEngine_read_stats",
-        argNames: ["that"],
+        argNames: ["that", "nowMs", "offsetMinutes"],
       );
 
   @override
@@ -785,7 +844,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 15,
+            funcId: 16,
             port: port_,
           );
         },
@@ -827,7 +886,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 16,
+            funcId: 17,
             port: port_,
           );
         },
@@ -867,7 +926,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 17,
+            funcId: 18,
             port: port_,
           );
         },
@@ -907,7 +966,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 18,
+            funcId: 19,
             port: port_,
           );
         },
@@ -947,7 +1006,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 19,
+            funcId: 20,
             port: port_,
           );
         },
@@ -989,7 +1048,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 20,
+            funcId: 21,
             port: port_,
           );
         },
@@ -1027,7 +1086,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 21,
+            funcId: 22,
             port: port_,
           );
         },
@@ -1069,7 +1128,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 22,
+            funcId: 23,
             port: port_,
           );
         },
@@ -1111,7 +1170,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 23,
+            funcId: 24,
             port: port_,
           );
         },
@@ -1149,7 +1208,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 24,
+            funcId: 25,
             port: port_,
           );
         },
@@ -1187,7 +1246,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 25,
+            funcId: 26,
             port: port_,
           );
         },
@@ -1225,7 +1284,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 26,
+            funcId: 27,
             port: port_,
           );
         },
@@ -1244,6 +1303,46 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(
         debugName: "CleanEngine_undo_decision",
         argNames: ["that", "sessionId"],
+      );
+
+  @override
+  Future<CleanWidgetSnapshot> crateApiEngineCleanEngineWidgetSnapshot({
+    required CleanEngine that,
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(nowMs, serializer);
+          sse_encode_i_32(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 28,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_widget_snapshot,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineWidgetSnapshotConstMeta,
+        argValues: [that, nowMs, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineWidgetSnapshotConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_widget_snapshot",
+        argNames: ["that", "nowMs", "offsetMinutes"],
       );
 
   RustArcIncrementStrongCountFnType
@@ -1447,6 +1546,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     return CleanEngineInfo(
       version: dco_decode_String(arr[0]),
       schemaVersion: dco_decode_u_32(arr[1]),
+    );
+  }
+
+  @protected
+  CleanExport dco_decode_clean_export(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return CleanExport(
+      json: dco_decode_String(arr[0]),
+      byteSize: dco_decode_u_64(arr[1]),
     );
   }
 
@@ -1837,8 +1948,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   CleanStats dco_decode_clean_stats(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
     return CleanStats(
       reviewed: dco_decode_u_32(arr[0]),
       kept: dco_decode_u_32(arr[1]),
@@ -1846,7 +1957,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       removed: dco_decode_u_32(arr[3]),
       freedBytes: dco_decode_i_64(arr[4]),
       removedUnknownSize: dco_decode_u_32(arr[5]),
-      sessions: dco_decode_list_clean_session_stats(arr[6]),
+      currentStreak: dco_decode_u_32(arr[6]),
+      longestStreak: dco_decode_u_32(arr[7]),
+      sessions: dco_decode_list_clean_session_stats(arr[8]),
     );
   }
 
@@ -1902,6 +2015,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       restored: dco_decode_clean_decision(arr[1]),
       reversed: dco_decode_u_32(arr[2]),
       snapshot: dco_decode_clean_session_snapshot(arr[3]),
+    );
+  }
+
+  @protected
+  CleanWidgetSnapshot dco_decode_clean_widget_snapshot(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return CleanWidgetSnapshot(
+      year: dco_decode_i_32(arr[0]),
+      month: dco_decode_u_32(arr[1]),
+      left: dco_decode_u_32(arr[2]),
+      reviewed: dco_decode_u_32(arr[3]),
+      currentStreak: dco_decode_u_32(arr[4]),
     );
   }
 
@@ -2300,6 +2428,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       version: var_version,
       schemaVersion: var_schemaVersion,
     );
+  }
+
+  @protected
+  CleanExport sse_decode_clean_export(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_json = sse_decode_String(deserializer);
+    var var_byteSize = sse_decode_u_64(deserializer);
+    return CleanExport(json: var_json, byteSize: var_byteSize);
   }
 
   @protected
@@ -2751,6 +2887,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_removed = sse_decode_u_32(deserializer);
     var var_freedBytes = sse_decode_i_64(deserializer);
     var var_removedUnknownSize = sse_decode_u_32(deserializer);
+    var var_currentStreak = sse_decode_u_32(deserializer);
+    var var_longestStreak = sse_decode_u_32(deserializer);
     var var_sessions = sse_decode_list_clean_session_stats(deserializer);
     return CleanStats(
       reviewed: var_reviewed,
@@ -2759,6 +2897,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       removed: var_removed,
       freedBytes: var_freedBytes,
       removedUnknownSize: var_removedUnknownSize,
+      currentStreak: var_currentStreak,
+      longestStreak: var_longestStreak,
       sessions: var_sessions,
     );
   }
@@ -2818,6 +2958,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       restored: var_restored,
       reversed: var_reversed,
       snapshot: var_snapshot,
+    );
+  }
+
+  @protected
+  CleanWidgetSnapshot sse_decode_clean_widget_snapshot(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_year = sse_decode_i_32(deserializer);
+    var var_month = sse_decode_u_32(deserializer);
+    var var_left = sse_decode_u_32(deserializer);
+    var var_reviewed = sse_decode_u_32(deserializer);
+    var var_currentStreak = sse_decode_u_32(deserializer);
+    return CleanWidgetSnapshot(
+      year: var_year,
+      month: var_month,
+      left: var_left,
+      reviewed: var_reviewed,
+      currentStreak: var_currentStreak,
     );
   }
 
@@ -3315,6 +3474,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_clean_export(CleanExport self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.json, serializer);
+    sse_encode_u_64(self.byteSize, serializer);
+  }
+
+  @protected
   void sse_encode_clean_failure(CleanFailure self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.code, serializer);
@@ -3703,6 +3869,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_u_32(self.removed, serializer);
     sse_encode_i_64(self.freedBytes, serializer);
     sse_encode_u_32(self.removedUnknownSize, serializer);
+    sse_encode_u_32(self.currentStreak, serializer);
+    sse_encode_u_32(self.longestStreak, serializer);
     sse_encode_list_clean_session_stats(self.sessions, serializer);
   }
 
@@ -3751,6 +3919,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_clean_decision(self.restored, serializer);
     sse_encode_u_32(self.reversed, serializer);
     sse_encode_clean_session_snapshot(self.snapshot, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_widget_snapshot(
+    CleanWidgetSnapshot self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.year, serializer);
+    sse_encode_u_32(self.month, serializer);
+    sse_encode_u_32(self.left, serializer);
+    sse_encode_u_32(self.reviewed, serializer);
+    sse_encode_u_32(self.currentStreak, serializer);
   }
 
   @protected
@@ -4042,6 +4223,15 @@ class CleanEngineImpl extends RustOpaque implements CleanEngine {
   Future<CleanEngineInfo> engineInfo() =>
       RustLib.instance.api.crateApiEngineCleanEngineEngineInfo(that: this);
 
+  Future<CleanExport> exportData({
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
+  }) => RustLib.instance.api.crateApiEngineCleanEngineExportData(
+    that: this,
+    nowMs: nowMs,
+    offsetMinutes: offsetMinutes,
+  );
+
   Future<CleanLibraryStatus> libraryStatus() =>
       RustLib.instance.api.crateApiEngineCleanEngineLibraryStatus(that: this);
 
@@ -4089,8 +4279,14 @@ class CleanEngineImpl extends RustOpaque implements CleanEngine {
         sessionId: sessionId,
       );
 
-  Future<CleanStats> readStats() =>
-      RustLib.instance.api.crateApiEngineCleanEngineReadStats(that: this);
+  Future<CleanStats> readStats({
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
+  }) => RustLib.instance.api.crateApiEngineCleanEngineReadStats(
+    that: this,
+    nowMs: nowMs,
+    offsetMinutes: offsetMinutes,
+  );
 
   Future<CleanSessionSnapshot> recordDecision({
     required String sessionId,
@@ -4195,4 +4391,13 @@ class CleanEngineImpl extends RustOpaque implements CleanEngine {
       .instance
       .api
       .crateApiEngineCleanEngineUndoDecision(that: this, sessionId: sessionId);
+
+  Future<CleanWidgetSnapshot> widgetSnapshot({
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
+  }) => RustLib.instance.api.crateApiEngineCleanEngineWidgetSnapshot(
+    that: this,
+    nowMs: nowMs,
+    offsetMinutes: offsetMinutes,
+  );
 }

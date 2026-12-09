@@ -7,6 +7,7 @@ use super::easy_wins::{
     CleanGroupList, CleanGroupListKind, CleanGroupResolution, CleanScanBatch, CleanScanInput, CleanScanKind,
     CleanScanProgress, CleanScanStarted,
 };
+use super::insights::{CleanExport, CleanWidgetSnapshot};
 use super::library::{CleanLibraryStatus, CleanSyncCounts, CleanSyncPage};
 use super::review::{
     CleanAlbumUpdate, CleanBatchResult, CleanBulkOutcome, CleanDecision, CleanMediaFilter, CleanMonthCount,
@@ -14,10 +15,10 @@ use super::review::{
     CleanStats, CleanUndoOutcome,
 };
 use crate::commands::{
-    CancelScan, CloseSession, DismissGroup, ListGroups, ListMonths, ListPendingBatches, ListQueue, ListTray,
-    NextScanWork, PrepareBatch, ReadLibraryStatus, ReadStats, RecordDecision, RecordDecisions, ResolveGroup,
-    ResumeSession, SetProtected, SettleBatch, StartScan, StartSession, SubmitScanInput, SyncLibraryPage, UndoDecision,
-    register,
+    CancelScan, CloseSession, DismissGroup, ExportData, ListGroups, ListMonths, ListPendingBatches, ListQueue,
+    ListTray, LocalClock, NextScanWork, PrepareBatch, ReadLibraryStatus, ReadStats, ReadWidgetSnapshot, RecordDecision,
+    RecordDecisions, ResolveGroup, ResumeSession, SetProtected, SettleBatch, StartScan, StartSession, SubmitScanInput,
+    SyncLibraryPage, UndoDecision, register,
 };
 use crate::schema::CLEAN_SCHEMA;
 
@@ -197,8 +198,19 @@ impl CleanEngine {
         Ok(batches.into_iter().map(CleanPendingBatch::from).collect())
     }
 
-    pub fn read_stats(&self) -> Result<CleanStats, CleanFailure> {
-        Ok(self.engine.dispatch(ReadStats)?.into())
+    pub fn read_stats(&self, now_ms: i64, offset_minutes: i32) -> Result<CleanStats, CleanFailure> {
+        let clock = LocalClock { now_ms, offset_minutes };
+        Ok(self.engine.dispatch(ReadStats { clock })?.into())
+    }
+
+    pub fn widget_snapshot(&self, now_ms: i64, offset_minutes: i32) -> Result<CleanWidgetSnapshot, CleanFailure> {
+        let clock = LocalClock { now_ms, offset_minutes };
+        Ok(self.engine.dispatch(ReadWidgetSnapshot { clock })?.into())
+    }
+
+    pub fn export_data(&self, now_ms: i64, offset_minutes: i32) -> Result<CleanExport, CleanFailure> {
+        let clock = LocalClock { now_ms, offset_minutes };
+        Ok(self.engine.dispatch(ExportData { clock })??.into())
     }
 
     pub fn start_scan(&self, kinds: Vec<CleanScanKind>) -> Result<CleanScanStarted, CleanFailure> {

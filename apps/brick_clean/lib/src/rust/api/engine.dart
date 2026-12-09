@@ -5,6 +5,7 @@
 
 import '../frb_generated.dart';
 import 'easy_wins.dart';
+import 'insights.dart';
 import 'library.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
@@ -24,6 +25,11 @@ abstract class CleanEngine implements RustOpaqueInterface {
   Future<void> dismissGroup({required String groupId});
 
   Future<CleanEngineInfo> engineInfo();
+
+  Future<CleanExport> exportData({
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
+  });
 
   Future<CleanLibraryStatus> libraryStatus();
 
@@ -57,7 +63,10 @@ abstract class CleanEngine implements RustOpaqueInterface {
 
   Future<List<CleanQueueItem>> queueItems({required String sessionId});
 
-  Future<CleanStats> readStats();
+  Future<CleanStats> readStats({
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
+  });
 
   Future<CleanSessionSnapshot> recordDecision({
     required String sessionId,
@@ -111,6 +120,11 @@ abstract class CleanEngine implements RustOpaqueInterface {
   Future<List<CleanQueueItem>> trayItems({required String sessionId});
 
   Future<CleanUndoOutcome> undoDecision({required String sessionId});
+
+  Future<CleanWidgetSnapshot> widgetSnapshot({
+    required PlatformInt64 nowMs,
+    required int offsetMinutes,
+  });
 }
 
 class CleanEngineInfo {

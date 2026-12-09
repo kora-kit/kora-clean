@@ -16,6 +16,7 @@ brick-engine.workspace = true
 flutter_rust_bridge.workspace = true
 uuid.workspace = true
 sha2.workspace = true
+serde_json.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
