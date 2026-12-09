@@ -143,9 +143,10 @@ After the system returns, the platform adapter reports which of the batch's ids 
 
 1. The widget shows the current month, how many items captured in it are left to review, and how many were reviewed this month, plus the current streak. Opening it opens the current month's queue.
 2. The figures come from `clean.widget.snapshot` and are written for the widget when the app leaves the foreground and after each settled batch. The widget never reads the encrypted store and never shows previews.
-3. The snapshot holds those four figures only: no asset id, preview, file name or album name (R17).
+3. The snapshot holds those four figures only: no asset id, preview, file name or album name (R17). It is written to the platform's widget-shared storage, the one narrow exception to rule 34 (`brick-clean-mvp.md` Decision 19). The app MUST NOT write anything else there.
 4. When the snapshot is older than the current month, the widget shows a neutral "open the app to update" state rather than stale figures.
 5. The widget is free and works under every access state; under none, denied or restricted it shows the neutral state.
+6. Android ships the widget in M6. The iOS widget is deferred until app signing and an app group shared between the app and the widget are set up; until then the app writes no iOS snapshot.
 
 ### B12. Conversions (M7)
 
