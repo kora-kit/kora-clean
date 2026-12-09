@@ -26,6 +26,12 @@ extension ConvertText on AppLocalizations {
     return convertEstimateSizes(itemSize(original), itemSize(estimate));
   }
 
+  String convertProtection(NewItemProtection protection) =>
+      switch (protection) {
+        NewItemProtection.protected => convertProtected,
+        NewItemProtection.whenSynced => convertProtectWhenSynced,
+      };
+
   String conversionFailure(ConversionFailure? failure) => switch (failure) {
     ConversionRefused(:final reason) => switch (reason) {
       ConversionRefusal.notOnDevice => convertRefusedNotOnDevice,

@@ -61,4 +61,8 @@ abstract interface class ReviewRepository {
   });
 
   ReviewResult<List<PendingBatch>> pending();
+
+  ReviewResult<List<String>> trayFrames(String sessionId);
+
+  ReviewResult<int> markFramesGone(List<String> platformIds);
 }

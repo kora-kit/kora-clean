@@ -288,7 +288,7 @@ as ConversionKind,
 /// @nodoc
 mixin _$ConversionView {
 
- ConversionPhase get phase; ConversionPlan? get plan; double? get progress; ConversionFailure? get failure;
+ ConversionPhase get phase; ConversionPlan? get plan; double? get progress; ConversionFailure? get failure; NewItemProtection? get protection; bool get protecting;
 /// Create a copy of ConversionView
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -300,20 +300,20 @@ $ConversionViewCopyWith<ConversionView> get copyWith => _$ConversionViewCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as ConversionView;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConversionView&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.plan, _this.plan) || other.plan == _this.plan)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConversionView&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.plan, _this.plan) || other.plan == _this.plan)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.protection, _this.protection) || other.protection == _this.protection)&&(identical(other.protecting, _this.protecting) || other.protecting == _this.protecting));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ConversionView;
-  return Object.hash(runtimeType,_this.phase,_this.plan,_this.progress,_this.failure);
+  return Object.hash(runtimeType,_this.phase,_this.plan,_this.progress,_this.failure,_this.protection,_this.protecting);
 }
 
 @override
 String toString() {
   final _this = this as ConversionView;
-  return 'ConversionView(phase: ${_this.phase}, plan: ${_this.plan}, progress: ${_this.progress}, failure: ${_this.failure})';
+  return 'ConversionView(phase: ${_this.phase}, plan: ${_this.plan}, progress: ${_this.progress}, failure: ${_this.failure}, protection: ${_this.protection}, protecting: ${_this.protecting})';
 }
 
 
@@ -324,7 +324,7 @@ abstract mixin class $ConversionViewCopyWith<$Res>  {
   factory $ConversionViewCopyWith(ConversionView value, $Res Function(ConversionView) _then) = _$ConversionViewCopyWithImpl;
 @useResult
 $Res call({
- ConversionPhase phase, ConversionPlan? plan, double? progress, ConversionFailure? failure
+ ConversionPhase phase, ConversionPlan? plan, double? progress, ConversionFailure? failure, NewItemProtection? protection, bool protecting
 });
 
 
@@ -341,13 +341,15 @@ class _$ConversionViewCopyWithImpl<$Res>
 
 /// Create a copy of ConversionView
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? phase = null,Object? plan = freezed,Object? progress = freezed,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? phase = null,Object? plan = freezed,Object? progress = freezed,Object? failure = freezed,Object? protection = freezed,Object? protecting = null,}) {
   return _then(ConversionView(
 phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
 as ConversionPhase,plan: freezed == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
 as ConversionPlan?,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as double?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as ConversionFailure?,
+as ConversionFailure?,protection: freezed == protection ? _self.protection : protection // ignore: cast_nullable_to_non_nullable
+as NewItemProtection?,protecting: null == protecting ? _self.protecting : protecting // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of ConversionView
@@ -444,10 +446,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ConversionPhase phase,  ConversionPlan? plan,  double? progress,  ConversionFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ConversionPhase phase,  ConversionPlan? plan,  double? progress,  ConversionFailure? failure,  NewItemProtection? protection,  bool protecting)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ConversionView() when $default != null:
-return $default(_that.phase,_that.plan,_that.progress,_that.failure);case _:
+return $default(_that.phase,_that.plan,_that.progress,_that.failure,_that.protection,_that.protecting);case _:
   return orElse();
 
 }
@@ -465,10 +467,10 @@ return $default(_that.phase,_that.plan,_that.progress,_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ConversionPhase phase,  ConversionPlan? plan,  double? progress,  ConversionFailure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ConversionPhase phase,  ConversionPlan? plan,  double? progress,  ConversionFailure? failure,  NewItemProtection? protection,  bool protecting)  $default,) {final _that = this;
 switch (_that) {
 case _ConversionView():
-return $default(_that.phase,_that.plan,_that.progress,_that.failure);case _:
+return $default(_that.phase,_that.plan,_that.progress,_that.failure,_that.protection,_that.protecting);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -485,10 +487,10 @@ return $default(_that.phase,_that.plan,_that.progress,_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ConversionPhase phase,  ConversionPlan? plan,  double? progress,  ConversionFailure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ConversionPhase phase,  ConversionPlan? plan,  double? progress,  ConversionFailure? failure,  NewItemProtection? protection,  bool protecting)?  $default,) {final _that = this;
 switch (_that) {
 case _ConversionView() when $default != null:
-return $default(_that.phase,_that.plan,_that.progress,_that.failure);case _:
+return $default(_that.phase,_that.plan,_that.progress,_that.failure,_that.protection,_that.protecting);case _:
   return null;
 
 }
@@ -500,13 +502,15 @@ return $default(_that.phase,_that.plan,_that.progress,_that.failure);case _:
 
 
 class _ConversionView implements ConversionView {
-  const _ConversionView({required this.phase, this.plan, this.progress, this.failure});
+  const _ConversionView({required this.phase, this.plan, this.progress, this.failure, this.protection, this.protecting = false});
   
 
 @override final  ConversionPhase phase;
 @override final  ConversionPlan? plan;
 @override final  double? progress;
 @override final  ConversionFailure? failure;
+@override final  NewItemProtection? protection;
+@override@JsonKey() final  bool protecting;
 
 /// Create a copy of ConversionView
 /// with the given fields replaced by the non-null parameter values.
@@ -518,18 +522,18 @@ _$ConversionViewCopyWith<_ConversionView> get copyWith => __$ConversionViewCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConversionView&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.plan, plan) || other.plan == plan)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConversionView&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.plan, plan) || other.plan == plan)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.protection, protection) || other.protection == protection)&&(identical(other.protecting, protecting) || other.protecting == protecting));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,phase,plan,progress,failure);
+    return Object.hash(runtimeType,phase,plan,progress,failure,protection,protecting);
 }
 
 @override
 String toString() {
-    return 'ConversionView(phase: $phase, plan: $plan, progress: $progress, failure: $failure)';
+    return 'ConversionView(phase: $phase, plan: $plan, progress: $progress, failure: $failure, protection: $protection, protecting: $protecting)';
 }
 
 
@@ -540,7 +544,7 @@ abstract mixin class _$ConversionViewCopyWith<$Res> implements $ConversionViewCo
   factory _$ConversionViewCopyWith(_ConversionView value, $Res Function(_ConversionView) _then) = __$ConversionViewCopyWithImpl;
 @override @useResult
 $Res call({
- ConversionPhase phase, ConversionPlan? plan, double? progress, ConversionFailure? failure
+ ConversionPhase phase, ConversionPlan? plan, double? progress, ConversionFailure? failure, NewItemProtection? protection, bool protecting
 });
 
 
@@ -557,13 +561,15 @@ class __$ConversionViewCopyWithImpl<$Res>
 
 /// Create a copy of ConversionView
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? phase = null,Object? plan = freezed,Object? progress = freezed,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? phase = null,Object? plan = freezed,Object? progress = freezed,Object? failure = freezed,Object? protection = freezed,Object? protecting = null,}) {
   return _then(_ConversionView(
 phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
 as ConversionPhase,plan: freezed == plan ? _self.plan : plan // ignore: cast_nullable_to_non_nullable
 as ConversionPlan?,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as double?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as ConversionFailure?,
+as ConversionFailure?,protection: freezed == protection ? _self.protection : protection // ignore: cast_nullable_to_non_nullable
+as NewItemProtection?,protecting: null == protecting ? _self.protecting : protecting // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

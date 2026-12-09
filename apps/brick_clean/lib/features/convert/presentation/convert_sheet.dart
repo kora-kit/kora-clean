@@ -43,10 +43,9 @@ class ConvertSheet extends ConsumerWidget {
         cancelLabel: l10n.convertCancel,
         onCancel: controller.cancel,
       ),
-      ConversionPhase.done => _Closing(
-        message: l10n.convertDone,
-        tone: BrickTone.success,
-        icon: Icons.check_circle_outline,
+      ConversionPhase.done => _Done(
+        view: view,
+        onProtect: controller.protectNewItem,
         onClose: close,
       ),
       ConversionPhase.failed => _Closing(
@@ -90,6 +89,57 @@ class _Ready extends StatelessWidget {
           variant: BrickButtonVariant.quiet,
           onPressed: onClose,
         ),
+      ],
+    );
+  }
+}
+
+class _Done extends StatelessWidget {
+  const new({
+    required this.view,
+    required this.onProtect,
+    required this.onClose,
+  });
+
+  final ConversionView view;
+  final VoidCallback onProtect;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final gap = context.brick.spacing.sm;
+    final protection = view.protection;
+    final failure = view.failure;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        BrickStatusBanner(
+          message: l10n.convertDone,
+          tone: BrickTone.success,
+          icon: Icons.check_circle_outline,
+        ),
+        SizedBox(height: gap),
+        if (protection != null)
+          BrickListItem(
+            icon: Icons.shield_outlined,
+            title: l10n.convertProtection(protection),
+          )
+        else ...[
+          if (failure != null)
+            BrickListItem(
+              icon: Icons.info_outline,
+              title: l10n.convertProtectFailed,
+            ),
+          BrickButton(
+            label: l10n.convertProtect,
+            variant: BrickButtonVariant.secondary,
+            loading: view.protecting,
+            onPressed: onProtect,
+          ),
+        ],
+        SizedBox(height: gap),
+        BrickButton(label: l10n.convertClose, onPressed: onClose),
       ],
     );
   }

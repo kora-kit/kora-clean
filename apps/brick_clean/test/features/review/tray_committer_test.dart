@@ -103,4 +103,19 @@ void main() {
     expect(_ok(await repository.pending()), isEmpty);
     expect(_ok(await repository.trayItems(session)), hasLength(2));
   });
+
+  test('a burst frame the library no longer holds is left out of the batch '
+      'and never requested', () async {
+    final (repository, remover, session) = await _trayOf(3);
+    final tray = _ok(await repository.trayItems(session));
+    final missing = tray.first.platformId;
+    repository.framePlatformIds.addAll(tray.take(2).map((i) => i.platformId));
+    remover.library.remove(missing);
+    final result = _ok(
+      await TrayCommitter(repository, remover).commit(session),
+    );
+    expect(result.outcome, BatchOutcome.allRemoved);
+    final requested = remover.requests.expand((ids) => ids).toSet();
+    expect(requested, tray.skip(1).map((i) => i.platformId).toSet());
+  });
 }

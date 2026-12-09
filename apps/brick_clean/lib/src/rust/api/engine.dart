@@ -42,6 +42,8 @@ abstract class CleanEngine implements RustOpaqueInterface {
     required int offsetMinutes,
   });
 
+  Future<int> markFramesGone({required List<String> platformIds});
+
   Future<CleanScanBatch> nextScanWork({
     required String scanId,
     required int limit,
@@ -75,6 +77,8 @@ abstract class CleanEngine implements RustOpaqueInterface {
     int? perRequestLimit,
     int? batchSize,
   });
+
+  Future<CleanNewItemProtection> protectNewItem({required String planId});
 
   Future<List<CleanQueueItem>> queueItems({required String sessionId});
 
@@ -142,6 +146,8 @@ abstract class CleanEngine implements RustOpaqueInterface {
   });
 
   Future<CleanSyncCounts> syncLibraryPage({required CleanSyncPage page});
+
+  Future<List<String>> trayFrames({required String sessionId});
 
   Future<List<CleanQueueItem>> trayItems({required String sessionId});
 

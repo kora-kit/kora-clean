@@ -59,7 +59,7 @@ final class ConversionControllerProvider
 }
 
 String _$conversionControllerHash() =>
-    r'3a593be8798ed5003df453823a091959247e5757';
+    r'5cea90c0dcc7ad2f656b15e1e5a9ee87d64a54d4';
 
 final class ConversionControllerFamily extends $Family
     with

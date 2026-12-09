@@ -180,6 +180,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanMonthCount dco_decode_clean_month_count(dynamic raw);
 
   @protected
+  CleanNewItemProtection dco_decode_clean_new_item_protection(dynamic raw);
+
+  @protected
   CleanPartChunk dco_decode_clean_part_chunk(dynamic raw);
 
   @protected
@@ -516,6 +519,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanMonthCount sse_decode_clean_month_count(SseDeserializer deserializer);
+
+  @protected
+  CleanNewItemProtection sse_decode_clean_new_item_protection(
+    SseDeserializer deserializer,
+  );
 
   @protected
   CleanPartChunk sse_decode_clean_part_chunk(SseDeserializer deserializer);
@@ -951,6 +959,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_clean_month_count(
     CleanMonthCount self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_new_item_protection(
+    CleanNewItemProtection self,
     SseSerializer serializer,
   );
 

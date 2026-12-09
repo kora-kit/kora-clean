@@ -60,6 +60,7 @@ pub enum ConversionRefusal {
     AlreadyRecorded,
     NewItemNotSmaller,
     InvalidReport,
+    NotWritten,
 }
 
 impl Command for PlanConversion {
@@ -90,6 +91,22 @@ impl Command for RecordConversion {
     type Output = Result<ConversionRecorded, ConversionRefusal>;
 }
 
+pub struct ProtectNewItem {
+    pub plan_id: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum NewItemProtection {
+    Protected,
+    WhenSynced,
+}
+
+impl Command for ProtectNewItem {
+    const NAME: &'static str = "clean.conversion.protect";
+    type Output = Result<NewItemProtection, ConversionRefusal>;
+}
+
 pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), CommandError> {
     let s = store.clone();
     bus.register(move |command: PlanConversion| {
@@ -98,6 +115,10 @@ pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), Command
     let s = store.clone();
     bus.register(move |command: RecordConversion| {
         s.command::<RecordConversion, _>(|store| store.transaction(|tx| record(tx, &command)))
+    })?;
+    let s = store.clone();
+    bus.register(move |command: ProtectNewItem| {
+        s.command::<ProtectNewItem, _>(|store| store.transaction(|tx| protect(tx, &command.plan_id)))
     })?;
     Ok(())
 }
@@ -281,4 +302,53 @@ fn tray_count(connection: &Connection, session_id: &str) -> Result<u32, StorageE
         .len()
         .try_into()
         .unwrap_or(u32::MAX))
+}
+
+fn protect(
+    connection: &Connection,
+    plan_id: &str,
+) -> Result<Result<NewItemProtection, ConversionRefusal>, StorageError> {
+    let state: Option<String> = connection
+        .query_row(
+            "SELECT state FROM clean_conversions WHERE id = ?1;",
+            params![plan_id],
+            |row| row.get(0),
+        )
+        .optional()?;
+    match state.as_deref() {
+        None => return Ok(Err(ConversionRefusal::UnknownPlan)),
+        Some("written") => {}
+        Some(_) => return Ok(Err(ConversionRefusal::NotWritten)),
+    }
+    connection.execute(
+        "UPDATE clean_conversions SET protect_new = 1 WHERE id = ?1;",
+        params![plan_id],
+    )?;
+    apply_pending_protects(connection)?;
+    let protected: bool = connection.query_row(
+        "SELECT EXISTS (SELECT 1 FROM clean_conversions c JOIN clean_assets a ON a.platform_id = c.new_platform_id \
+         JOIN clean_protect_marks p ON p.asset_id = a.id WHERE c.id = ?1);",
+        params![plan_id],
+        |row| row.get(0),
+    )?;
+    Ok(Ok(if protected {
+        NewItemProtection::Protected
+    } else {
+        NewItemProtection::WhenSynced
+    }))
+}
+
+pub(crate) fn apply_pending_protects(connection: &Connection) -> Result<(), StorageError> {
+    connection.execute(
+        "INSERT OR IGNORE INTO clean_protect_marks (asset_id, created_at) \
+         SELECT a.id, ?1 FROM clean_conversions c JOIN clean_assets a ON a.platform_id = c.new_platform_id \
+         WHERE c.protect_new = 1 AND c.state = 'written';",
+        params![now()],
+    )?;
+    connection.execute(
+        "UPDATE clean_conversions SET protect_new = 0 WHERE protect_new = 1 AND state = 'written' \
+         AND EXISTS (SELECT 1 FROM clean_assets a WHERE a.platform_id = clean_conversions.new_platform_id);",
+        [],
+    )?;
+    Ok(())
 }

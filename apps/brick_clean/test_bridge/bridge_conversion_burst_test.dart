@@ -126,6 +126,10 @@ void main() {
       ),
     );
     expect(tray, 1);
+    expect(
+      _ok(await repository.protectNewItem(plan.planId)),
+      NewItemProtection.whenSynced,
+    );
   });
 
   test('burst frames removed in the picker join the tray, never the '
@@ -158,5 +162,9 @@ void main() {
       await BridgeReviewRepository(() => engine).trayItems(session),
     );
     expect(tray.map((i) => i.platformId), ['f2']);
+    final review = BridgeReviewRepository(() => engine);
+    expect(_ok(await review.trayFrames(session)), ['f2']);
+    expect(_ok(await review.markFramesGone(['f2', 'burst'])), 1);
+    expect(_ok(await review.trayItems(session)), isEmpty);
   });
 }

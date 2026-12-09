@@ -111,6 +111,30 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the new copy is not protected until the user asks, and then '
+      'the sheet says so', (tester) async {
+    final repository = MemoryConversionRepository();
+    final converter = MemoryMediaConverter(
+      outcome: const ConverterWritten(platformId: 'new', byteSize: 1),
+      library: const {'new': 100000000},
+    );
+    await _pump(tester, _video(), repository: repository, converter: converter);
+    await tester.tap(_button(_l10n.toolCompressVideo));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(_l10n.convertVideoStart));
+    await tester.pumpAndSettle();
+    await tester.tap(_button(_l10n.convertVideoStart));
+    await tester.pumpAndSettle();
+    expect(repository.protectedPlans, isEmpty);
+    await tester.ensureVisible(find.text(_l10n.convertProtect));
+    await tester.pumpAndSettle();
+    await tester.tap(_button(_l10n.convertProtect));
+    await tester.pumpAndSettle();
+    expect(repository.protectedPlans, hasLength(1));
+    expect(find.text(_l10n.convertProtectWhenSynced), findsOneWidget);
+    expect(find.text(_l10n.convertProtect), findsNothing);
+  });
+
   testWidgets('a refused plan says why and offers no way to start', (
     tester,
   ) async {

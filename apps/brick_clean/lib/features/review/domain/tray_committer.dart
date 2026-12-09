@@ -22,6 +22,8 @@ class TrayCommitter {
     String sessionId, {
     int? batchSize,
   }) async {
+    final checked = await _dropMissingFrames(sessionId);
+    if (checked case Err(:final failure)) return Err(failure);
     final prepared = await _repository.prepare(
       sessionId,
       perRequestLimit: _remover.perRequestLimit,
@@ -36,6 +38,23 @@ class TrayCommitter {
           if (!await _remover.requestRemoval(chunk)) failed = true;
         }
         return await _settle(batch.batchId, batch.platformIds, failed: failed);
+    }
+  }
+
+  Future<Result<int, ReviewFailure>> _dropMissingFrames(
+    String sessionId,
+  ) async {
+    final frames = await _repository.trayFrames(sessionId);
+    switch (frames) {
+      case Err(:final failure):
+        return Err(failure);
+      case Ok(value: final ids):
+        if (ids.isEmpty) return const Ok(0);
+        final gone = await _remover.goneOf(ids);
+        if (gone.isEmpty) return const Ok(0);
+        return await _repository.markFramesGone(
+          ids.where(gone.contains).toList(growable: false),
+        );
     }
   }
 

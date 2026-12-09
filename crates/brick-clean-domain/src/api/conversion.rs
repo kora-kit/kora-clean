@@ -1,6 +1,7 @@
 use super::engine::CleanFailure;
 use crate::commands::{
-    ConversionKind, ConversionPlan, ConversionRecorded, ConversionRefusal, ConversionReport, NotConvertible,
+    ConversionKind, ConversionPlan, ConversionRecorded, ConversionRefusal, ConversionReport, NewItemProtection,
+    NotConvertible,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -22,6 +23,21 @@ pub struct CleanConversionPlan {
 pub enum CleanConversionReport {
     Written { platform_id: String, byte_size: i64 },
     Failed { code: String },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CleanNewItemProtection {
+    Protected,
+    WhenSynced,
+}
+
+impl From<NewItemProtection> for CleanNewItemProtection {
+    fn from(protection: NewItemProtection) -> Self {
+        match protection {
+            NewItemProtection::Protected => Self::Protected,
+            _ => Self::WhenSynced,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -82,6 +98,7 @@ impl From<ConversionRefusal> for CleanFailure {
             ConversionRefusal::AlreadyRecorded => "clean.conversion.already_recorded",
             ConversionRefusal::NewItemNotSmaller => "clean.conversion.not_smaller",
             ConversionRefusal::InvalidReport => "clean.conversion.invalid_report",
+            ConversionRefusal::NotWritten => "clean.conversion.not_written",
         };
         Self {
             code: code.to_owned(),

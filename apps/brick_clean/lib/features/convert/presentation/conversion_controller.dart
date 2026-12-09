@@ -30,6 +30,8 @@ abstract class ConversionView with _$ConversionView {
     ConversionPlan? plan,
     double? progress,
     ConversionFailure? failure,
+    NewItemProtection? protection,
+    @Default(false) bool protecting,
   }) = _ConversionView;
 }
 
@@ -95,4 +97,20 @@ class ConversionController extends _$ConversionController {
   }
 
   Future<void> cancel() => _runner.cancel();
+
+  Future<void> protectNewItem() async {
+    final plan = state.plan;
+    if (plan == null || state.phase != ConversionPhase.done) return;
+    if (state.protecting || state.protection != null) return;
+    state = state.copyWith(protecting: true);
+    final result = await _runner.protectNewItem(plan);
+    if (!ref.mounted) return;
+    state = switch (result) {
+      Ok(:final value) => state.copyWith(protecting: false, protection: value),
+      Err(:final failure) => state.copyWith(
+        protecting: false,
+        failure: failure,
+      ),
+    };
+  }
 }

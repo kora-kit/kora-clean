@@ -33,6 +33,7 @@ class MemoryReviewRepository implements ReviewRepository {
   final List<ReviewItem> _items;
   final Set<String> unavailable = {};
   final Set<String> protectedIds = {};
+  final Set<String> framePlatformIds = {};
   final List<MonthCount> monthCounts = [];
   final Map<String, _Session> _sessions = {};
   final Map<String, _Batch> _batches = {};
@@ -187,6 +188,27 @@ class MemoryReviewRepository implements ReviewRepository {
     final session = _sessions[sessionId];
     if (session == null) return const Err(ReviewSessionGone());
     return Ok(_tray(session));
+  }
+
+  @override
+  ReviewResult<List<String>> trayFrames(String sessionId) async {
+    final session = _sessions[sessionId];
+    if (session == null) return const Err(ReviewSessionGone());
+    return Ok([
+      for (final item in _tray(session))
+        if (framePlatformIds.contains(item.platformId)) item.platformId,
+    ]);
+  }
+
+  @override
+  ReviewResult<int> markFramesGone(List<String> platformIds) async {
+    final gone = _items.where(
+      (item) =>
+          framePlatformIds.contains(item.platformId) &&
+          platformIds.contains(item.platformId) &&
+          unavailable.add(item.assetId),
+    );
+    return Ok(gone.length);
   }
 
   @override

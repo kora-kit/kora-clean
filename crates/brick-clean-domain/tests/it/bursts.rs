@@ -230,3 +230,27 @@ fn undoing_a_burst_choice_reverses_every_frame_decision_together() {
     engine.undo_decision(session.clone()).unwrap();
     assert_eq!(engine.tray_items(session).unwrap().len(), 0);
 }
+
+#[test]
+fn frames_the_library_no_longer_holds_are_left_out_of_the_next_batch() {
+    let dir = tempfile::tempdir().unwrap();
+    let (engine, session, burst) = setup(&dir);
+    let picker = open_picker(&engine, &session, &burst, standard_frames());
+    let all: Vec<String> = picker.frames.iter().map(|f| f.item.asset_id.clone()).collect();
+    engine.resolve_burst(session.clone(), burst, all).unwrap();
+    let listed: BTreeSet<String> = engine.tray_frames(session.clone()).unwrap().into_iter().collect();
+    let expected: BTreeSet<String> = ["f-soft", "f-picked", "f-sharp", "f-other"]
+        .into_iter()
+        .map(String::from)
+        .collect();
+    assert_eq!(listed, expected);
+    let marked = engine
+        .mark_frames_gone(vec!["f-soft".into(), "f-other".into(), "other".into(), "burst".into()])
+        .unwrap();
+    assert_eq!(marked, 2);
+    let batch = engine.prepare_batch(session.clone(), None, None).unwrap();
+    let ids: BTreeSet<String> = batch.platform_ids.into_iter().collect();
+    let kept: BTreeSet<String> = ["f-picked", "f-sharp"].into_iter().map(String::from).collect();
+    assert_eq!(ids, kept);
+    assert_eq!(engine.library_status().unwrap().available_photos, 2);
+}

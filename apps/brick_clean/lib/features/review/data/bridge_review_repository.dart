@@ -158,6 +158,17 @@ class BridgeReviewRepository implements ReviewRepository {
   );
 
   @override
+  ReviewResult<List<String>> trayFrames(String sessionId) => _guard(
+    () async => await (await _engine()).trayFrames(sessionId: sessionId),
+  );
+
+  @override
+  ReviewResult<int> markFramesGone(List<String> platformIds) => _guard(
+    () async =>
+        await (await _engine()).markFramesGone(platformIds: platformIds),
+  );
+
+  @override
   ReviewResult<PreparedBatch> prepare(
     String sessionId, {
     int? perRequestLimit,

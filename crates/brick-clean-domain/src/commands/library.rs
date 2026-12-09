@@ -263,6 +263,7 @@ fn sync_page(store: &SharedStore, page: SyncLibraryPage) -> Result<Result<SyncCo
                     Applied::Same => {}
                 }
             }
+            super::conversion::apply_pending_protects(tx)?;
             if page.last {
                 let gone = tx.execute(
                     "UPDATE clean_assets SET available = 0 WHERE available = 1 AND frame_of IS NULL AND last_seen_generation < ?1;",

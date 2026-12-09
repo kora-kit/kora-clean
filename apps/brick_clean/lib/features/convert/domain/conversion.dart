@@ -16,6 +16,8 @@ abstract class ConversionPlan with _$ConversionPlan {
   }) = _ConversionPlan;
 }
 
+enum NewItemProtection { protected, whenSynced }
+
 sealed class ConverterOutcome {
   const new();
 }

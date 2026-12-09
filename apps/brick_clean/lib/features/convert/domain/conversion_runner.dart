@@ -39,6 +39,9 @@ class ConversionRunner {
 
   Future<void> cancel() => _converter.cancel();
 
+  ConversionResult<NewItemProtection> protectNewItem(ConversionPlan plan) =>
+      _repository.protectNewItem(plan.planId);
+
   Future<ConverterOutcome> _confirmed(ConverterOutcome outcome) async {
     if (outcome is! ConverterWritten) return outcome;
     final size = await _converter.librarySize(outcome.platformId);

@@ -1312,6 +1312,30 @@ abstract class AppLocalizations {
   /// **'The new copy is in your library and the original is in your tray.'**
   String get convertDone;
 
+  /// No description provided for @convertProtect.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect the new copy'**
+  String get convertProtect;
+
+  /// No description provided for @convertProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'The new copy is protected and stays out of every suggestion.'**
+  String get convertProtected;
+
+  /// No description provided for @convertProtectWhenSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'The new copy will be protected as soon as it appears in your library.'**
+  String get convertProtectWhenSynced;
+
+  /// No description provided for @convertProtectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The new copy could not be protected. Try again.'**
+  String get convertProtectFailed;
+
   /// No description provided for @convertCancelled.
   ///
   /// In en, this message translates to:

@@ -56,6 +56,17 @@ class BridgeConversionRepository implements ConversionRepository {
         return recorded.trayCount;
       });
 
+  @override
+  ConversionResult<NewItemProtection> protectNewItem(String planId) => _guard(
+    () async {
+      final protection = await (await _engine()).protectNewItem(planId: planId);
+      return switch (protection) {
+        rust.CleanNewItemProtection.protected => NewItemProtection.protected,
+        rust.CleanNewItemProtection.whenSynced => NewItemProtection.whenSynced,
+      };
+    },
+  );
+
   Future<Result<T, ConversionFailure>> _guard<T>(
     Future<T> Function() call,
   ) async {

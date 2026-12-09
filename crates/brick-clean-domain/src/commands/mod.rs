@@ -18,10 +18,13 @@ use brick_engine::{CommandBus, CommandError, SharedStore};
 pub use batch::{
     BatchOutcome, BatchResult, ListPendingBatches, PendingBatch, PrepareBatch, PreparedBatch, SettleBatch,
 };
-pub use burst::{BurstFrame, BurstFrameInput, BurstPicker, BurstRefusal, BurstResolution, OpenBurst, ResolveBurst};
+pub use burst::{
+    BurstFrame, BurstFrameInput, BurstPicker, BurstRefusal, BurstResolution, ListTrayFrames, MarkFramesGone, OpenBurst,
+    ResolveBurst,
+};
 pub use conversion::{
-    ConversionKind, ConversionPlan, ConversionRecorded, ConversionRefusal, ConversionReport, NotConvertible,
-    PlanConversion, RecordConversion,
+    ConversionKind, ConversionPlan, ConversionRecorded, ConversionRefusal, ConversionReport, NewItemProtection,
+    NotConvertible, PlanConversion, ProtectNewItem, RecordConversion,
 };
 pub use groups::{
     DismissGroup, Group, GroupList, GroupListKind, GroupMember, GroupRefusal, GroupResolution, ListGroups, ResolveGroup,

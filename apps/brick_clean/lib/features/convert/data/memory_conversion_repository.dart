@@ -8,6 +8,7 @@ class MemoryConversionRepository implements ConversionRepository {
 
   final ConversionFailure? planFailure;
   final Map<String, ConverterOutcome> recorded = {};
+  final Set<String> protectedPlans = {};
   int trayCount = 0;
   int _plans = 0;
 
@@ -33,6 +34,15 @@ class MemoryConversionRepository implements ConversionRepository {
             : null,
       ),
     );
+  }
+
+  @override
+  ConversionResult<NewItemProtection> protectNewItem(String planId) async {
+    if (recorded[planId] is! ConverterWritten) {
+      return const Err(ConversionUnexpected('clean.conversion.not_written'));
+    }
+    protectedPlans.add(planId);
+    return const Ok(NewItemProtection.whenSynced);
   }
 
   @override

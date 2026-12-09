@@ -1,4 +1,4 @@
-use brick_clean_domain::api::conversion::{CleanConversionKind, CleanConversionReport};
+use brick_clean_domain::api::conversion::{CleanConversionKind, CleanConversionReport, CleanNewItemProtection};
 use brick_clean_domain::api::engine::CleanEngine;
 use brick_clean_domain::api::library::{
     CleanAccessLevel, CleanAssetMetadata, CleanCompoundKind, CleanMediaKind, CleanSyncPage,
@@ -210,4 +210,52 @@ fn items_not_on_the_device_or_without_room_for_the_new_item_are_refused() {
     );
     let resumed = engine.resume_session(session, CleanAlbumUpdate::Unchanged).unwrap();
     assert_eq!(resumed.tray.count, 0);
+}
+
+#[test]
+fn a_new_copy_the_user_asked_to_protect_is_protected_once_sync_sees_it() {
+    let dir = tempfile::tempdir().unwrap();
+    let original = video("v", 400 * MB, 60.0, 1080, true);
+    let (engine, session) = library(&dir, vec![original.clone()]);
+    let asset = asset_id(&engine, &session, "v");
+    let plan_id = plan(&engine, &session, &asset).unwrap();
+    let early = engine.protect_new_item(plan_id.clone());
+    assert_eq!(
+        early.err().map(|f| f.code).as_deref(),
+        Some("clean.conversion.not_written")
+    );
+    engine
+        .record_conversion(plan_id.clone(), written("new", 100 * MB))
+        .unwrap();
+    assert!(matches!(
+        engine.protect_new_item(plan_id.clone()).unwrap(),
+        CleanNewItemProtection::WhenSynced
+    ));
+    engine
+        .sync_library_page(CleanSyncPage {
+            generation: 2,
+            access: CleanAccessLevel::Full,
+            items: vec![
+                original,
+                video("new", 100 * MB, 60.0, 1080, true),
+                video("other", 300 * MB, 60.0, 1080, true),
+            ],
+            last: true,
+        })
+        .unwrap();
+    let fresh = engine
+        .start_session(CleanQueue::Newest, CleanMediaFilter::All, Vec::new())
+        .unwrap();
+    let listed: Vec<String> = engine
+        .queue_items(fresh.session_id)
+        .unwrap()
+        .into_iter()
+        .map(|item| item.platform_id)
+        .collect();
+    assert!(!listed.contains(&"new".to_owned()));
+    assert!(listed.contains(&"other".to_owned()));
+    assert!(matches!(
+        engine.protect_new_item(plan_id).unwrap(),
+        CleanNewItemProtection::Protected
+    ));
 }

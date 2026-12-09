@@ -947,6 +947,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'The new copy is in your library and the original is in your tray.';
 
   @override
+  String get convertProtect => 'Protect the new copy';
+
+  @override
+  String get convertProtected =>
+      'The new copy is protected and stays out of every suggestion.';
+
+  @override
+  String get convertProtectWhenSynced =>
+      'The new copy will be protected as soon as it appears in your library.';
+
+  @override
+  String get convertProtectFailed =>
+      'The new copy could not be protected. Try again.';
+
+  @override
   String get convertCancelled =>
       'Stopped. Nothing was added and your original is unchanged.';
 

@@ -7,11 +7,12 @@ use uuid::Uuid;
 use super::now;
 use super::review::{
     DecisionValue, ITEM_COLUMNS, QueueItem, ReviewRefusal, asset_locked, current_decision, insert_decision,
-    item_from_row, open_session,
+    item_from_row, open_session, tray_items,
 };
 use super::similarity::{Preview, PreviewCheck};
 
 const MAX_FRAMES: usize = 500;
+const MAX_GONE: usize = 5_000;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BurstFrameInput {
@@ -76,6 +77,24 @@ impl Command for ResolveBurst {
     type Output = Result<BurstResolution, BurstRefusal>;
 }
 
+pub struct ListTrayFrames {
+    pub session_id: String,
+}
+
+impl Command for ListTrayFrames {
+    const NAME: &'static str = "clean.frame.list";
+    type Output = Result<Vec<String>, BurstRefusal>;
+}
+
+pub struct MarkFramesGone {
+    pub platform_ids: Vec<String>,
+}
+
+impl Command for MarkFramesGone {
+    const NAME: &'static str = "clean.frame.mark_gone";
+    type Output = Result<u32, BurstRefusal>;
+}
+
 pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), CommandError> {
     let s = store.clone();
     bus.register(move |command: OpenBurst| {
@@ -84,6 +103,14 @@ pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), Command
     let s = store.clone();
     bus.register(move |command: ResolveBurst| {
         s.command::<ResolveBurst, _>(|store| store.transaction(|tx| resolve(tx, &command)))
+    })?;
+    let s = store.clone();
+    bus.register(move |command: ListTrayFrames| {
+        s.command::<ListTrayFrames, _>(|store| tray_frames(store.connection(), &command.session_id))
+    })?;
+    let s = store.clone();
+    bus.register(move |command: MarkFramesGone| {
+        s.command::<MarkFramesGone, _>(|store| store.transaction(|tx| mark_gone(tx, &command.platform_ids)))
     })?;
     Ok(())
 }
@@ -294,4 +321,39 @@ fn resolve(
         insert_decision(connection, &command.session_id, id, value, Some(&action_id))?;
     }
     Ok(Ok(BurstResolution { kept, removed }))
+}
+
+fn tray_frames(connection: &Connection, session_id: &str) -> Result<Result<Vec<String>, BurstRefusal>, StorageError> {
+    if let Err(refusal) = open_session(connection, session_id)? {
+        return Ok(Err(BurstRefusal::Review(refusal)));
+    }
+    Ok(Ok(tray_items(connection, session_id)?
+        .into_iter()
+        .map(|item| item.asset_id)
+        .filter_map(|id| {
+            connection
+                .query_row(
+                    "SELECT platform_id FROM clean_assets WHERE id = ?1 AND frame_of IS NOT NULL;",
+                    params![id],
+                    |row| row.get::<_, String>(0),
+                )
+                .optional()
+                .transpose()
+        })
+        .collect::<Result<Vec<_>, _>>()?))
+}
+
+fn mark_gone(connection: &Connection, platform_ids: &[String]) -> Result<Result<u32, BurstRefusal>, StorageError> {
+    if platform_ids.len() > MAX_GONE {
+        return Ok(Err(BurstRefusal::TooManyFrames));
+    }
+    let mut marked = 0_u32;
+    for id in platform_ids {
+        let changed = connection.execute(
+            "UPDATE clean_assets SET available = 0 WHERE platform_id = ?1 AND frame_of IS NOT NULL AND available = 1;",
+            params![id],
+        )?;
+        marked = marked.saturating_add(u32::try_from(changed).unwrap_or(0));
+    }
+    Ok(Ok(marked))
 }

@@ -13,4 +13,6 @@ abstract interface class ConversionRepository {
   });
 
   ConversionResult<int> record(String planId, ConverterOutcome outcome);
+
+  ConversionResult<NewItemProtection> protectNewItem(String planId);
 }
