@@ -537,5 +537,96 @@
   "exportSaved": "Your data was saved",
   "exportCancelled": "Nothing was saved",
   "exportFailed": "The file could not be saved",
-  "insightsFailureNotWritable": "The export could not be written"
+  "insightsFailureNotWritable": "The export could not be written",
+  "statsConverted": "{size} returned by making items smaller",
+  "@statsConverted": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTotal": "{size} in total",
+  "@statsTotal": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "trayCoveredFrames": "{count, plural, =1{1 burst frame left the tray because its whole burst is in it.} other{{count} burst frames left the tray because their whole burst is in it.}}",
+  "@trayCoveredFrames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toolCompressVideo": "Make smaller",
+  "toolPairedStill": "Keep the photo only",
+  "toolBurstPicker": "Choose frames",
+  "convertVideoTitle": "Make this video smaller",
+  "convertStillTitle": "Keep only the photo",
+  "convertVideoStart": "Make a smaller copy",
+  "convertStillStart": "Make a photo copy",
+  "convertNotNow": "Not now",
+  "convertClose": "Close",
+  "convertPlanning": "Working out the new size",
+  "convertRunning": "Writing the new copy",
+  "convertCancel": "Stop",
+  "convertEstimateSizes": "About {after} instead of {before}",
+  "@convertEstimateSizes": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "convertEstimateUnknown": "The new size is known once the copy is written",
+  "convertTrashNote": "The new copy is added to your library. The original then joins your tray and goes to the system trash only when you confirm it there.",
+  "convertVideoMetadata": "The copy is made by your device's own encoder and keeps the capture time. Other details, such as location, carry over only as far as that encoder keeps them; nothing new is added.",
+  "convertStillMetadata": "The copy is the photo part of the original and keeps the capture time. Other details carry over as the system keeps them; nothing new is added.",
+  "convertDone": "The new copy is in your library and the original is in your tray.",
+  "convertCancelled": "Stopped. Nothing was added and your original is unchanged.",
+  "convertFailed": "The copy could not be made. Your original is unchanged.",
+  "convertRefusedNotOnDevice": "This item is not stored on this device, so it can't be converted.",
+  "convertRefusedLittleToGain": "A smaller copy would save too little to be worth it.",
+  "convertRefusedWrongKind": "This item can't be converted this way.",
+  "convertRefusedUnknownSize": "This video's size is unknown, so the saving can't be worked out.",
+  "convertRefusedNoSpace": "There is not enough free space on this device for the new copy.",
+  "convertRefusedNotFound": "The new copy was not found in your library. Your original is unchanged.",
+  "convertRefusedNotSmaller": "The new copy is not smaller. Your original is unchanged.",
+  "burstTitle": "Choose frames",
+  "burstExplain": "The cover photo of this burst is always kept. Choose which other frames to keep; the rest join your tray.",
+  "burstLoading": "Reading the frames",
+  "burstBestShot": "Suggested best shot",
+  "burstUserPicked": "Picked before",
+  "burstKeep": "Keep",
+  "burstRemove": "Remove",
+  "burstFrameLabel": "Frame {index}, {state}",
+  "@burstFrameLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "burstAccept": "{count, plural, =0{Keep every frame} =1{Send 1 frame to the tray} other{Send {count} frames to the tray}}",
+  "@burstAccept": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "burstNoFrames": "This burst has no other frames on this device.",
+  "burstUnavailable": "The frames of this burst could not be read.",
+  "burstDecidedRemove": "This whole burst is already marked remove, which removes every frame.",
+  "burstSaved": "Your choice is saved."
 }

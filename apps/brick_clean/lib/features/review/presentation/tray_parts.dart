@@ -31,6 +31,11 @@ class TrayList extends StatelessWidget {
             message: l10n.trayUnavailable(summary.unavailableCount),
             icon: Icons.info_outline,
           ),
+        if (summary.coveredFrames > 0)
+          BrickStatusBanner(
+            message: l10n.trayCoveredFrames(summary.coveredFrames),
+            icon: Icons.burst_mode_outlined,
+          ),
         for (final item in view.items)
           _TrayItem(sessionId: sessionId, item: item, enabled: !view.busy),
       ],

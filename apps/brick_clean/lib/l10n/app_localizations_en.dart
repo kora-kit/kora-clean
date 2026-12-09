@@ -862,4 +862,175 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get insightsFailureNotWritable => 'The export could not be written';
+
+  @override
+  String statsConverted(String size) {
+    return '$size returned by making items smaller';
+  }
+
+  @override
+  String statsTotal(String size) {
+    return '$size in total';
+  }
+
+  @override
+  String trayCoveredFrames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count burst frames left the tray because their whole burst is in it.',
+      one: '1 burst frame left the tray because its whole burst is in it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get toolCompressVideo => 'Make smaller';
+
+  @override
+  String get toolPairedStill => 'Keep the photo only';
+
+  @override
+  String get toolBurstPicker => 'Choose frames';
+
+  @override
+  String get convertVideoTitle => 'Make this video smaller';
+
+  @override
+  String get convertStillTitle => 'Keep only the photo';
+
+  @override
+  String get convertVideoStart => 'Make a smaller copy';
+
+  @override
+  String get convertStillStart => 'Make a photo copy';
+
+  @override
+  String get convertNotNow => 'Not now';
+
+  @override
+  String get convertClose => 'Close';
+
+  @override
+  String get convertPlanning => 'Working out the new size';
+
+  @override
+  String get convertRunning => 'Writing the new copy';
+
+  @override
+  String get convertCancel => 'Stop';
+
+  @override
+  String convertEstimateSizes(String before, String after) {
+    return 'About $after instead of $before';
+  }
+
+  @override
+  String get convertEstimateUnknown =>
+      'The new size is known once the copy is written';
+
+  @override
+  String get convertTrashNote =>
+      'The new copy is added to your library. The original then joins your tray and goes to the system trash only when you confirm it there.';
+
+  @override
+  String get convertVideoMetadata =>
+      'The copy is made by your device\'s own encoder and keeps the capture time. Other details, such as location, carry over only as far as that encoder keeps them; nothing new is added.';
+
+  @override
+  String get convertStillMetadata =>
+      'The copy is the photo part of the original and keeps the capture time. Other details carry over as the system keeps them; nothing new is added.';
+
+  @override
+  String get convertDone =>
+      'The new copy is in your library and the original is in your tray.';
+
+  @override
+  String get convertCancelled =>
+      'Stopped. Nothing was added and your original is unchanged.';
+
+  @override
+  String get convertFailed =>
+      'The copy could not be made. Your original is unchanged.';
+
+  @override
+  String get convertRefusedNotOnDevice =>
+      'This item is not stored on this device, so it can\'t be converted.';
+
+  @override
+  String get convertRefusedLittleToGain =>
+      'A smaller copy would save too little to be worth it.';
+
+  @override
+  String get convertRefusedWrongKind =>
+      'This item can\'t be converted this way.';
+
+  @override
+  String get convertRefusedUnknownSize =>
+      'This video\'s size is unknown, so the saving can\'t be worked out.';
+
+  @override
+  String get convertRefusedNoSpace =>
+      'There is not enough free space on this device for the new copy.';
+
+  @override
+  String get convertRefusedNotFound =>
+      'The new copy was not found in your library. Your original is unchanged.';
+
+  @override
+  String get convertRefusedNotSmaller =>
+      'The new copy is not smaller. Your original is unchanged.';
+
+  @override
+  String get burstTitle => 'Choose frames';
+
+  @override
+  String get burstExplain =>
+      'The cover photo of this burst is always kept. Choose which other frames to keep; the rest join your tray.';
+
+  @override
+  String get burstLoading => 'Reading the frames';
+
+  @override
+  String get burstBestShot => 'Suggested best shot';
+
+  @override
+  String get burstUserPicked => 'Picked before';
+
+  @override
+  String get burstKeep => 'Keep';
+
+  @override
+  String get burstRemove => 'Remove';
+
+  @override
+  String burstFrameLabel(int index, String state) {
+    return 'Frame $index, $state';
+  }
+
+  @override
+  String burstAccept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send $count frames to the tray',
+      one: 'Send 1 frame to the tray',
+      zero: 'Keep every frame',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get burstNoFrames => 'This burst has no other frames on this device.';
+
+  @override
+  String get burstUnavailable => 'The frames of this burst could not be read.';
+
+  @override
+  String get burstDecidedRemove =>
+      'This whole burst is already marked remove, which removes every frame.';
+
+  @override
+  String get burstSaved => 'Your choice is saved.';
 }

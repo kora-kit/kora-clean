@@ -3,6 +3,8 @@ use std::path::Path;
 use brick_engine::{Engine, EngineError, GetEngineInfo, StorageKey};
 use flutter_rust_bridge::frb;
 
+use super::burst::{CleanBurstFrameInput, CleanBurstPicker, CleanBurstResolution};
+use super::conversion::{CleanConversionKind, CleanConversionPlan, CleanConversionRecorded, CleanConversionReport};
 use super::easy_wins::{
     CleanGroupList, CleanGroupListKind, CleanGroupResolution, CleanScanBatch, CleanScanInput, CleanScanKind,
     CleanScanProgress, CleanScanStarted,
@@ -16,9 +18,9 @@ use super::review::{
 };
 use crate::commands::{
     CancelScan, CloseSession, DismissGroup, ExportData, ListGroups, ListMonths, ListPendingBatches, ListQueue,
-    ListTray, LocalClock, NextScanWork, PrepareBatch, ReadLibraryStatus, ReadStats, ReadWidgetSnapshot, RecordDecision,
-    RecordDecisions, ResolveGroup, ResumeSession, SetProtected, SettleBatch, StartScan, StartSession, SubmitScanInput,
-    SyncLibraryPage, UndoDecision, register,
+    ListTray, LocalClock, NextScanWork, OpenBurst, PlanConversion, PrepareBatch, ReadLibraryStatus, ReadStats,
+    ReadWidgetSnapshot, RecordConversion, RecordDecision, RecordDecisions, ResolveBurst, ResolveGroup, ResumeSession,
+    SetProtected, SettleBatch, StartScan, StartSession, SubmitScanInput, SyncLibraryPage, UndoDecision, register,
 };
 use crate::schema::CLEAN_SCHEMA;
 
@@ -201,6 +203,62 @@ impl CleanEngine {
     pub fn read_stats(&self, now_ms: i64, offset_minutes: i32) -> Result<CleanStats, CleanFailure> {
         let clock = LocalClock { now_ms, offset_minutes };
         Ok(self.engine.dispatch(ReadStats { clock })?.into())
+    }
+
+    pub fn plan_conversion(
+        &self,
+        session_id: String,
+        asset_id: String,
+        kind: CleanConversionKind,
+        free_bytes: Option<i64>,
+    ) -> Result<CleanConversionPlan, CleanFailure> {
+        let command = PlanConversion {
+            session_id,
+            asset_id,
+            kind: kind.into(),
+            free_bytes,
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn record_conversion(
+        &self,
+        plan_id: String,
+        report: CleanConversionReport,
+    ) -> Result<CleanConversionRecorded, CleanFailure> {
+        let command = RecordConversion {
+            plan_id,
+            report: report.into(),
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn open_burst(
+        &self,
+        session_id: String,
+        burst_asset_id: String,
+        frames: Vec<CleanBurstFrameInput>,
+    ) -> Result<CleanBurstPicker, CleanFailure> {
+        let command = OpenBurst {
+            session_id,
+            burst_asset_id,
+            frames: frames.into_iter().map(Into::into).collect(),
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn resolve_burst(
+        &self,
+        session_id: String,
+        burst_asset_id: String,
+        remove: Vec<String>,
+    ) -> Result<CleanBurstResolution, CleanFailure> {
+        let command = ResolveBurst {
+            session_id,
+            burst_asset_id,
+            remove,
+        };
+        Ok(self.engine.dispatch(command)??.into())
     }
 
     pub fn widget_snapshot(&self, now_ms: i64, offset_minutes: i32) -> Result<CleanWidgetSnapshot, CleanFailure> {

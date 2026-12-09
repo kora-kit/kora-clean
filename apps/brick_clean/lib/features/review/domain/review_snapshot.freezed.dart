@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TraySummary {
 
- int get count; int get knownBytes; int get unknownSizeCount; int get unavailableCount;
+ int get count; int get knownBytes; int get unknownSizeCount; int get unavailableCount; int get coveredFrames;
 /// Create a copy of TraySummary
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $TraySummaryCopyWith<TraySummary> get copyWith => _$TraySummaryCopyWithImpl<Tray
 @override
 bool operator ==(Object other) {
   final _this = this as TraySummary;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TraySummary&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.knownBytes, _this.knownBytes) || other.knownBytes == _this.knownBytes)&&(identical(other.unknownSizeCount, _this.unknownSizeCount) || other.unknownSizeCount == _this.unknownSizeCount)&&(identical(other.unavailableCount, _this.unavailableCount) || other.unavailableCount == _this.unavailableCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TraySummary&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.knownBytes, _this.knownBytes) || other.knownBytes == _this.knownBytes)&&(identical(other.unknownSizeCount, _this.unknownSizeCount) || other.unknownSizeCount == _this.unknownSizeCount)&&(identical(other.unavailableCount, _this.unavailableCount) || other.unavailableCount == _this.unavailableCount)&&(identical(other.coveredFrames, _this.coveredFrames) || other.coveredFrames == _this.coveredFrames));
 }
 
 
 @override
 int get hashCode {
   final _this = this as TraySummary;
-  return Object.hash(runtimeType,_this.count,_this.knownBytes,_this.unknownSizeCount,_this.unavailableCount);
+  return Object.hash(runtimeType,_this.count,_this.knownBytes,_this.unknownSizeCount,_this.unavailableCount,_this.coveredFrames);
 }
 
 @override
 String toString() {
   final _this = this as TraySummary;
-  return 'TraySummary(count: ${_this.count}, knownBytes: ${_this.knownBytes}, unknownSizeCount: ${_this.unknownSizeCount}, unavailableCount: ${_this.unavailableCount})';
+  return 'TraySummary(count: ${_this.count}, knownBytes: ${_this.knownBytes}, unknownSizeCount: ${_this.unknownSizeCount}, unavailableCount: ${_this.unavailableCount}, coveredFrames: ${_this.coveredFrames})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $TraySummaryCopyWith<$Res>  {
   factory $TraySummaryCopyWith(TraySummary value, $Res Function(TraySummary) _then) = _$TraySummaryCopyWithImpl;
 @useResult
 $Res call({
- int count, int knownBytes, int unknownSizeCount, int unavailableCount
+ int count, int knownBytes, int unknownSizeCount, int unavailableCount, int coveredFrames
 });
 
 
@@ -68,12 +68,13 @@ class _$TraySummaryCopyWithImpl<$Res>
 
 /// Create a copy of TraySummary
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? knownBytes = null,Object? unknownSizeCount = null,Object? unavailableCount = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? knownBytes = null,Object? unknownSizeCount = null,Object? unavailableCount = null,Object? coveredFrames = null,}) {
   return _then(TraySummary(
 count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,knownBytes: null == knownBytes ? _self.knownBytes : knownBytes // ignore: cast_nullable_to_non_nullable
 as int,unknownSizeCount: null == unknownSizeCount ? _self.unknownSizeCount : unknownSizeCount // ignore: cast_nullable_to_non_nullable
 as int,unavailableCount: null == unavailableCount ? _self.unavailableCount : unavailableCount // ignore: cast_nullable_to_non_nullable
+as int,coveredFrames: null == coveredFrames ? _self.coveredFrames : coveredFrames // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -159,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count,  int knownBytes,  int unknownSizeCount,  int unavailableCount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count,  int knownBytes,  int unknownSizeCount,  int unavailableCount,  int coveredFrames)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TraySummary() when $default != null:
-return $default(_that.count,_that.knownBytes,_that.unknownSizeCount,_that.unavailableCount);case _:
+return $default(_that.count,_that.knownBytes,_that.unknownSizeCount,_that.unavailableCount,_that.coveredFrames);case _:
   return orElse();
 
 }
@@ -180,10 +181,10 @@ return $default(_that.count,_that.knownBytes,_that.unknownSizeCount,_that.unavai
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count,  int knownBytes,  int unknownSizeCount,  int unavailableCount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count,  int knownBytes,  int unknownSizeCount,  int unavailableCount,  int coveredFrames)  $default,) {final _that = this;
 switch (_that) {
 case _TraySummary():
-return $default(_that.count,_that.knownBytes,_that.unknownSizeCount,_that.unavailableCount);case _:
+return $default(_that.count,_that.knownBytes,_that.unknownSizeCount,_that.unavailableCount,_that.coveredFrames);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +201,10 @@ return $default(_that.count,_that.knownBytes,_that.unknownSizeCount,_that.unavai
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count,  int knownBytes,  int unknownSizeCount,  int unavailableCount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count,  int knownBytes,  int unknownSizeCount,  int unavailableCount,  int coveredFrames)?  $default,) {final _that = this;
 switch (_that) {
 case _TraySummary() when $default != null:
-return $default(_that.count,_that.knownBytes,_that.unknownSizeCount,_that.unavailableCount);case _:
+return $default(_that.count,_that.knownBytes,_that.unknownSizeCount,_that.unavailableCount,_that.coveredFrames);case _:
   return null;
 
 }
@@ -215,13 +216,14 @@ return $default(_that.count,_that.knownBytes,_that.unknownSizeCount,_that.unavai
 
 
 class _TraySummary implements TraySummary {
-  const _TraySummary({this.count = 0, this.knownBytes = 0, this.unknownSizeCount = 0, this.unavailableCount = 0});
+  const _TraySummary({this.count = 0, this.knownBytes = 0, this.unknownSizeCount = 0, this.unavailableCount = 0, this.coveredFrames = 0});
   
 
 @override@JsonKey() final  int count;
 @override@JsonKey() final  int knownBytes;
 @override@JsonKey() final  int unknownSizeCount;
 @override@JsonKey() final  int unavailableCount;
+@override@JsonKey() final  int coveredFrames;
 
 /// Create a copy of TraySummary
 /// with the given fields replaced by the non-null parameter values.
@@ -233,18 +235,18 @@ _$TraySummaryCopyWith<_TraySummary> get copyWith => __$TraySummaryCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TraySummary&&(identical(other.count, count) || other.count == count)&&(identical(other.knownBytes, knownBytes) || other.knownBytes == knownBytes)&&(identical(other.unknownSizeCount, unknownSizeCount) || other.unknownSizeCount == unknownSizeCount)&&(identical(other.unavailableCount, unavailableCount) || other.unavailableCount == unavailableCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TraySummary&&(identical(other.count, count) || other.count == count)&&(identical(other.knownBytes, knownBytes) || other.knownBytes == knownBytes)&&(identical(other.unknownSizeCount, unknownSizeCount) || other.unknownSizeCount == unknownSizeCount)&&(identical(other.unavailableCount, unavailableCount) || other.unavailableCount == unavailableCount)&&(identical(other.coveredFrames, coveredFrames) || other.coveredFrames == coveredFrames));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,count,knownBytes,unknownSizeCount,unavailableCount);
+    return Object.hash(runtimeType,count,knownBytes,unknownSizeCount,unavailableCount,coveredFrames);
 }
 
 @override
 String toString() {
-    return 'TraySummary(count: $count, knownBytes: $knownBytes, unknownSizeCount: $unknownSizeCount, unavailableCount: $unavailableCount)';
+    return 'TraySummary(count: $count, knownBytes: $knownBytes, unknownSizeCount: $unknownSizeCount, unavailableCount: $unavailableCount, coveredFrames: $coveredFrames)';
 }
 
 
@@ -255,7 +257,7 @@ abstract mixin class _$TraySummaryCopyWith<$Res> implements $TraySummaryCopyWith
   factory _$TraySummaryCopyWith(_TraySummary value, $Res Function(_TraySummary) _then) = __$TraySummaryCopyWithImpl;
 @override @useResult
 $Res call({
- int count, int knownBytes, int unknownSizeCount, int unavailableCount
+ int count, int knownBytes, int unknownSizeCount, int unavailableCount, int coveredFrames
 });
 
 
@@ -272,12 +274,13 @@ class __$TraySummaryCopyWithImpl<$Res>
 
 /// Create a copy of TraySummary
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? count = null,Object? knownBytes = null,Object? unknownSizeCount = null,Object? unavailableCount = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? count = null,Object? knownBytes = null,Object? unknownSizeCount = null,Object? unavailableCount = null,Object? coveredFrames = null,}) {
   return _then(_TraySummary(
 count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,knownBytes: null == knownBytes ? _self.knownBytes : knownBytes // ignore: cast_nullable_to_non_nullable
 as int,unknownSizeCount: null == unknownSizeCount ? _self.unknownSizeCount : unknownSizeCount // ignore: cast_nullable_to_non_nullable
 as int,unavailableCount: null == unavailableCount ? _self.unavailableCount : unavailableCount // ignore: cast_nullable_to_non_nullable
+as int,coveredFrames: null == coveredFrames ? _self.coveredFrames : coveredFrames // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

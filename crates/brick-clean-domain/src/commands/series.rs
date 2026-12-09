@@ -49,7 +49,7 @@ fn candidates(connection: &Connection, kind: SeriesKind) -> Result<Vec<Candidate
         "SELECT a.id, a.captured_at, IFNULL(a.duration_ms, 0), f.value FROM clean_assets a \
          JOIN clean_fingerprints f ON f.asset_id = a.id AND f.kind = 'gradient' AND f.version = ?1 \
          AND f.state = 'done' AND f.source_captured_at = a.captured_at AND f.source_size IS a.byte_size \
-         WHERE a.available = 1 AND a.on_device = 1 AND {} AND {NOT_PROTECTED} ORDER BY {order};",
+         WHERE a.available = 1 AND a.frame_of IS NULL AND a.on_device = 1 AND {} AND {NOT_PROTECTED} ORDER BY {order};",
         kind.filter()
     ))?;
     let rows = statement

@@ -13,6 +13,7 @@ abstract class SessionFigures with _$SessionFigures {
     required int removed,
     required int freedBytes,
     required int removedUnknownSize,
+    @Default(0) int convertedBytes,
   }) = _SessionFigures;
 }
 
@@ -28,6 +29,7 @@ abstract class ReviewStats with _$ReviewStats {
     required int currentStreak,
     required int longestStreak,
     required List<SessionFigures> sessions,
+    @Default(0) int convertedBytes,
   }) = _ReviewStats;
 }
 

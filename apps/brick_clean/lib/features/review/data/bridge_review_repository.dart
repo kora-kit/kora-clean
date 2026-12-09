@@ -314,6 +314,7 @@ class BridgeReviewRepository implements ReviewRepository {
           knownBytes: snapshot.tray.knownBytes,
           unknownSizeCount: snapshot.tray.unknownSizeCount,
           unavailableCount: snapshot.tray.unavailableCount,
+          coveredFrames: snapshot.tray.coveredFrames,
         ),
         canUndo: snapshot.canUndo,
         pendingBatchId: snapshot.pendingBatch,

@@ -53,6 +53,15 @@ class ReviewController extends _$ReviewController {
     });
   }
 
+  Future<void> reload() async {
+    final view = _view;
+    if (view == null) return;
+    await _apply(
+      view,
+      (repository) => repository.resume(view.snapshot.sessionId),
+    );
+  }
+
   void replace(ReviewSnapshot snapshot) {
     if (state case AsyncData(value: Ok(:final value))) {
       state = AsyncData(Ok(value.copyWith(snapshot: snapshot, notice: null)));

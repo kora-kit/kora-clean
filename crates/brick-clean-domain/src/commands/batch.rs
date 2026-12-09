@@ -218,7 +218,7 @@ fn settle(connection: &Connection, command: &SettleBatch) -> Result<Result<Batch
                 None => result.removed_unknown_size += 1,
             }
             connection.execute(
-                "UPDATE clean_assets SET available = 0 WHERE id = ?1;",
+                "UPDATE clean_assets SET available = 0 WHERE id = ?1 OR frame_of = ?1;",
                 params![item.asset_id],
             )?;
             "removed"

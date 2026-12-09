@@ -110,13 +110,18 @@ fn export(connection: &Connection, clock: LocalClock) -> Result<Result<ExportedD
         ])?,
         "batch_items": rows(connection, BATCH_ITEMS, &["batch_id", "asset_id", "ordinal", "byte_size", "result"])?,
         "protect_marks": rows(connection, PROTECT_MARKS, &["asset_id", "created_at_s"])?,
-        "conversions": [],
+        "conversions": rows(connection, CONVERSIONS, &[
+            "id", "session_id", "asset_id", "kind", "state", "original_size", "estimated_size", "new_size", "failure",
+            "created_at_s", "recorded_at_s",
+        ])?,
+        "burst_frames": rows(connection, BURST_FRAMES, &["asset_id", "burst_asset_id", "available"])?,
         "totals": {
             "reviewed": stats.reviewed,
             "kept": stats.kept,
             "skipped": stats.skipped,
             "removed": stats.removed,
             "freed_bytes": stats.freed_bytes,
+            "converted_bytes": stats.converted_bytes,
             "removed_unknown_size": stats.removed_unknown_size,
             "current_streak": stats.streaks.current,
             "longest_streak": stats.streaks.longest,
@@ -143,6 +148,12 @@ const BATCHES: &str = "SELECT id, session_id, created_at, state, outcome, settle
 
 const BATCH_ITEMS: &str = "SELECT batch_id, asset_id, ordinal, size_at_preparation, result FROM clean_batch_items \
      ORDER BY batch_id, ordinal;";
+
+const CONVERSIONS: &str = "SELECT id, session_id, asset_id, kind, state, original_size, estimated_size, new_size, \
+     failure, created_at, recorded_at FROM clean_conversions WHERE state <> 'planned' ORDER BY created_at, id;";
+
+const BURST_FRAMES: &str = "SELECT id, frame_of, available FROM clean_assets WHERE frame_of IS NOT NULL \
+     ORDER BY frame_of, id;";
 
 const PROTECT_MARKS: &str = "SELECT asset_id, created_at FROM clean_protect_marks ORDER BY created_at, asset_id;";
 

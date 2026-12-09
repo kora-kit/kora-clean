@@ -22,6 +22,16 @@ pub enum CleanPixelLayout {
     Rgba,
 }
 
+impl From<CleanPixelLayout> for PixelLayout {
+    fn from(layout: CleanPixelLayout) -> Self {
+        match layout {
+            CleanPixelLayout::Grey => Self::Grey,
+            CleanPixelLayout::Rgb => Self::Rgb,
+            CleanPixelLayout::Rgba => Self::Rgba,
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CleanScanProgress {
     pub finished: u32,
@@ -254,11 +264,7 @@ impl From<CleanScanInput> for ScanInput {
                 preview: Preview {
                     width,
                     height,
-                    layout: match layout {
-                        CleanPixelLayout::Grey => PixelLayout::Grey,
-                        CleanPixelLayout::Rgb => PixelLayout::Rgb,
-                        CleanPixelLayout::Rgba => PixelLayout::Rgba,
-                    },
+                    layout: layout.into(),
                     pixels,
                 },
             },

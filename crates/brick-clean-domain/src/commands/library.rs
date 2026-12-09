@@ -265,10 +265,15 @@ fn sync_page(store: &SharedStore, page: SyncLibraryPage) -> Result<Result<SyncCo
             }
             if page.last {
                 let gone = tx.execute(
-                    "UPDATE clean_assets SET available = 0 WHERE available = 1 AND last_seen_generation < ?1;",
+                    "UPDATE clean_assets SET available = 0 WHERE available = 1 AND frame_of IS NULL AND last_seen_generation < ?1;",
                     params![page.generation],
                 )?;
                 counts.unavailable = u32::try_from(gone).unwrap_or(u32::MAX);
+                tx.execute(
+                    "UPDATE clean_assets SET available = 0 WHERE available = 1 AND frame_of IN \
+                     (SELECT id FROM clean_assets WHERE frame_of IS NULL AND available = 0);",
+                    [],
+                )?;
             }
             tx.execute(
                 "UPDATE clean_library_sync SET generation = ?1, completed = ?2 WHERE id = 1;",
@@ -408,7 +413,7 @@ fn read_status(store: &SharedStore) -> Result<LibraryStatus, CommandError> {
         )?;
         let count = |kind: &str| -> Result<u32, StorageError> {
             let n: i64 = connection.query_row(
-                "SELECT COUNT(*) FROM clean_assets WHERE available = 1 AND media_kind = ?1;",
+                "SELECT COUNT(*) FROM clean_assets WHERE available = 1 AND frame_of IS NULL AND media_kind = ?1;",
                 params![kind],
                 |row| row.get(0),
             )?;

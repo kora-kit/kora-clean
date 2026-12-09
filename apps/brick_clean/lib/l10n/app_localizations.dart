@@ -1185,6 +1185,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The export could not be written'**
   String get insightsFailureNotWritable;
+
+  /// No description provided for @statsConverted.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} returned by making items smaller'**
+  String statsConverted(String size);
+
+  /// No description provided for @statsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} in total'**
+  String statsTotal(String size);
+
+  /// No description provided for @trayCoveredFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 burst frame left the tray because its whole burst is in it.} other{{count} burst frames left the tray because their whole burst is in it.}}'**
+  String trayCoveredFrames(int count);
+
+  /// No description provided for @toolCompressVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Make smaller'**
+  String get toolCompressVideo;
+
+  /// No description provided for @toolPairedStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the photo only'**
+  String get toolPairedStill;
+
+  /// No description provided for @toolBurstPicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose frames'**
+  String get toolBurstPicker;
+
+  /// No description provided for @convertVideoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make this video smaller'**
+  String get convertVideoTitle;
+
+  /// No description provided for @convertStillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep only the photo'**
+  String get convertStillTitle;
+
+  /// No description provided for @convertVideoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a smaller copy'**
+  String get convertVideoStart;
+
+  /// No description provided for @convertStillStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a photo copy'**
+  String get convertStillStart;
+
+  /// No description provided for @convertNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get convertNotNow;
+
+  /// No description provided for @convertClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get convertClose;
+
+  /// No description provided for @convertPlanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Working out the new size'**
+  String get convertPlanning;
+
+  /// No description provided for @convertRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing the new copy'**
+  String get convertRunning;
+
+  /// No description provided for @convertCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get convertCancel;
+
+  /// No description provided for @convertEstimateSizes.
+  ///
+  /// In en, this message translates to:
+  /// **'About {after} instead of {before}'**
+  String convertEstimateSizes(String before, String after);
+
+  /// No description provided for @convertEstimateUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The new size is known once the copy is written'**
+  String get convertEstimateUnknown;
+
+  /// No description provided for @convertTrashNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The new copy is added to your library. The original then joins your tray and goes to the system trash only when you confirm it there.'**
+  String get convertTrashNote;
+
+  /// No description provided for @convertVideoMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy is made by your device\'s own encoder and keeps the capture time. Other details, such as location, carry over only as far as that encoder keeps them; nothing new is added.'**
+  String get convertVideoMetadata;
+
+  /// No description provided for @convertStillMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy is the photo part of the original and keeps the capture time. Other details carry over as the system keeps them; nothing new is added.'**
+  String get convertStillMetadata;
+
+  /// No description provided for @convertDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The new copy is in your library and the original is in your tray.'**
+  String get convertDone;
+
+  /// No description provided for @convertCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Nothing was added and your original is unchanged.'**
+  String get convertCancelled;
+
+  /// No description provided for @convertFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy could not be made. Your original is unchanged.'**
+  String get convertFailed;
+
+  /// No description provided for @convertRefusedNotOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is not stored on this device, so it can\'t be converted.'**
+  String get convertRefusedNotOnDevice;
+
+  /// No description provided for @convertRefusedLittleToGain.
+  ///
+  /// In en, this message translates to:
+  /// **'A smaller copy would save too little to be worth it.'**
+  String get convertRefusedLittleToGain;
+
+  /// No description provided for @convertRefusedWrongKind.
+  ///
+  /// In en, this message translates to:
+  /// **'This item can\'t be converted this way.'**
+  String get convertRefusedWrongKind;
+
+  /// No description provided for @convertRefusedUnknownSize.
+  ///
+  /// In en, this message translates to:
+  /// **'This video\'s size is unknown, so the saving can\'t be worked out.'**
+  String get convertRefusedUnknownSize;
+
+  /// No description provided for @convertRefusedNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough free space on this device for the new copy.'**
+  String get convertRefusedNoSpace;
+
+  /// No description provided for @convertRefusedNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The new copy was not found in your library. Your original is unchanged.'**
+  String get convertRefusedNotFound;
+
+  /// No description provided for @convertRefusedNotSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'The new copy is not smaller. Your original is unchanged.'**
+  String get convertRefusedNotSmaller;
+
+  /// No description provided for @burstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose frames'**
+  String get burstTitle;
+
+  /// No description provided for @burstExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The cover photo of this burst is always kept. Choose which other frames to keep; the rest join your tray.'**
+  String get burstExplain;
+
+  /// No description provided for @burstLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the frames'**
+  String get burstLoading;
+
+  /// No description provided for @burstBestShot.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested best shot'**
+  String get burstBestShot;
+
+  /// No description provided for @burstUserPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked before'**
+  String get burstUserPicked;
+
+  /// No description provided for @burstKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get burstKeep;
+
+  /// No description provided for @burstRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get burstRemove;
+
+  /// No description provided for @burstFrameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame {index}, {state}'**
+  String burstFrameLabel(int index, String state);
+
+  /// No description provided for @burstAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Keep every frame} =1{Send 1 frame to the tray} other{Send {count} frames to the tray}}'**
+  String burstAccept(int count);
+
+  /// No description provided for @burstNoFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'This burst has no other frames on this device.'**
+  String get burstNoFrames;
+
+  /// No description provided for @burstUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The frames of this burst could not be read.'**
+  String get burstUnavailable;
+
+  /// No description provided for @burstDecidedRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'This whole burst is already marked remove, which removes every frame.'**
+  String get burstDecidedRemove;
+
+  /// No description provided for @burstSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice is saved.'**
+  String get burstSaved;
 }
 
 class _AppLocalizationsDelegate

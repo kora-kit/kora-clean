@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SessionFigures {
 
- String get sessionId; bool get open; int get reviewed; int get kept; int get skipped; int get removed; int get freedBytes; int get removedUnknownSize;
+ String get sessionId; bool get open; int get reviewed; int get kept; int get skipped; int get removed; int get freedBytes; int get removedUnknownSize; int get convertedBytes;
 /// Create a copy of SessionFigures
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $SessionFiguresCopyWith<SessionFigures> get copyWith => _$SessionFiguresCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as SessionFigures;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionFigures&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.open, _this.open) || other.open == _this.open)&&(identical(other.reviewed, _this.reviewed) || other.reviewed == _this.reviewed)&&(identical(other.kept, _this.kept) || other.kept == _this.kept)&&(identical(other.skipped, _this.skipped) || other.skipped == _this.skipped)&&(identical(other.removed, _this.removed) || other.removed == _this.removed)&&(identical(other.freedBytes, _this.freedBytes) || other.freedBytes == _this.freedBytes)&&(identical(other.removedUnknownSize, _this.removedUnknownSize) || other.removedUnknownSize == _this.removedUnknownSize));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionFigures&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.open, _this.open) || other.open == _this.open)&&(identical(other.reviewed, _this.reviewed) || other.reviewed == _this.reviewed)&&(identical(other.kept, _this.kept) || other.kept == _this.kept)&&(identical(other.skipped, _this.skipped) || other.skipped == _this.skipped)&&(identical(other.removed, _this.removed) || other.removed == _this.removed)&&(identical(other.freedBytes, _this.freedBytes) || other.freedBytes == _this.freedBytes)&&(identical(other.removedUnknownSize, _this.removedUnknownSize) || other.removedUnknownSize == _this.removedUnknownSize)&&(identical(other.convertedBytes, _this.convertedBytes) || other.convertedBytes == _this.convertedBytes));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SessionFigures;
-  return Object.hash(runtimeType,_this.sessionId,_this.open,_this.reviewed,_this.kept,_this.skipped,_this.removed,_this.freedBytes,_this.removedUnknownSize);
+  return Object.hash(runtimeType,_this.sessionId,_this.open,_this.reviewed,_this.kept,_this.skipped,_this.removed,_this.freedBytes,_this.removedUnknownSize,_this.convertedBytes);
 }
 
 @override
 String toString() {
   final _this = this as SessionFigures;
-  return 'SessionFigures(sessionId: ${_this.sessionId}, open: ${_this.open}, reviewed: ${_this.reviewed}, kept: ${_this.kept}, skipped: ${_this.skipped}, removed: ${_this.removed}, freedBytes: ${_this.freedBytes}, removedUnknownSize: ${_this.removedUnknownSize})';
+  return 'SessionFigures(sessionId: ${_this.sessionId}, open: ${_this.open}, reviewed: ${_this.reviewed}, kept: ${_this.kept}, skipped: ${_this.skipped}, removed: ${_this.removed}, freedBytes: ${_this.freedBytes}, removedUnknownSize: ${_this.removedUnknownSize}, convertedBytes: ${_this.convertedBytes})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $SessionFiguresCopyWith<$Res>  {
   factory $SessionFiguresCopyWith(SessionFigures value, $Res Function(SessionFigures) _then) = _$SessionFiguresCopyWithImpl;
 @useResult
 $Res call({
- String sessionId, bool open, int reviewed, int kept, int skipped, int removed, int freedBytes, int removedUnknownSize
+ String sessionId, bool open, int reviewed, int kept, int skipped, int removed, int freedBytes, int removedUnknownSize, int convertedBytes
 });
 
 
@@ -68,7 +68,7 @@ class _$SessionFiguresCopyWithImpl<$Res>
 
 /// Create a copy of SessionFigures
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sessionId = null,Object? open = null,Object? reviewed = null,Object? kept = null,Object? skipped = null,Object? removed = null,Object? freedBytes = null,Object? removedUnknownSize = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? sessionId = null,Object? open = null,Object? reviewed = null,Object? kept = null,Object? skipped = null,Object? removed = null,Object? freedBytes = null,Object? removedUnknownSize = null,Object? convertedBytes = null,}) {
   return _then(SessionFigures(
 sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as String,open: null == open ? _self.open : open // ignore: cast_nullable_to_non_nullable
@@ -78,6 +78,7 @@ as int,skipped: null == skipped ? _self.skipped : skipped // ignore: cast_nullab
 as int,removed: null == removed ? _self.removed : removed // ignore: cast_nullable_to_non_nullable
 as int,freedBytes: null == freedBytes ? _self.freedBytes : freedBytes // ignore: cast_nullable_to_non_nullable
 as int,removedUnknownSize: null == removedUnknownSize ? _self.removedUnknownSize : removedUnknownSize // ignore: cast_nullable_to_non_nullable
+as int,convertedBytes: null == convertedBytes ? _self.convertedBytes : convertedBytes // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -163,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String sessionId,  bool open,  int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String sessionId,  bool open,  int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize,  int convertedBytes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SessionFigures() when $default != null:
-return $default(_that.sessionId,_that.open,_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize);case _:
+return $default(_that.sessionId,_that.open,_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize,_that.convertedBytes);case _:
   return orElse();
 
 }
@@ -184,10 +185,10 @@ return $default(_that.sessionId,_that.open,_that.reviewed,_that.kept,_that.skipp
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String sessionId,  bool open,  int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String sessionId,  bool open,  int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize,  int convertedBytes)  $default,) {final _that = this;
 switch (_that) {
 case _SessionFigures():
-return $default(_that.sessionId,_that.open,_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize);case _:
+return $default(_that.sessionId,_that.open,_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize,_that.convertedBytes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +205,10 @@ return $default(_that.sessionId,_that.open,_that.reviewed,_that.kept,_that.skipp
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String sessionId,  bool open,  int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String sessionId,  bool open,  int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize,  int convertedBytes)?  $default,) {final _that = this;
 switch (_that) {
 case _SessionFigures() when $default != null:
-return $default(_that.sessionId,_that.open,_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize);case _:
+return $default(_that.sessionId,_that.open,_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize,_that.convertedBytes);case _:
   return null;
 
 }
@@ -219,7 +220,7 @@ return $default(_that.sessionId,_that.open,_that.reviewed,_that.kept,_that.skipp
 
 
 class _SessionFigures implements SessionFigures {
-  const _SessionFigures({required this.sessionId, required this.open, required this.reviewed, required this.kept, required this.skipped, required this.removed, required this.freedBytes, required this.removedUnknownSize});
+  const _SessionFigures({required this.sessionId, required this.open, required this.reviewed, required this.kept, required this.skipped, required this.removed, required this.freedBytes, required this.removedUnknownSize, this.convertedBytes = 0});
   
 
 @override final  String sessionId;
@@ -230,6 +231,7 @@ class _SessionFigures implements SessionFigures {
 @override final  int removed;
 @override final  int freedBytes;
 @override final  int removedUnknownSize;
+@override@JsonKey() final  int convertedBytes;
 
 /// Create a copy of SessionFigures
 /// with the given fields replaced by the non-null parameter values.
@@ -241,18 +243,18 @@ _$SessionFiguresCopyWith<_SessionFigures> get copyWith => __$SessionFiguresCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionFigures&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.open, open) || other.open == open)&&(identical(other.reviewed, reviewed) || other.reviewed == reviewed)&&(identical(other.kept, kept) || other.kept == kept)&&(identical(other.skipped, skipped) || other.skipped == skipped)&&(identical(other.removed, removed) || other.removed == removed)&&(identical(other.freedBytes, freedBytes) || other.freedBytes == freedBytes)&&(identical(other.removedUnknownSize, removedUnknownSize) || other.removedUnknownSize == removedUnknownSize));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionFigures&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.open, open) || other.open == open)&&(identical(other.reviewed, reviewed) || other.reviewed == reviewed)&&(identical(other.kept, kept) || other.kept == kept)&&(identical(other.skipped, skipped) || other.skipped == skipped)&&(identical(other.removed, removed) || other.removed == removed)&&(identical(other.freedBytes, freedBytes) || other.freedBytes == freedBytes)&&(identical(other.removedUnknownSize, removedUnknownSize) || other.removedUnknownSize == removedUnknownSize)&&(identical(other.convertedBytes, convertedBytes) || other.convertedBytes == convertedBytes));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,sessionId,open,reviewed,kept,skipped,removed,freedBytes,removedUnknownSize);
+    return Object.hash(runtimeType,sessionId,open,reviewed,kept,skipped,removed,freedBytes,removedUnknownSize,convertedBytes);
 }
 
 @override
 String toString() {
-    return 'SessionFigures(sessionId: $sessionId, open: $open, reviewed: $reviewed, kept: $kept, skipped: $skipped, removed: $removed, freedBytes: $freedBytes, removedUnknownSize: $removedUnknownSize)';
+    return 'SessionFigures(sessionId: $sessionId, open: $open, reviewed: $reviewed, kept: $kept, skipped: $skipped, removed: $removed, freedBytes: $freedBytes, removedUnknownSize: $removedUnknownSize, convertedBytes: $convertedBytes)';
 }
 
 
@@ -263,7 +265,7 @@ abstract mixin class _$SessionFiguresCopyWith<$Res> implements $SessionFiguresCo
   factory _$SessionFiguresCopyWith(_SessionFigures value, $Res Function(_SessionFigures) _then) = __$SessionFiguresCopyWithImpl;
 @override @useResult
 $Res call({
- String sessionId, bool open, int reviewed, int kept, int skipped, int removed, int freedBytes, int removedUnknownSize
+ String sessionId, bool open, int reviewed, int kept, int skipped, int removed, int freedBytes, int removedUnknownSize, int convertedBytes
 });
 
 
@@ -280,7 +282,7 @@ class __$SessionFiguresCopyWithImpl<$Res>
 
 /// Create a copy of SessionFigures
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sessionId = null,Object? open = null,Object? reviewed = null,Object? kept = null,Object? skipped = null,Object? removed = null,Object? freedBytes = null,Object? removedUnknownSize = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? sessionId = null,Object? open = null,Object? reviewed = null,Object? kept = null,Object? skipped = null,Object? removed = null,Object? freedBytes = null,Object? removedUnknownSize = null,Object? convertedBytes = null,}) {
   return _then(_SessionFigures(
 sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as String,open: null == open ? _self.open : open // ignore: cast_nullable_to_non_nullable
@@ -290,6 +292,7 @@ as int,skipped: null == skipped ? _self.skipped : skipped // ignore: cast_nullab
 as int,removed: null == removed ? _self.removed : removed // ignore: cast_nullable_to_non_nullable
 as int,freedBytes: null == freedBytes ? _self.freedBytes : freedBytes // ignore: cast_nullable_to_non_nullable
 as int,removedUnknownSize: null == removedUnknownSize ? _self.removedUnknownSize : removedUnknownSize // ignore: cast_nullable_to_non_nullable
+as int,convertedBytes: null == convertedBytes ? _self.convertedBytes : convertedBytes // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -300,7 +303,7 @@ as int,
 /// @nodoc
 mixin _$ReviewStats {
 
- int get reviewed; int get kept; int get skipped; int get removed; int get freedBytes; int get removedUnknownSize; int get currentStreak; int get longestStreak; List<SessionFigures> get sessions;
+ int get reviewed; int get kept; int get skipped; int get removed; int get freedBytes; int get removedUnknownSize; int get currentStreak; int get longestStreak; List<SessionFigures> get sessions; int get convertedBytes;
 /// Create a copy of ReviewStats
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -312,20 +315,20 @@ $ReviewStatsCopyWith<ReviewStats> get copyWith => _$ReviewStatsCopyWithImpl<Revi
 @override
 bool operator ==(Object other) {
   final _this = this as ReviewStats;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReviewStats&&(identical(other.reviewed, _this.reviewed) || other.reviewed == _this.reviewed)&&(identical(other.kept, _this.kept) || other.kept == _this.kept)&&(identical(other.skipped, _this.skipped) || other.skipped == _this.skipped)&&(identical(other.removed, _this.removed) || other.removed == _this.removed)&&(identical(other.freedBytes, _this.freedBytes) || other.freedBytes == _this.freedBytes)&&(identical(other.removedUnknownSize, _this.removedUnknownSize) || other.removedUnknownSize == _this.removedUnknownSize)&&(identical(other.currentStreak, _this.currentStreak) || other.currentStreak == _this.currentStreak)&&(identical(other.longestStreak, _this.longestStreak) || other.longestStreak == _this.longestStreak)&&const DeepCollectionEquality().equals(other.sessions, _this.sessions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReviewStats&&(identical(other.reviewed, _this.reviewed) || other.reviewed == _this.reviewed)&&(identical(other.kept, _this.kept) || other.kept == _this.kept)&&(identical(other.skipped, _this.skipped) || other.skipped == _this.skipped)&&(identical(other.removed, _this.removed) || other.removed == _this.removed)&&(identical(other.freedBytes, _this.freedBytes) || other.freedBytes == _this.freedBytes)&&(identical(other.removedUnknownSize, _this.removedUnknownSize) || other.removedUnknownSize == _this.removedUnknownSize)&&(identical(other.currentStreak, _this.currentStreak) || other.currentStreak == _this.currentStreak)&&(identical(other.longestStreak, _this.longestStreak) || other.longestStreak == _this.longestStreak)&&const DeepCollectionEquality().equals(other.sessions, _this.sessions)&&(identical(other.convertedBytes, _this.convertedBytes) || other.convertedBytes == _this.convertedBytes));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ReviewStats;
-  return Object.hash(runtimeType,_this.reviewed,_this.kept,_this.skipped,_this.removed,_this.freedBytes,_this.removedUnknownSize,_this.currentStreak,_this.longestStreak,const DeepCollectionEquality().hash(_this.sessions));
+  return Object.hash(runtimeType,_this.reviewed,_this.kept,_this.skipped,_this.removed,_this.freedBytes,_this.removedUnknownSize,_this.currentStreak,_this.longestStreak,const DeepCollectionEquality().hash(_this.sessions),_this.convertedBytes);
 }
 
 @override
 String toString() {
   final _this = this as ReviewStats;
-  return 'ReviewStats(reviewed: ${_this.reviewed}, kept: ${_this.kept}, skipped: ${_this.skipped}, removed: ${_this.removed}, freedBytes: ${_this.freedBytes}, removedUnknownSize: ${_this.removedUnknownSize}, currentStreak: ${_this.currentStreak}, longestStreak: ${_this.longestStreak}, sessions: ${_this.sessions})';
+  return 'ReviewStats(reviewed: ${_this.reviewed}, kept: ${_this.kept}, skipped: ${_this.skipped}, removed: ${_this.removed}, freedBytes: ${_this.freedBytes}, removedUnknownSize: ${_this.removedUnknownSize}, currentStreak: ${_this.currentStreak}, longestStreak: ${_this.longestStreak}, sessions: ${_this.sessions}, convertedBytes: ${_this.convertedBytes})';
 }
 
 
@@ -336,7 +339,7 @@ abstract mixin class $ReviewStatsCopyWith<$Res>  {
   factory $ReviewStatsCopyWith(ReviewStats value, $Res Function(ReviewStats) _then) = _$ReviewStatsCopyWithImpl;
 @useResult
 $Res call({
- int reviewed, int kept, int skipped, int removed, int freedBytes, int removedUnknownSize, int currentStreak, int longestStreak, List<SessionFigures> sessions
+ int reviewed, int kept, int skipped, int removed, int freedBytes, int removedUnknownSize, int currentStreak, int longestStreak, List<SessionFigures> sessions, int convertedBytes
 });
 
 
@@ -353,7 +356,7 @@ class _$ReviewStatsCopyWithImpl<$Res>
 
 /// Create a copy of ReviewStats
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? reviewed = null,Object? kept = null,Object? skipped = null,Object? removed = null,Object? freedBytes = null,Object? removedUnknownSize = null,Object? currentStreak = null,Object? longestStreak = null,Object? sessions = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? reviewed = null,Object? kept = null,Object? skipped = null,Object? removed = null,Object? freedBytes = null,Object? removedUnknownSize = null,Object? currentStreak = null,Object? longestStreak = null,Object? sessions = null,Object? convertedBytes = null,}) {
   return _then(ReviewStats(
 reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
 as int,kept: null == kept ? _self.kept : kept // ignore: cast_nullable_to_non_nullable
@@ -364,7 +367,8 @@ as int,removedUnknownSize: null == removedUnknownSize ? _self.removedUnknownSize
 as int,currentStreak: null == currentStreak ? _self.currentStreak : currentStreak // ignore: cast_nullable_to_non_nullable
 as int,longestStreak: null == longestStreak ? _self.longestStreak : longestStreak // ignore: cast_nullable_to_non_nullable
 as int,sessions: null == sessions ? _self.sessions : sessions // ignore: cast_nullable_to_non_nullable
-as List<SessionFigures>,
+as List<SessionFigures>,convertedBytes: null == convertedBytes ? _self.convertedBytes : convertedBytes // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -449,10 +453,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize,  int currentStreak,  int longestStreak,  List<SessionFigures> sessions)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize,  int currentStreak,  int longestStreak,  List<SessionFigures> sessions,  int convertedBytes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ReviewStats() when $default != null:
-return $default(_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize,_that.currentStreak,_that.longestStreak,_that.sessions);case _:
+return $default(_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize,_that.currentStreak,_that.longestStreak,_that.sessions,_that.convertedBytes);case _:
   return orElse();
 
 }
@@ -470,10 +474,10 @@ return $default(_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.free
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize,  int currentStreak,  int longestStreak,  List<SessionFigures> sessions)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize,  int currentStreak,  int longestStreak,  List<SessionFigures> sessions,  int convertedBytes)  $default,) {final _that = this;
 switch (_that) {
 case _ReviewStats():
-return $default(_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize,_that.currentStreak,_that.longestStreak,_that.sessions);case _:
+return $default(_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize,_that.currentStreak,_that.longestStreak,_that.sessions,_that.convertedBytes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -490,10 +494,10 @@ return $default(_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.free
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize,  int currentStreak,  int longestStreak,  List<SessionFigures> sessions)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int reviewed,  int kept,  int skipped,  int removed,  int freedBytes,  int removedUnknownSize,  int currentStreak,  int longestStreak,  List<SessionFigures> sessions,  int convertedBytes)?  $default,) {final _that = this;
 switch (_that) {
 case _ReviewStats() when $default != null:
-return $default(_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize,_that.currentStreak,_that.longestStreak,_that.sessions);case _:
+return $default(_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.freedBytes,_that.removedUnknownSize,_that.currentStreak,_that.longestStreak,_that.sessions,_that.convertedBytes);case _:
   return null;
 
 }
@@ -505,7 +509,7 @@ return $default(_that.reviewed,_that.kept,_that.skipped,_that.removed,_that.free
 
 
 class _ReviewStats implements ReviewStats {
-  const _ReviewStats({required this.reviewed, required this.kept, required this.skipped, required this.removed, required this.freedBytes, required this.removedUnknownSize, required this.currentStreak, required this.longestStreak, required  List<SessionFigures> sessions}): _sessions = sessions;
+  const _ReviewStats({required this.reviewed, required this.kept, required this.skipped, required this.removed, required this.freedBytes, required this.removedUnknownSize, required this.currentStreak, required this.longestStreak, required  List<SessionFigures> sessions, this.convertedBytes = 0}): _sessions = sessions;
   
 
 @override final  int reviewed;
@@ -523,6 +527,7 @@ class _ReviewStats implements ReviewStats {
   return EqualUnmodifiableListView(_sessions);
 }
 
+@override@JsonKey() final  int convertedBytes;
 
 /// Create a copy of ReviewStats
 /// with the given fields replaced by the non-null parameter values.
@@ -534,18 +539,18 @@ _$ReviewStatsCopyWith<_ReviewStats> get copyWith => __$ReviewStatsCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReviewStats&&(identical(other.reviewed, reviewed) || other.reviewed == reviewed)&&(identical(other.kept, kept) || other.kept == kept)&&(identical(other.skipped, skipped) || other.skipped == skipped)&&(identical(other.removed, removed) || other.removed == removed)&&(identical(other.freedBytes, freedBytes) || other.freedBytes == freedBytes)&&(identical(other.removedUnknownSize, removedUnknownSize) || other.removedUnknownSize == removedUnknownSize)&&(identical(other.currentStreak, currentStreak) || other.currentStreak == currentStreak)&&(identical(other.longestStreak, longestStreak) || other.longestStreak == longestStreak)&&const DeepCollectionEquality().equals(other.sessions, _sessions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReviewStats&&(identical(other.reviewed, reviewed) || other.reviewed == reviewed)&&(identical(other.kept, kept) || other.kept == kept)&&(identical(other.skipped, skipped) || other.skipped == skipped)&&(identical(other.removed, removed) || other.removed == removed)&&(identical(other.freedBytes, freedBytes) || other.freedBytes == freedBytes)&&(identical(other.removedUnknownSize, removedUnknownSize) || other.removedUnknownSize == removedUnknownSize)&&(identical(other.currentStreak, currentStreak) || other.currentStreak == currentStreak)&&(identical(other.longestStreak, longestStreak) || other.longestStreak == longestStreak)&&const DeepCollectionEquality().equals(other.sessions, _sessions)&&(identical(other.convertedBytes, convertedBytes) || other.convertedBytes == convertedBytes));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,reviewed,kept,skipped,removed,freedBytes,removedUnknownSize,currentStreak,longestStreak,const DeepCollectionEquality().hash(_sessions));
+    return Object.hash(runtimeType,reviewed,kept,skipped,removed,freedBytes,removedUnknownSize,currentStreak,longestStreak,const DeepCollectionEquality().hash(_sessions),convertedBytes);
 }
 
 @override
 String toString() {
-    return 'ReviewStats(reviewed: $reviewed, kept: $kept, skipped: $skipped, removed: $removed, freedBytes: $freedBytes, removedUnknownSize: $removedUnknownSize, currentStreak: $currentStreak, longestStreak: $longestStreak, sessions: $sessions)';
+    return 'ReviewStats(reviewed: $reviewed, kept: $kept, skipped: $skipped, removed: $removed, freedBytes: $freedBytes, removedUnknownSize: $removedUnknownSize, currentStreak: $currentStreak, longestStreak: $longestStreak, sessions: $sessions, convertedBytes: $convertedBytes)';
 }
 
 
@@ -556,7 +561,7 @@ abstract mixin class _$ReviewStatsCopyWith<$Res> implements $ReviewStatsCopyWith
   factory _$ReviewStatsCopyWith(_ReviewStats value, $Res Function(_ReviewStats) _then) = __$ReviewStatsCopyWithImpl;
 @override @useResult
 $Res call({
- int reviewed, int kept, int skipped, int removed, int freedBytes, int removedUnknownSize, int currentStreak, int longestStreak, List<SessionFigures> sessions
+ int reviewed, int kept, int skipped, int removed, int freedBytes, int removedUnknownSize, int currentStreak, int longestStreak, List<SessionFigures> sessions, int convertedBytes
 });
 
 
@@ -573,7 +578,7 @@ class __$ReviewStatsCopyWithImpl<$Res>
 
 /// Create a copy of ReviewStats
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? reviewed = null,Object? kept = null,Object? skipped = null,Object? removed = null,Object? freedBytes = null,Object? removedUnknownSize = null,Object? currentStreak = null,Object? longestStreak = null,Object? sessions = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? reviewed = null,Object? kept = null,Object? skipped = null,Object? removed = null,Object? freedBytes = null,Object? removedUnknownSize = null,Object? currentStreak = null,Object? longestStreak = null,Object? sessions = null,Object? convertedBytes = null,}) {
   return _then(_ReviewStats(
 reviewed: null == reviewed ? _self.reviewed : reviewed // ignore: cast_nullable_to_non_nullable
 as int,kept: null == kept ? _self.kept : kept // ignore: cast_nullable_to_non_nullable
@@ -584,7 +589,8 @@ as int,removedUnknownSize: null == removedUnknownSize ? _self.removedUnknownSize
 as int,currentStreak: null == currentStreak ? _self.currentStreak : currentStreak // ignore: cast_nullable_to_non_nullable
 as int,longestStreak: null == longestStreak ? _self.longestStreak : longestStreak // ignore: cast_nullable_to_non_nullable
 as int,sessions: null == sessions ? _self._sessions : sessions // ignore: cast_nullable_to_non_nullable
-as List<SessionFigures>,
+as List<SessionFigures>,convertedBytes: null == convertedBytes ? _self.convertedBytes : convertedBytes // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

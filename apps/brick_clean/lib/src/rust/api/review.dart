@@ -365,6 +365,7 @@ class CleanSessionStats {
   final int skipped;
   final int removed;
   final PlatformInt64 freedBytes;
+  final PlatformInt64 convertedBytes;
   final int removedUnknownSize;
 
   const CleanSessionStats({
@@ -375,6 +376,7 @@ class CleanSessionStats {
     required this.skipped,
     required this.removed,
     required this.freedBytes,
+    required this.convertedBytes,
     required this.removedUnknownSize,
   });
 
@@ -387,6 +389,7 @@ class CleanSessionStats {
       skipped.hashCode ^
       removed.hashCode ^
       freedBytes.hashCode ^
+      convertedBytes.hashCode ^
       removedUnknownSize.hashCode;
 
   @override
@@ -401,6 +404,7 @@ class CleanSessionStats {
           skipped == other.skipped &&
           removed == other.removed &&
           freedBytes == other.freedBytes &&
+          convertedBytes == other.convertedBytes &&
           removedUnknownSize == other.removedUnknownSize;
 }
 
@@ -410,6 +414,7 @@ class CleanStats {
   final int skipped;
   final int removed;
   final PlatformInt64 freedBytes;
+  final PlatformInt64 convertedBytes;
   final int removedUnknownSize;
   final int currentStreak;
   final int longestStreak;
@@ -421,6 +426,7 @@ class CleanStats {
     required this.skipped,
     required this.removed,
     required this.freedBytes,
+    required this.convertedBytes,
     required this.removedUnknownSize,
     required this.currentStreak,
     required this.longestStreak,
@@ -434,6 +440,7 @@ class CleanStats {
       skipped.hashCode ^
       removed.hashCode ^
       freedBytes.hashCode ^
+      convertedBytes.hashCode ^
       removedUnknownSize.hashCode ^
       currentStreak.hashCode ^
       longestStreak.hashCode ^
@@ -449,6 +456,7 @@ class CleanStats {
           skipped == other.skipped &&
           removed == other.removed &&
           freedBytes == other.freedBytes &&
+          convertedBytes == other.convertedBytes &&
           removedUnknownSize == other.removedUnknownSize &&
           currentStreak == other.currentStreak &&
           longestStreak == other.longestStreak &&
@@ -460,12 +468,14 @@ class CleanTraySummary {
   final PlatformInt64 knownBytes;
   final int unknownSizeCount;
   final int unavailableCount;
+  final int coveredFrames;
 
   const CleanTraySummary({
     required this.count,
     required this.knownBytes,
     required this.unknownSizeCount,
     required this.unavailableCount,
+    required this.coveredFrames,
   });
 
   @override
@@ -473,7 +483,8 @@ class CleanTraySummary {
       count.hashCode ^
       knownBytes.hashCode ^
       unknownSizeCount.hashCode ^
-      unavailableCount.hashCode;
+      unavailableCount.hashCode ^
+      coveredFrames.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -483,7 +494,8 @@ class CleanTraySummary {
           count == other.count &&
           knownBytes == other.knownBytes &&
           unknownSizeCount == other.unknownSizeCount &&
-          unavailableCount == other.unavailableCount;
+          unavailableCount == other.unavailableCount &&
+          coveredFrames == other.coveredFrames;
 }
 
 class CleanUndoOutcome {

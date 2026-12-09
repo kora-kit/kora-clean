@@ -37,6 +37,18 @@ class StatsTotals extends StatelessWidget {
           title: l10n.statsFreed(l10n.bytes(stats.freedBytes)),
           subtitle: l10n.statsFreedDetail,
         ),
+        if (stats.convertedBytes > 0) ...[
+          BrickListItem(
+            icon: Icons.compress_outlined,
+            title: l10n.statsConverted(l10n.bytes(stats.convertedBytes)),
+          ),
+          BrickListItem(
+            icon: Icons.summarize_outlined,
+            title: l10n.statsTotal(
+              l10n.bytes(stats.freedBytes + stats.convertedBytes),
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -64,7 +76,7 @@ class StatsSessions extends StatelessWidget {
             subtitle: l10n.statsSessionDetail(
               session.reviewed,
               session.removed,
-              l10n.bytes(session.freedBytes),
+              l10n.bytes(session.freedBytes + session.convertedBytes),
             ),
           ),
       ],

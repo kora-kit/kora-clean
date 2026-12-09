@@ -6,6 +6,8 @@
 // Static analysis wrongly picks the IO variant, thus ignore this
 // ignore_for_file: argument_type_not_assignable
 
+import 'api/burst.dart';
+import 'api/conversion.dart';
 import 'api/easy_wins.dart';
 import 'api/engine.dart';
 import 'api/insights.dart';
@@ -59,6 +61,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanAlbumUpdate dco_decode_box_autoadd_clean_album_update(dynamic raw);
 
   @protected
+  CleanBurstPreview dco_decode_box_autoadd_clean_burst_preview(dynamic raw);
+
+  @protected
+  CleanConversionReport dco_decode_box_autoadd_clean_conversion_report(
+    dynamic raw,
+  );
+
+  @protected
   CleanDecision dco_decode_box_autoadd_clean_decision(dynamic raw);
 
   @protected
@@ -101,7 +111,34 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanBulkOutcome dco_decode_clean_bulk_outcome(dynamic raw);
 
   @protected
+  CleanBurstFrame dco_decode_clean_burst_frame(dynamic raw);
+
+  @protected
+  CleanBurstFrameInput dco_decode_clean_burst_frame_input(dynamic raw);
+
+  @protected
+  CleanBurstPicker dco_decode_clean_burst_picker(dynamic raw);
+
+  @protected
+  CleanBurstPreview dco_decode_clean_burst_preview(dynamic raw);
+
+  @protected
+  CleanBurstResolution dco_decode_clean_burst_resolution(dynamic raw);
+
+  @protected
   CleanCompoundKind dco_decode_clean_compound_kind(dynamic raw);
+
+  @protected
+  CleanConversionKind dco_decode_clean_conversion_kind(dynamic raw);
+
+  @protected
+  CleanConversionPlan dco_decode_clean_conversion_plan(dynamic raw);
+
+  @protected
+  CleanConversionRecorded dco_decode_clean_conversion_recorded(dynamic raw);
+
+  @protected
+  CleanConversionReport dco_decode_clean_conversion_report(dynamic raw);
 
   @protected
   CleanDecision dco_decode_clean_decision(dynamic raw);
@@ -221,6 +258,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<CleanAssetMetadata> dco_decode_list_clean_asset_metadata(dynamic raw);
 
   @protected
+  List<CleanBurstFrame> dco_decode_list_clean_burst_frame(dynamic raw);
+
+  @protected
+  List<CleanBurstFrameInput> dco_decode_list_clean_burst_frame_input(
+    dynamic raw,
+  );
+
+  @protected
   List<CleanGroup> dco_decode_list_clean_group(dynamic raw);
 
   @protected
@@ -255,6 +300,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   String? dco_decode_opt_String(dynamic raw);
+
+  @protected
+  CleanBurstPreview? dco_decode_opt_box_autoadd_clean_burst_preview(
+    dynamic raw,
+  );
 
   @protected
   CleanDecision? dco_decode_opt_box_autoadd_clean_decision(dynamic raw);
@@ -313,6 +363,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  CleanBurstPreview sse_decode_box_autoadd_clean_burst_preview(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanConversionReport sse_decode_box_autoadd_clean_conversion_report(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   CleanDecision sse_decode_box_autoadd_clean_decision(
     SseDeserializer deserializer,
   );
@@ -367,7 +427,48 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanBulkOutcome sse_decode_clean_bulk_outcome(SseDeserializer deserializer);
 
   @protected
+  CleanBurstFrame sse_decode_clean_burst_frame(SseDeserializer deserializer);
+
+  @protected
+  CleanBurstFrameInput sse_decode_clean_burst_frame_input(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanBurstPicker sse_decode_clean_burst_picker(SseDeserializer deserializer);
+
+  @protected
+  CleanBurstPreview sse_decode_clean_burst_preview(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanBurstResolution sse_decode_clean_burst_resolution(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   CleanCompoundKind sse_decode_clean_compound_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanConversionKind sse_decode_clean_conversion_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanConversionPlan sse_decode_clean_conversion_plan(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanConversionRecorded sse_decode_clean_conversion_recorded(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanConversionReport sse_decode_clean_conversion_report(
     SseDeserializer deserializer,
   );
 
@@ -511,6 +612,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<CleanBurstFrame> sse_decode_list_clean_burst_frame(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<CleanBurstFrameInput> sse_decode_list_clean_burst_frame_input(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<CleanGroup> sse_decode_list_clean_group(SseDeserializer deserializer);
 
   @protected
@@ -559,6 +670,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
+
+  @protected
+  CleanBurstPreview? sse_decode_opt_box_autoadd_clean_burst_preview(
+    SseDeserializer deserializer,
+  );
 
   @protected
   CleanDecision? sse_decode_opt_box_autoadd_clean_decision(
@@ -619,6 +735,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_clean_album_update(
     CleanAlbumUpdate self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_clean_burst_preview(
+    CleanBurstPreview self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_clean_conversion_report(
+    CleanConversionReport self,
     SseSerializer serializer,
   );
 
@@ -701,8 +829,62 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_clean_burst_frame(
+    CleanBurstFrame self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_burst_frame_input(
+    CleanBurstFrameInput self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_burst_picker(
+    CleanBurstPicker self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_burst_preview(
+    CleanBurstPreview self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_burst_resolution(
+    CleanBurstResolution self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_clean_compound_kind(
     CleanCompoundKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_conversion_kind(
+    CleanConversionKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_conversion_plan(
+    CleanConversionPlan self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_conversion_recorded(
+    CleanConversionRecorded self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_conversion_report(
+    CleanConversionReport self,
     SseSerializer serializer,
   );
 
@@ -902,6 +1084,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_clean_burst_frame(
+    List<CleanBurstFrame> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_clean_burst_frame_input(
+    List<CleanBurstFrameInput> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_clean_group(
     List<CleanGroup> self,
     SseSerializer serializer,
@@ -966,6 +1160,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_clean_burst_preview(
+    CleanBurstPreview? self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_opt_box_autoadd_clean_decision(

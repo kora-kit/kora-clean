@@ -37,6 +37,7 @@ pub struct SessionStats {
     pub skipped: u32,
     pub removed: u32,
     pub freed_bytes: i64,
+    pub converted_bytes: i64,
     pub removed_unknown_size: u32,
 }
 
@@ -53,6 +54,7 @@ pub struct Stats {
     pub skipped: u32,
     pub removed: u32,
     pub freed_bytes: i64,
+    pub converted_bytes: i64,
     pub removed_unknown_size: u32,
     pub streaks: Streaks,
     pub sessions: Vec<SessionStats>,
@@ -68,6 +70,9 @@ pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), Command
     bus.register(move |command: ReadStats| s.command::<ReadStats, _>(|store| read(store.connection(), command.clock)))?;
     Ok(())
 }
+
+const CONVERTED: &str = "EXISTS (SELECT 1 FROM clean_conversions c WHERE c.asset_id = bi.asset_id \
+     AND c.session_id = b.session_id AND c.state = 'written')";
 
 pub(crate) fn read(connection: &Connection, clock: LocalClock) -> Result<Stats, StorageError> {
     let mut statement = connection.prepare("SELECT id, state FROM clean_sessions ORDER BY created_at, id;")?;
@@ -87,6 +92,7 @@ pub(crate) fn read(connection: &Connection, clock: LocalClock) -> Result<Stats, 
         stats.skipped = stats.skipped.saturating_add(session.skipped);
         stats.removed = stats.removed.saturating_add(session.removed);
         stats.freed_bytes = stats.freed_bytes.saturating_add(session.freed_bytes);
+        stats.converted_bytes = stats.converted_bytes.saturating_add(session.converted_bytes);
         stats.removed_unknown_size = stats.removed_unknown_size.saturating_add(session.removed_unknown_size);
         stats.sessions.push(session);
     }
@@ -131,11 +137,21 @@ fn session_stats(connection: &Connection, session_id: String, open: bool) -> Res
         |row| Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?, row.get::<_, i64>(2)?)),
     )?;
     let (removed, freed_bytes, unknown) = connection.query_row(
-        "SELECT COUNT(*), IFNULL(SUM(bi.size_at_preparation), 0), COUNT(*) - COUNT(bi.size_at_preparation) \
-         FROM clean_batch_items bi JOIN clean_batches b ON b.id = bi.batch_id \
-         WHERE b.session_id = ?1 AND bi.result = 'removed';",
+        &format!(
+            "SELECT COUNT(*), IFNULL(SUM(CASE WHEN {CONVERTED} THEN 0 ELSE bi.size_at_preparation END), 0), \
+             COUNT(*) - COUNT(bi.size_at_preparation) FROM clean_batch_items bi \
+             JOIN clean_batches b ON b.id = bi.batch_id WHERE b.session_id = ?1 AND bi.result = 'removed';"
+        ),
         params![session_id],
         |row| Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?, row.get::<_, i64>(2)?)),
+    )?;
+    let converted_bytes: i64 = connection.query_row(
+        "SELECT IFNULL(SUM(MAX(IFNULL(bi.size_at_preparation, c.original_size) - c.new_size, 0)), 0) \
+         FROM clean_batch_items bi JOIN clean_batches b ON b.id = bi.batch_id \
+         JOIN clean_conversions c ON c.asset_id = bi.asset_id AND c.session_id = b.session_id \
+         AND c.state = 'written' WHERE b.session_id = ?1 AND bi.result = 'removed';",
+        params![session_id],
+        |row| row.get(0),
     )?;
     Ok(SessionStats {
         session_id,
@@ -145,6 +161,7 @@ fn session_stats(connection: &Connection, session_id: String, open: bool) -> Res
         skipped: count(skipped),
         removed: count(removed),
         freed_bytes,
+        converted_bytes,
         removed_unknown_size: count(unknown),
     })
 }

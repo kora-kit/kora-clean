@@ -1,4 +1,6 @@
 mod batch;
+mod burst;
+mod conversion;
 mod groups;
 mod insights;
 mod library;
@@ -15,6 +17,11 @@ use brick_engine::{CommandBus, CommandError, SharedStore};
 
 pub use batch::{
     BatchOutcome, BatchResult, ListPendingBatches, PendingBatch, PrepareBatch, PreparedBatch, SettleBatch,
+};
+pub use burst::{BurstFrame, BurstFrameInput, BurstPicker, BurstRefusal, BurstResolution, OpenBurst, ResolveBurst};
+pub use conversion::{
+    ConversionKind, ConversionPlan, ConversionRecorded, ConversionRefusal, ConversionReport, NotConvertible,
+    PlanConversion, RecordConversion,
 };
 pub use groups::{
     DismissGroup, Group, GroupList, GroupListKind, GroupMember, GroupRefusal, GroupResolution, ListGroups, ResolveGroup,
@@ -45,6 +52,8 @@ pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), Command
     groups::register(bus, store)?;
     protect::register(bus, store)?;
     insights::register(bus, store)?;
+    conversion::register(bus, store)?;
+    burst::register(bus, store)?;
     stats::register(bus, store)
 }
 

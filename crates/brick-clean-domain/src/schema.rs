@@ -23,6 +23,11 @@ pub const CLEAN_SCHEMA: SchemaSet = SchemaSet {
             name: "protect_and_queues",
             sql: include_str!("../migrations/clean/0004_protect_and_queues.sql"),
         },
+        Migration {
+            version: 5,
+            name: "conversions_and_bursts",
+            sql: include_str!("../migrations/clean/0005_conversions_and_bursts.sql"),
+        },
     ],
     lock: include_str!("../migrations/clean/schema.lock"),
 };

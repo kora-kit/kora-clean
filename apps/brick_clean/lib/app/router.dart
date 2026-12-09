@@ -1,4 +1,6 @@
+import 'package:brick_clean/app/burst_route.dart';
 import 'package:brick_clean/app/review_route.dart';
+import 'package:brick_clean/features/burst/presentation/burst_picker_screen.dart';
 import 'package:brick_clean/features/easy_wins/presentation/easy_wins_screen.dart';
 import 'package:brick_clean/features/insights/presentation/stats_screen.dart';
 import 'package:brick_clean/features/library_access/presentation/library_screen.dart';
@@ -55,6 +57,15 @@ GoRouter appRouter(Ref ref) => GoRouter(
     GoRoute(
       path: AppRoutes.stats,
       builder: (context, state) => const StatsScreen(),
+    ),
+    GoRoute(
+      path: BurstRoutes.path,
+      redirect: (context, state) =>
+          BurstRoutes.decode(state.pathParameters) == null
+          ? AppRoutes.home
+          : null,
+      builder: (context, state) =>
+          BurstPickerScreen(target: BurstRoutes.decode(state.pathParameters)!),
     ),
     GoRoute(
       path: AppRoutes.tray,

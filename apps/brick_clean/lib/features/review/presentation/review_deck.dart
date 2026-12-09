@@ -1,4 +1,5 @@
 import 'package:brick_clean/app/result.dart';
+import 'package:brick_clean/features/convert/presentation/item_tools.dart';
 import 'package:brick_clean/features/library_access/domain/library_item.dart';
 import 'package:brick_clean/features/review/data/review_providers.dart';
 import 'package:brick_clean/features/review/domain/review_item.dart';
@@ -60,6 +61,12 @@ class ReviewDeck extends ConsumerWidget {
               ),
             ],
           ),
+        ),
+        ItemTools(
+          sessionId: snapshot.sessionId,
+          item: item,
+          enabled: !view.busy,
+          onChanged: ref.read(reviewControllerProvider(target).notifier).reload,
         ),
         _TrayEntry(snapshot: snapshot),
       ],

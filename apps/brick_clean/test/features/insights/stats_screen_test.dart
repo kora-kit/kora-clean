@@ -60,6 +60,7 @@ Future<void> _pump(
 }) async {
   await tester.pumpWidget(
     ProviderScope(
+      key: UniqueKey(),
       overrides: [
         clockProvider.overrideWithValue(() => DateTime(2026, 12, 9)),
         ...insightsOverrides(
@@ -111,6 +112,23 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text(_l10n.statsSession(1)), findsOneWidget);
+  });
+
+  testWidgets('space returned by conversions has its own line and joins the '
+      'total, and no line appears without conversions', (tester) async {
+    await _pump(tester);
+    expect(find.text(_l10n.statsConverted(_l10n.bytes(0))), findsNothing);
+    await _pump(
+      tester,
+      repository: MemoryInsightsRepository(
+        reviewStats: _stats.copyWith(convertedBytes: 2000000),
+      ),
+    );
+    expect(
+      find.text(_l10n.statsConverted(_l10n.bytes(2000000))),
+      findsOneWidget,
+    );
+    expect(find.text(_l10n.statsTotal(_l10n.bytes(5000000))), findsOneWidget);
   });
 
   testWidgets('with nothing reviewed the export is still offered', (

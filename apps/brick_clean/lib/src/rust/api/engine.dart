@@ -4,6 +4,8 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
+import 'burst.dart';
+import 'conversion.dart';
 import 'easy_wins.dart';
 import 'insights.dart';
 import 'library.dart';
@@ -53,7 +55,20 @@ abstract class CleanEngine implements RustOpaqueInterface {
     key: key,
   );
 
+  Future<CleanBurstPicker> openBurst({
+    required String sessionId,
+    required String burstAssetId,
+    required List<CleanBurstFrameInput> frames,
+  });
+
   Future<List<CleanPendingBatch>> pendingBatches();
+
+  Future<CleanConversionPlan> planConversion({
+    required String sessionId,
+    required String assetId,
+    required CleanConversionKind kind,
+    PlatformInt64? freeBytes,
+  });
 
   Future<CleanPreparedBatch> prepareBatch({
     required String sessionId,
@@ -68,6 +83,11 @@ abstract class CleanEngine implements RustOpaqueInterface {
     required int offsetMinutes,
   });
 
+  Future<CleanConversionRecorded> recordConversion({
+    required String planId,
+    required CleanConversionReport report,
+  });
+
   Future<CleanSessionSnapshot> recordDecision({
     required String sessionId,
     required String assetId,
@@ -78,6 +98,12 @@ abstract class CleanEngine implements RustOpaqueInterface {
     required String sessionId,
     required List<String> assetIds,
     required CleanDecision decision,
+  });
+
+  Future<CleanBurstResolution> resolveBurst({
+    required String sessionId,
+    required String burstAssetId,
+    required List<String> remove,
   });
 
   Future<CleanGroupResolution> resolveGroup({

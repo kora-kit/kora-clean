@@ -300,8 +300,8 @@ pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), Command
 const CURRENT_HASH: &str = "f.asset_id = a.id AND f.kind = 'content_hash' AND f.version = ?1 \
      AND f.source_size IS a.byte_size AND f.source_captured_at = a.captured_at";
 
-const HASH_CANDIDATES: &str = "FROM clean_assets a WHERE a.available = 1 AND a.on_device = 1 \
-     AND a.byte_size IS NOT NULL AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 \
+const HASH_CANDIDATES: &str = "FROM clean_assets a WHERE a.available = 1 AND a.frame_of IS NULL AND a.on_device = 1 \
+     AND a.byte_size IS NOT NULL AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 AND b.frame_of IS NULL \
      AND b.on_device = 1 AND b.byte_size = a.byte_size AND b.media_kind = a.media_kind \
      AND b.compound_kind = a.compound_kind AND b.part_count = a.part_count)";
 
@@ -309,7 +309,7 @@ pub(crate) fn hashed_copies(connection: &Connection) -> Result<Vec<(String, Stri
     let mut statement = connection.prepare(&format!(
         "WITH h AS (SELECT a.id, a.captured_at, a.first_seen_at, a.media_kind, a.compound_kind, a.part_count, \
          f.value FROM clean_assets a JOIN clean_fingerprints f ON {CURRENT_HASH} AND f.state = 'done' \
-         WHERE a.available = 1 AND a.on_device = 1), \
+         WHERE a.available = 1 AND a.frame_of IS NULL AND a.on_device = 1), \
          r AS (SELECT h.*, ROW_NUMBER() OVER (PARTITION BY value, media_kind, compound_kind, part_count \
          ORDER BY captured_at, first_seen_at, id) AS n FROM h) \
          SELECT x.id, y.id, x.value FROM r x JOIN r y ON y.value = x.value AND y.media_kind = x.media_kind \
@@ -344,22 +344,23 @@ pub(crate) fn scan_ever_ran(connection: &Connection, kind: ScanKind) -> Result<b
     )?)
 }
 
-const LOOK_ALIKE_CANDIDATES: &str = "a.available = 1 AND a.on_device = 1 AND a.media_kind = 'photo' \
-     AND a.screen_capture = 0 AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 \
+const LOOK_ALIKE_CANDIDATES: &str = "a.available = 1 AND a.frame_of IS NULL AND a.on_device = 1 AND a.media_kind = 'photo' \
+     AND a.screen_capture = 0 AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 AND b.frame_of IS NULL \
      AND b.on_device = 1 AND b.media_kind = 'photo' AND b.screen_capture = 0 \
      AND b.captured_at BETWEEN a.captured_at - 120000 AND a.captured_at + 120000)";
 
-const SCREEN_CANDIDATES: &str = "a.available = 1 AND a.on_device = 1 AND a.media_kind = 'photo' \
-     AND a.screen_capture = 1 AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 \
+const SCREEN_CANDIDATES: &str = "a.available = 1 AND a.frame_of IS NULL AND a.on_device = 1 AND a.media_kind = 'photo' \
+     AND a.screen_capture = 1 AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 AND b.frame_of IS NULL \
      AND b.on_device = 1 AND b.media_kind = 'photo' AND b.screen_capture = 1 \
      AND b.captured_at BETWEEN a.captured_at - 86400000 AND a.captured_at + 86400000)";
 
-const VIDEO_CANDIDATES: &str = "a.available = 1 AND a.on_device = 1 AND a.media_kind = 'video' \
-     AND a.duration_ms > 0 AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 \
+const VIDEO_CANDIDATES: &str = "a.available = 1 AND a.frame_of IS NULL AND a.on_device = 1 AND a.media_kind = 'video' \
+     AND a.duration_ms > 0 AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 AND b.frame_of IS NULL \
      AND b.on_device = 1 AND b.media_kind = 'video' AND b.duration_ms > 0 \
      AND ABS(b.duration_ms - a.duration_ms) * 100 <= 10 * MAX(a.duration_ms, b.duration_ms))";
 
-const SOFT_CANDIDATES: &str = "a.available = 1 AND a.on_device = 1 AND a.media_kind = 'photo' AND a.screen_capture = 0";
+const SOFT_CANDIDATES: &str =
+    "a.available = 1 AND a.frame_of IS NULL AND a.on_device = 1 AND a.media_kind = 'photo' AND a.screen_capture = 0";
 
 pub(crate) fn preview_current(kind: &str) -> String {
     format!(

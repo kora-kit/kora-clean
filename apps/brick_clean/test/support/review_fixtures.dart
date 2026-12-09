@@ -9,6 +9,7 @@ import 'package:brick_clean/features/review/domain/review_item.dart';
 import 'package:brick_clean/features/review/domain/review_queue.dart';
 import 'package:flutter_riverpod/misc.dart';
 
+import 'convert_fixtures.dart';
 import 'insights_fixtures.dart';
 
 ReviewItem reviewItem(int index, {int? size = 1000000, bool onDevice = true}) =>
@@ -30,6 +31,7 @@ List<Override> reviewOverrides({
   MemoryReviewRepository? repository,
   MemoryMediaRemover? remover,
   MemoryAlbumSource? albums,
+  List<Override> convert = const [],
 }) {
   final media = remover ?? MemoryMediaRemover();
   return [
@@ -41,6 +43,7 @@ List<Override> reviewOverrides({
     albumSourceProvider.overrideWithValue(albums ?? MemoryAlbumSource()),
     clockProvider.overrideWithValue(() => DateTime(2026, 12, 9)),
     ...insightsOverrides(),
+    ...(convert.isEmpty ? convertOverrides() : convert),
   ];
 }
 

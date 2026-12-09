@@ -22,6 +22,7 @@ class BridgeInsightsRepository implements InsightsRepository {
       skipped: stats.skipped,
       removed: stats.removed,
       freedBytes: stats.freedBytes,
+      convertedBytes: stats.convertedBytes,
       removedUnknownSize: stats.removedUnknownSize,
       currentStreak: stats.currentStreak,
       longestStreak: stats.longestStreak,
@@ -62,6 +63,7 @@ class BridgeInsightsRepository implements InsightsRepository {
         skipped: stats.skipped,
         removed: stats.removed,
         freedBytes: stats.freedBytes,
+        convertedBytes: stats.convertedBytes,
         removedUnknownSize: stats.removedUnknownSize,
       );
 

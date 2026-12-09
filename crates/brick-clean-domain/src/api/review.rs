@@ -111,6 +111,7 @@ pub struct CleanTraySummary {
     pub known_bytes: i64,
     pub unknown_size_count: u32,
     pub unavailable_count: u32,
+    pub covered_frames: u32,
 }
 
 #[derive(Debug, Clone)]
@@ -180,6 +181,7 @@ pub struct CleanSessionStats {
     pub skipped: u32,
     pub removed: u32,
     pub freed_bytes: i64,
+    pub converted_bytes: i64,
     pub removed_unknown_size: u32,
 }
 
@@ -190,6 +192,7 @@ pub struct CleanStats {
     pub skipped: u32,
     pub removed: u32,
     pub freed_bytes: i64,
+    pub converted_bytes: i64,
     pub removed_unknown_size: u32,
     pub current_streak: u32,
     pub longest_streak: u32,
@@ -337,6 +340,7 @@ impl From<TraySummary> for CleanTraySummary {
             known_bytes: tray.known_bytes,
             unknown_size_count: tray.unknown_size_count,
             unavailable_count: tray.unavailable_count,
+            covered_frames: tray.covered_frames,
         }
     }
 }
@@ -421,6 +425,7 @@ impl From<SessionStats> for CleanSessionStats {
             skipped: stats.skipped,
             removed: stats.removed,
             freed_bytes: stats.freed_bytes,
+            converted_bytes: stats.converted_bytes,
             removed_unknown_size: stats.removed_unknown_size,
         }
     }
@@ -434,6 +439,7 @@ impl From<Stats> for CleanStats {
             skipped: stats.skipped,
             removed: stats.removed,
             freed_bytes: stats.freed_bytes,
+            converted_bytes: stats.converted_bytes,
             removed_unknown_size: stats.removed_unknown_size,
             current_streak: stats.streaks.current,
             longest_streak: stats.streaks.longest,

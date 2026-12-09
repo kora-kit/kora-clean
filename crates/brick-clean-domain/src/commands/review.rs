@@ -247,7 +247,7 @@ pub enum DecisionValue {
 }
 
 impl DecisionValue {
-    fn as_sql(self) -> &'static str {
+    pub(crate) fn as_sql(self) -> &'static str {
         match self {
             Self::Keep => "keep",
             Self::Remove => "remove",
@@ -287,6 +287,7 @@ pub struct TraySummary {
     pub known_bytes: i64,
     pub unknown_size_count: u32,
     pub unavailable_count: u32,
+    pub covered_frames: u32,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -546,7 +547,7 @@ const DECIDED_ELSEWHERE: &str = "EXISTS (SELECT 1 FROM clean_sessions s WHERE s.
 
 fn queue_source(queue: &QueueKind, filter: MediaFilter) -> String {
     format!(
-        "FROM clean_assets a WHERE a.available = 1 {filter} {list} AND a.captured_at >= ?2 AND a.captured_at < ?3 \
+        "FROM clean_assets a WHERE a.available = 1 AND a.frame_of IS NULL {filter} {list} AND a.captured_at >= ?2 AND a.captured_at < ?3 \
          AND IFNULL({CURRENT_IN_SESSION}, 'undecided') = 'undecided' AND {NOT_PROTECTED} \
          AND NOT {DECIDED_ELSEWHERE} AND NOT {IN_PENDING_BATCH} ORDER BY {order}",
         filter = filter.clause(),
@@ -589,7 +590,7 @@ pub(crate) fn months(
     let mut statement = connection.prepare(&format!(
         "SELECT CAST(strftime('%Y', {local}, 'unixepoch') AS INTEGER) AS y, \
          CAST(strftime('%m', {local}, 'unixepoch') AS INTEGER) AS m, COUNT(*) FROM clean_assets a \
-         WHERE a.available = 1 {filter} AND {NOT_PROTECTED} AND NOT {DECIDED_ELSEWHERE} AND NOT {IN_PENDING_BATCH} \
+         WHERE a.available = 1 AND a.frame_of IS NULL {filter} AND {NOT_PROTECTED} AND NOT {DECIDED_ELSEWHERE} AND NOT {IN_PENDING_BATCH} \
          GROUP BY y, m ORDER BY y DESC, m DESC;",
         filter = command.filter.clause(),
     ))?;
@@ -625,13 +626,22 @@ fn queue_next(
     Ok((next, count(remaining)))
 }
 
+const BURST_REMOVED: &str = "(a.frame_of IS NOT NULL AND IFNULL((SELECT d.value FROM clean_decisions d \
+     WHERE d.session_id = ?1 AND d.asset_id = a.frame_of AND d.superseded = 0 ORDER BY d.sequence DESC LIMIT 1), \
+     '') = 'remove')";
+
 fn tray_source(available: bool) -> String {
+    tray_source_where(available, false)
+}
+
+fn tray_source_where(available: bool, covered: bool) -> String {
     format!(
         "FROM clean_assets a WHERE a.id IN (SELECT asset_id FROM clean_decisions WHERE session_id = ?1) \
-         AND a.available = {available} AND {CURRENT_IN_SESSION} = 'remove' \
+         AND a.available = {available} AND {CURRENT_IN_SESSION} = 'remove' AND {covered}{BURST_REMOVED} \
          AND NOT EXISTS (SELECT 1 FROM clean_batch_items bi JOIN clean_batches b ON b.id = bi.batch_id \
          WHERE b.session_id = ?1 AND bi.asset_id = a.id AND bi.result = 'removed')",
         available = i64::from(available),
+        covered = if covered { "" } else { "NOT " },
     )
 }
 
@@ -661,11 +671,17 @@ fn tray_summary(connection: &Connection, session_id: &str) -> Result<TraySummary
         params![session_id],
         |row| row.get(0),
     )?;
+    let covered: i64 = connection.query_row(
+        &format!("SELECT COUNT(*) {};", tray_source_where(true, true)),
+        params![session_id],
+        |row| row.get(0),
+    )?;
     Ok(TraySummary {
         count: count(count_all),
         known_bytes,
         unknown_size_count: count(unknown),
         unavailable_count: count(unavailable),
+        covered_frames: count(covered),
     })
 }
 

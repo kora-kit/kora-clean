@@ -11,6 +11,7 @@ abstract class TraySummary with _$TraySummary {
     @Default(0) int knownBytes,
     @Default(0) int unknownSizeCount,
     @Default(0) int unavailableCount,
+    @Default(0) int coveredFrames,
   }) = _TraySummary;
 }
 
