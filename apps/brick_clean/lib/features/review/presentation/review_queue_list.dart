@@ -1,6 +1,7 @@
 import 'package:brick_clean/app/clock.dart';
 import 'package:brick_clean/app/review_route.dart';
 import 'package:brick_clean/features/review/domain/review_queue.dart';
+import 'package:brick_clean/features/review/presentation/month_list.dart';
 import 'package:brick_clean/features/review/presentation/review_text.dart';
 import 'package:brick_clean/l10n/app_localizations.dart';
 import 'package:brick_ui/brick_ui.dart';
@@ -28,7 +29,13 @@ List<ReviewQueue> reviewQueues(Ref ref) {
     const ReviewQueue.newest(),
     const ReviewQueue.oldest(),
     const ReviewQueue.largest(),
-    ReviewQueue.month(year: now.year, month: now.month),
+    ReviewQueue.thisDay(
+      year: now.year,
+      month: now.month,
+      day: now.day,
+      offsetMinutes: now.timeZoneOffset.inMinutes,
+    ),
+    const ReviewQueue.setAside(),
   ];
 }
 
@@ -63,15 +70,23 @@ class ReviewQueueList extends ConsumerWidget {
               ScreenCaptureQueue() => Icons.screenshot_outlined,
               LargeVideoQueue() => Icons.video_file_outlined,
               IdenticalQueue() => Icons.file_copy_outlined,
+              ThisDayQueue() => Icons.today_outlined,
+              AlbumQueue() => Icons.photo_album_outlined,
+              SetAsideQueue() => Icons.schedule,
             },
-            title: queue is MonthQueue
-                ? l10n.queueThisMonth
-                : l10n.queueTitle(queue),
+            title: l10n.queueTitle(queue),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(
               ReviewRoute.encode(ReviewTarget(queue: queue, filter: filter)),
             ),
           ),
+        BrickListItem(
+          icon: Icons.photo_album_outlined,
+          title: l10n.queueAlbumsEntry,
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(AlbumRoutes.albums(filter)),
+        ),
+        MonthList(filter: filter),
       ],
     );
   }

@@ -54,7 +54,7 @@ final class TrayControllerProvider
   }
 }
 
-String _$trayControllerHash() => r'fb9ecb664058e3ef533b937bc65a63410da136f9';
+String _$trayControllerHash() => r'782c47d9d13e2e76e94602474cb359e40b21cb54';
 
 final class TrayControllerFamily extends $Family
     with

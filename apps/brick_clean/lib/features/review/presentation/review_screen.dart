@@ -4,6 +4,8 @@ import 'package:brick_clean/features/review/domain/review_failure.dart';
 import 'package:brick_clean/features/review/domain/review_queue.dart';
 import 'package:brick_clean/features/review/presentation/review_controller.dart';
 import 'package:brick_clean/features/review/presentation/review_deck.dart';
+import 'package:brick_clean/features/review/presentation/review_grid.dart';
+import 'package:brick_clean/features/review/presentation/review_grid_controller.dart';
 import 'package:brick_clean/features/review/presentation/review_text.dart';
 import 'package:brick_clean/features/review/presentation/review_view.dart';
 import 'package:brick_clean/l10n/app_localizations.dart';
@@ -26,6 +28,7 @@ class ReviewScreen extends ConsumerWidget {
       _ => null,
     };
     final notice = view?.notice;
+    final grid = ref.watch(reviewGridModeProvider(target));
     return BrickScaffold(
       title: l10n.queueTitle(target.queue),
       actions: [
@@ -35,7 +38,12 @@ class ReviewScreen extends ConsumerWidget {
             icon: Icons.undo,
             variant: BrickButtonVariant.quiet,
             onPressed: view.snapshot.canUndo && !view.busy
-                ? ref.read(reviewControllerProvider(target).notifier).undo
+                ? () async {
+                    await ref
+                        .read(reviewControllerProvider(target).notifier)
+                        .undo();
+                    ref.invalidate(reviewGridControllerProvider(target));
+                  }
                 : null,
           ),
       ],
@@ -49,10 +57,44 @@ class ReviewScreen extends ConsumerWidget {
       body: BrickAsyncView<ReviewView>(
         state: _loadState(review),
         isEmpty: (value) => value.snapshot.next.isEmpty,
-        data: (_, value) => ReviewDeck(target: target, view: value),
+        data: (_, value) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _LayoutChoice(target: target, grid: grid),
+            Expanded(
+              child: grid
+                  ? ReviewGrid(target: target)
+                  : ReviewDeck(target: target, view: value),
+            ),
+          ],
+        ),
         empty: (_) => ReviewEnd(target: target),
         error: (_, failure) => _ReviewError(target: target, failure: failure),
       ),
+    );
+  }
+}
+
+class _LayoutChoice extends ConsumerWidget {
+  const new({required this.target, required this.grid});
+
+  final ReviewTarget target;
+  final bool grid;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return BrickSegmentedChoice<bool>(
+      selected: grid,
+      onChanged: (value) {
+        if (value == grid) return;
+        ref.invalidate(reviewGridControllerProvider(target));
+        ref.read(reviewGridModeProvider(target).notifier).toggle();
+      },
+      segments: [
+        BrickSegment(value: false, label: l10n.reviewShowDeck),
+        BrickSegment(value: true, label: l10n.reviewShowGrid),
+      ],
     );
   }
 }

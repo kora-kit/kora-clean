@@ -247,6 +247,7 @@ fn failure(code: &str, message: &str) -> CleanFailure {
     CleanFailure {
         code: code.to_owned(),
         message: message.to_owned(),
+        count: None,
     }
 }
 

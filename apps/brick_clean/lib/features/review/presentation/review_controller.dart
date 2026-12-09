@@ -14,7 +14,16 @@ part 'review_controller.g.dart';
 class ReviewController extends _$ReviewController {
   @override
   Future<Result<ReviewView, ReviewFailure>> build(ReviewTarget target) async {
-    final started = await ref.read(reviewRepositoryProvider).start(target);
+    final queue = target.queue;
+    var members = const <String>[];
+    if (queue is AlbumQueue) {
+      final read = await ref.read(albumSourceProvider).members(queue.albumId);
+      if (read == null) return const Err(ReviewAlbumGone());
+      members = read;
+    }
+    final started = await ref
+        .read(reviewRepositoryProvider)
+        .start(target, albumMembers: members);
     return switch (started) {
       Ok(:final value) => Ok(ReviewView(snapshot: value)),
       Err(:final failure) => Err(failure),
@@ -42,6 +51,12 @@ class ReviewController extends _$ReviewController {
         Err(:final failure) => Err(failure),
       };
     });
+  }
+
+  void replace(ReviewSnapshot snapshot) {
+    if (state case AsyncData(value: Ok(:final value))) {
+      state = AsyncData(Ok(value.copyWith(snapshot: snapshot, notice: null)));
+    }
   }
 
   ReviewView? get _view => switch (state) {

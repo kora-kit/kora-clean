@@ -17,10 +17,14 @@ class TrayCommitter {
     return (count + limit - 1) ~/ limit;
   }
 
-  Future<Result<BatchResult, ReviewFailure>> commit(String sessionId) async {
+  Future<Result<BatchResult, ReviewFailure>> commit(
+    String sessionId, {
+    int? batchSize,
+  }) async {
     final prepared = await _repository.prepare(
       sessionId,
       perRequestLimit: _remover.perRequestLimit,
+      batchSize: batchSize,
     );
     switch (prepared) {
       case Err(:final failure):

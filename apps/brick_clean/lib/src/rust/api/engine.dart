@@ -29,6 +29,11 @@ abstract class CleanEngine implements RustOpaqueInterface {
 
   Future<CleanGroupList> listGroups({required CleanGroupListKind kind});
 
+  Future<List<CleanMonthCount>> listMonths({
+    required CleanMediaFilter filter,
+    required int offsetMinutes,
+  });
+
   Future<CleanScanBatch> nextScanWork({
     required String scanId,
     required int limit,
@@ -47,7 +52,10 @@ abstract class CleanEngine implements RustOpaqueInterface {
   Future<CleanPreparedBatch> prepareBatch({
     required String sessionId,
     int? perRequestLimit,
+    int? batchSize,
   });
+
+  Future<List<CleanQueueItem>> queueItems({required String sessionId});
 
   Future<CleanStats> readStats();
 
@@ -57,12 +65,26 @@ abstract class CleanEngine implements RustOpaqueInterface {
     required CleanDecision decision,
   });
 
+  Future<CleanBulkOutcome> recordDecisions({
+    required String sessionId,
+    required List<String> assetIds,
+    required CleanDecision decision,
+  });
+
   Future<CleanGroupResolution> resolveGroup({
     required String groupId,
     required List<String> keep,
   });
 
-  Future<CleanSessionSnapshot> resumeSession({required String sessionId});
+  Future<CleanSessionSnapshot> resumeSession({
+    required String sessionId,
+    required CleanAlbumUpdate album,
+  });
+
+  Future<CleanProtectOutcome> setProtected({
+    required List<String> assetIds,
+    required bool protected,
+  });
 
   Future<CleanBatchResult> settleBatch({
     required String batchId,
@@ -75,6 +97,7 @@ abstract class CleanEngine implements RustOpaqueInterface {
   Future<CleanSessionSnapshot> startSession({
     required CleanQueue queue,
     required CleanMediaFilter filter,
+    required List<String> albumMembers,
   });
 
   Future<CleanScanProgress> submitScanInput({
@@ -111,11 +134,12 @@ class CleanEngineInfo {
 class CleanFailure implements FrbException {
   final String code;
   final String message;
+  final int? count;
 
-  const CleanFailure({required this.code, required this.message});
+  const CleanFailure({required this.code, required this.message, this.count});
 
   @override
-  int get hashCode => code.hashCode ^ message.hashCode;
+  int get hashCode => code.hashCode ^ message.hashCode ^ count.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -123,5 +147,6 @@ class CleanFailure implements FrbException {
       other is CleanFailure &&
           runtimeType == other.runtimeType &&
           code == other.code &&
-          message == other.message;
+          message == other.message &&
+          count == other.count;
 }

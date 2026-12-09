@@ -10,7 +10,18 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'review.freezed.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
+// These functions are ignored because they are not marked as `pub`: `counted`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
+
+@freezed
+sealed class CleanAlbumUpdate with _$CleanAlbumUpdate {
+  const CleanAlbumUpdate._();
+
+  const factory CleanAlbumUpdate.unchanged() = CleanAlbumUpdate_Unchanged;
+  const factory CleanAlbumUpdate.members(List<String> field0) =
+      CleanAlbumUpdate_Members;
+  const factory CleanAlbumUpdate.gone() = CleanAlbumUpdate_Gone;
+}
 
 enum CleanBatchOutcome { allRemoved, someRemoved, cancelled, failed }
 
@@ -53,9 +64,58 @@ class CleanBatchResult {
           removedUnknownSize == other.removedUnknownSize;
 }
 
+class CleanBulkOutcome {
+  final String actionId;
+  final int droppedUnavailable;
+  final CleanSessionSnapshot snapshot;
+
+  const CleanBulkOutcome({
+    required this.actionId,
+    required this.droppedUnavailable,
+    required this.snapshot,
+  });
+
+  @override
+  int get hashCode =>
+      actionId.hashCode ^ droppedUnavailable.hashCode ^ snapshot.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CleanBulkOutcome &&
+          runtimeType == other.runtimeType &&
+          actionId == other.actionId &&
+          droppedUnavailable == other.droppedUnavailable &&
+          snapshot == other.snapshot;
+}
+
 enum CleanDecision { keep, remove, skip, undecided }
 
 enum CleanMediaFilter { all, photos, videos }
+
+class CleanMonthCount {
+  final int year;
+  final int month;
+  final int left;
+
+  const CleanMonthCount({
+    required this.year,
+    required this.month,
+    required this.left,
+  });
+
+  @override
+  int get hashCode => year.hashCode ^ month.hashCode ^ left.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CleanMonthCount &&
+          runtimeType == other.runtimeType &&
+          year == other.year &&
+          month == other.month &&
+          left == other.left;
+}
 
 class CleanPendingBatch {
   final String batchId;
@@ -89,6 +149,8 @@ class CleanPreparedBatch {
   final PlatformInt64 knownBytes;
   final int unknownSizeCount;
   final int requests;
+  final int leftCount;
+  final PlatformInt64 leftKnownBytes;
 
   const CleanPreparedBatch({
     required this.batchId,
@@ -97,6 +159,8 @@ class CleanPreparedBatch {
     required this.knownBytes,
     required this.unknownSizeCount,
     required this.requests,
+    required this.leftCount,
+    required this.leftKnownBytes,
   });
 
   @override
@@ -106,7 +170,9 @@ class CleanPreparedBatch {
       count.hashCode ^
       knownBytes.hashCode ^
       unknownSizeCount.hashCode ^
-      requests.hashCode;
+      requests.hashCode ^
+      leftCount.hashCode ^
+      leftKnownBytes.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -118,7 +184,27 @@ class CleanPreparedBatch {
           count == other.count &&
           knownBytes == other.knownBytes &&
           unknownSizeCount == other.unknownSizeCount &&
-          requests == other.requests;
+          requests == other.requests &&
+          leftCount == other.leftCount &&
+          leftKnownBytes == other.leftKnownBytes;
+}
+
+class CleanProtectOutcome {
+  final int changed;
+  final int leftTray;
+
+  const CleanProtectOutcome({required this.changed, required this.leftTray});
+
+  @override
+  int get hashCode => changed.hashCode ^ leftTray.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CleanProtectOutcome &&
+          runtimeType == other.runtimeType &&
+          changed == other.changed &&
+          leftTray == other.leftTray;
 }
 
 @freezed
@@ -135,6 +221,14 @@ sealed class CleanQueue with _$CleanQueue {
   const factory CleanQueue.screenCaptures() = CleanQueue_ScreenCaptures;
   const factory CleanQueue.largeVideos() = CleanQueue_LargeVideos;
   const factory CleanQueue.identical() = CleanQueue_Identical;
+  const factory CleanQueue.thisDay({
+    required int month,
+    required int day,
+    required int year,
+    required int offsetMinutes,
+  }) = CleanQueue_ThisDay;
+  const factory CleanQueue.album({required String albumId}) = CleanQueue_Album;
+  const factory CleanQueue.setAside() = CleanQueue_SetAside;
 }
 
 class CleanQueueItem {
@@ -150,6 +244,8 @@ class CleanQueueItem {
   final PlatformInt64? byteSize;
   final bool onDevice;
   final bool screenCapture;
+  final bool favourite;
+  final bool protected;
 
   const CleanQueueItem({
     required this.assetId,
@@ -164,6 +260,8 @@ class CleanQueueItem {
     this.byteSize,
     required this.onDevice,
     required this.screenCapture,
+    required this.favourite,
+    required this.protected,
   });
 
   @override
@@ -179,7 +277,9 @@ class CleanQueueItem {
       durationSeconds.hashCode ^
       byteSize.hashCode ^
       onDevice.hashCode ^
-      screenCapture.hashCode;
+      screenCapture.hashCode ^
+      favourite.hashCode ^
+      protected.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -197,7 +297,9 @@ class CleanQueueItem {
           durationSeconds == other.durationSeconds &&
           byteSize == other.byteSize &&
           onDevice == other.onDevice &&
-          screenCapture == other.screenCapture;
+          screenCapture == other.screenCapture &&
+          favourite == other.favourite &&
+          protected == other.protected;
 }
 
 class CleanSessionSnapshot {
@@ -375,16 +477,19 @@ class CleanTraySummary {
 class CleanUndoOutcome {
   final CleanQueueItem item;
   final CleanDecision restored;
+  final int reversed;
   final CleanSessionSnapshot snapshot;
 
   const CleanUndoOutcome({
     required this.item,
     required this.restored,
+    required this.reversed,
     required this.snapshot,
   });
 
   @override
-  int get hashCode => item.hashCode ^ restored.hashCode ^ snapshot.hashCode;
+  int get hashCode =>
+      item.hashCode ^ restored.hashCode ^ reversed.hashCode ^ snapshot.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -393,5 +498,6 @@ class CleanUndoOutcome {
           runtimeType == other.runtimeType &&
           item == other.item &&
           restored == other.restored &&
+          reversed == other.reversed &&
           snapshot == other.snapshot;
 }

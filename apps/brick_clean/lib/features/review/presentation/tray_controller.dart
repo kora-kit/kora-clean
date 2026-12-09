@@ -33,13 +33,27 @@ class TrayController extends _$TrayController {
     final view = _view;
     if (view == null) return;
     state = AsyncData(Ok(view.copyWith(busy: true, notice: null)));
-    final committed = await ref.read(trayCommitterProvider).commit(sessionId);
+    final committed = await ref
+        .read(trayCommitterProvider)
+        .commit(sessionId, batchSize: view.batchSize);
     switch (committed) {
       case Ok(:final value):
         await _reload(result: value);
       case Err(:final failure):
         await _reload(notice: failure);
     }
+  }
+
+  void chooseBatchSize(int? size) {
+    final view = _view;
+    if (view == null) return;
+    final committer = ref.read(trayCommitterProvider);
+    final count = size ?? view.summary.count;
+    state = AsyncData(
+      Ok(
+        view.copyWith(batchSize: size, requests: committer.requestsFor(count)),
+      ),
+    );
   }
 
   void dismissResult() {

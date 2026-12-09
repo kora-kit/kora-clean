@@ -56,7 +56,7 @@ extension ReviewQueuePatterns on ReviewQueue {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NewestQueue value)?  newest,TResult Function( OldestQueue value)?  oldest,TResult Function( LargestQueue value)?  largest,TResult Function( MonthQueue value)?  month,TResult Function( ScreenCaptureQueue value)?  screenCaptures,TResult Function( LargeVideoQueue value)?  largeVideos,TResult Function( IdenticalQueue value)?  identical,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NewestQueue value)?  newest,TResult Function( OldestQueue value)?  oldest,TResult Function( LargestQueue value)?  largest,TResult Function( MonthQueue value)?  month,TResult Function( ScreenCaptureQueue value)?  screenCaptures,TResult Function( LargeVideoQueue value)?  largeVideos,TResult Function( IdenticalQueue value)?  identical,TResult Function( ThisDayQueue value)?  thisDay,TResult Function( AlbumQueue value)?  album,TResult Function( SetAsideQueue value)?  setAside,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
@@ -66,7 +66,10 @@ return largest(_that);case MonthQueue() when month != null:
 return month(_that);case ScreenCaptureQueue() when screenCaptures != null:
 return screenCaptures(_that);case LargeVideoQueue() when largeVideos != null:
 return largeVideos(_that);case IdenticalQueue() when identical != null:
-return identical(_that);case _:
+return identical(_that);case ThisDayQueue() when thisDay != null:
+return thisDay(_that);case AlbumQueue() when album != null:
+return album(_that);case SetAsideQueue() when setAside != null:
+return setAside(_that);case _:
   return orElse();
 
 }
@@ -84,7 +87,7 @@ return identical(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NewestQueue value)  newest,required TResult Function( OldestQueue value)  oldest,required TResult Function( LargestQueue value)  largest,required TResult Function( MonthQueue value)  month,required TResult Function( ScreenCaptureQueue value)  screenCaptures,required TResult Function( LargeVideoQueue value)  largeVideos,required TResult Function( IdenticalQueue value)  identical,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NewestQueue value)  newest,required TResult Function( OldestQueue value)  oldest,required TResult Function( LargestQueue value)  largest,required TResult Function( MonthQueue value)  month,required TResult Function( ScreenCaptureQueue value)  screenCaptures,required TResult Function( LargeVideoQueue value)  largeVideos,required TResult Function( IdenticalQueue value)  identical,required TResult Function( ThisDayQueue value)  thisDay,required TResult Function( AlbumQueue value)  album,required TResult Function( SetAsideQueue value)  setAside,}){
 final _that = this;
 switch (_that) {
 case NewestQueue():
@@ -94,7 +97,10 @@ return largest(_that);case MonthQueue():
 return month(_that);case ScreenCaptureQueue():
 return screenCaptures(_that);case LargeVideoQueue():
 return largeVideos(_that);case IdenticalQueue():
-return identical(_that);}
+return identical(_that);case ThisDayQueue():
+return thisDay(_that);case AlbumQueue():
+return album(_that);case SetAsideQueue():
+return setAside(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -108,7 +114,7 @@ return identical(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NewestQueue value)?  newest,TResult? Function( OldestQueue value)?  oldest,TResult? Function( LargestQueue value)?  largest,TResult? Function( MonthQueue value)?  month,TResult? Function( ScreenCaptureQueue value)?  screenCaptures,TResult? Function( LargeVideoQueue value)?  largeVideos,TResult? Function( IdenticalQueue value)?  identical,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NewestQueue value)?  newest,TResult? Function( OldestQueue value)?  oldest,TResult? Function( LargestQueue value)?  largest,TResult? Function( MonthQueue value)?  month,TResult? Function( ScreenCaptureQueue value)?  screenCaptures,TResult? Function( LargeVideoQueue value)?  largeVideos,TResult? Function( IdenticalQueue value)?  identical,TResult? Function( ThisDayQueue value)?  thisDay,TResult? Function( AlbumQueue value)?  album,TResult? Function( SetAsideQueue value)?  setAside,}){
 final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
@@ -118,7 +124,10 @@ return largest(_that);case MonthQueue() when month != null:
 return month(_that);case ScreenCaptureQueue() when screenCaptures != null:
 return screenCaptures(_that);case LargeVideoQueue() when largeVideos != null:
 return largeVideos(_that);case IdenticalQueue() when identical != null:
-return identical(_that);case _:
+return identical(_that);case ThisDayQueue() when thisDay != null:
+return thisDay(_that);case AlbumQueue() when album != null:
+return album(_that);case SetAsideQueue() when setAside != null:
+return setAside(_that);case _:
   return null;
 
 }
@@ -135,7 +144,7 @@ return identical(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( int year,  int month)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( int year,  int month)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,TResult Function( int year,  int month,  int day,  int offsetMinutes)?  thisDay,TResult Function( String albumId)?  album,TResult Function()?  setAside,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
 return newest();case OldestQueue() when oldest != null:
@@ -144,7 +153,10 @@ return largest();case MonthQueue() when month != null:
 return month(_that.year,_that.month);case ScreenCaptureQueue() when screenCaptures != null:
 return screenCaptures();case LargeVideoQueue() when largeVideos != null:
 return largeVideos();case IdenticalQueue() when identical != null:
-return identical();case _:
+return identical();case ThisDayQueue() when thisDay != null:
+return thisDay(_that.year,_that.month,_that.day,_that.offsetMinutes);case AlbumQueue() when album != null:
+return album(_that.albumId);case SetAsideQueue() when setAside != null:
+return setAside();case _:
   return orElse();
 
 }
@@ -162,7 +174,7 @@ return identical();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( int year,  int month)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( int year,  int month)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,required TResult Function( int year,  int month,  int day,  int offsetMinutes)  thisDay,required TResult Function( String albumId)  album,required TResult Function()  setAside,}) {final _that = this;
 switch (_that) {
 case NewestQueue():
 return newest();case OldestQueue():
@@ -171,7 +183,10 @@ return largest();case MonthQueue():
 return month(_that.year,_that.month);case ScreenCaptureQueue():
 return screenCaptures();case LargeVideoQueue():
 return largeVideos();case IdenticalQueue():
-return identical();}
+return identical();case ThisDayQueue():
+return thisDay(_that.year,_that.month,_that.day,_that.offsetMinutes);case AlbumQueue():
+return album(_that.albumId);case SetAsideQueue():
+return setAside();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -185,7 +200,7 @@ return identical();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( int year,  int month)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( int year,  int month)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,TResult? Function( int year,  int month,  int day,  int offsetMinutes)?  thisDay,TResult? Function( String albumId)?  album,TResult? Function()?  setAside,}) {final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
 return newest();case OldestQueue() when oldest != null:
@@ -194,7 +209,10 @@ return largest();case MonthQueue() when month != null:
 return month(_that.year,_that.month);case ScreenCaptureQueue() when screenCaptures != null:
 return screenCaptures();case LargeVideoQueue() when largeVideos != null:
 return largeVideos();case IdenticalQueue() when identical != null:
-return identical();case _:
+return identical();case ThisDayQueue() when thisDay != null:
+return thisDay(_that.year,_that.month,_that.day,_that.offsetMinutes);case AlbumQueue() when album != null:
+return album(_that.albumId);case SetAsideQueue() when setAside != null:
+return setAside();case _:
   return null;
 
 }
@@ -456,6 +474,180 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'ReviewQueue.identical()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class ThisDayQueue implements ReviewQueue {
+  const ThisDayQueue({required this.year, required this.month, required this.day, required this.offsetMinutes});
+  
+
+ final  int year;
+ final  int month;
+ final  int day;
+ final  int offsetMinutes;
+
+/// Create a copy of ReviewQueue
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ThisDayQueueCopyWith<ThisDayQueue> get copyWith => _$ThisDayQueueCopyWithImpl<ThisDayQueue>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ThisDayQueue&&(identical(other.year, year) || other.year == year)&&(identical(other.month, month) || other.month == month)&&(identical(other.day, day) || other.day == day)&&(identical(other.offsetMinutes, offsetMinutes) || other.offsetMinutes == offsetMinutes));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,year,month,day,offsetMinutes);
+}
+
+@override
+String toString() {
+    return 'ReviewQueue.thisDay(year: $year, month: $month, day: $day, offsetMinutes: $offsetMinutes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ThisDayQueueCopyWith<$Res> implements $ReviewQueueCopyWith<$Res> {
+  factory $ThisDayQueueCopyWith(ThisDayQueue value, $Res Function(ThisDayQueue) _then) = _$ThisDayQueueCopyWithImpl;
+@useResult
+$Res call({
+ int year, int month, int day, int offsetMinutes
+});
+
+
+
+
+}
+/// @nodoc
+class _$ThisDayQueueCopyWithImpl<$Res>
+    implements $ThisDayQueueCopyWith<$Res> {
+  _$ThisDayQueueCopyWithImpl(this._self, this._then);
+
+  final ThisDayQueue _self;
+  final $Res Function(ThisDayQueue) _then;
+
+/// Create a copy of ReviewQueue
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? year = null,Object? month = null,Object? day = null,Object? offsetMinutes = null,}) {
+  return _then(ThisDayQueue(
+year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
+as int,month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
+as int,day: null == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
+as int,offsetMinutes: null == offsetMinutes ? _self.offsetMinutes : offsetMinutes // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class AlbumQueue implements ReviewQueue {
+  const AlbumQueue({required this.albumId});
+  
+
+ final  String albumId;
+
+/// Create a copy of ReviewQueue
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AlbumQueueCopyWith<AlbumQueue> get copyWith => _$AlbumQueueCopyWithImpl<AlbumQueue>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AlbumQueue&&(identical(other.albumId, albumId) || other.albumId == albumId));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,albumId);
+}
+
+@override
+String toString() {
+    return 'ReviewQueue.album(albumId: $albumId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AlbumQueueCopyWith<$Res> implements $ReviewQueueCopyWith<$Res> {
+  factory $AlbumQueueCopyWith(AlbumQueue value, $Res Function(AlbumQueue) _then) = _$AlbumQueueCopyWithImpl;
+@useResult
+$Res call({
+ String albumId
+});
+
+
+
+
+}
+/// @nodoc
+class _$AlbumQueueCopyWithImpl<$Res>
+    implements $AlbumQueueCopyWith<$Res> {
+  _$AlbumQueueCopyWithImpl(this._self, this._then);
+
+  final AlbumQueue _self;
+  final $Res Function(AlbumQueue) _then;
+
+/// Create a copy of ReviewQueue
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? albumId = null,}) {
+  return _then(AlbumQueue(
+albumId: null == albumId ? _self.albumId : albumId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class SetAsideQueue implements ReviewQueue {
+  const SetAsideQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SetAsideQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.setAside()';
 }
 
 

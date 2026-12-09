@@ -53,6 +53,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool dco_decode_bool(dynamic raw);
 
   @protected
+  CleanAlbumUpdate dco_decode_box_autoadd_clean_album_update(dynamic raw);
+
+  @protected
   CleanDecision dco_decode_box_autoadd_clean_decision(dynamic raw);
 
   @protected
@@ -80,6 +83,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanAccessLevel dco_decode_clean_access_level(dynamic raw);
 
   @protected
+  CleanAlbumUpdate dco_decode_clean_album_update(dynamic raw);
+
+  @protected
   CleanAssetMetadata dco_decode_clean_asset_metadata(dynamic raw);
 
   @protected
@@ -87,6 +93,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanBatchResult dco_decode_clean_batch_result(dynamic raw);
+
+  @protected
+  CleanBulkOutcome dco_decode_clean_bulk_outcome(dynamic raw);
 
   @protected
   CleanCompoundKind dco_decode_clean_compound_kind(dynamic raw);
@@ -125,6 +134,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanMediaKind dco_decode_clean_media_kind(dynamic raw);
 
   @protected
+  CleanMonthCount dco_decode_clean_month_count(dynamic raw);
+
+  @protected
   CleanPartChunk dco_decode_clean_part_chunk(dynamic raw);
 
   @protected
@@ -132,6 +144,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanPreparedBatch dco_decode_clean_prepared_batch(dynamic raw);
+
+  @protected
+  CleanProtectOutcome dco_decode_clean_protect_outcome(dynamic raw);
 
   @protected
   CleanQueue dco_decode_clean_queue(dynamic raw);
@@ -198,6 +213,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<CleanGroupMember> dco_decode_list_clean_group_member(dynamic raw);
+
+  @protected
+  List<CleanMonthCount> dco_decode_list_clean_month_count(dynamic raw);
 
   @protected
   List<CleanPendingBatch> dco_decode_list_clean_pending_batch(dynamic raw);
@@ -275,6 +293,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
+  CleanAlbumUpdate sse_decode_box_autoadd_clean_album_update(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   CleanDecision sse_decode_box_autoadd_clean_decision(
     SseDeserializer deserializer,
   );
@@ -310,6 +333,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanAccessLevel sse_decode_clean_access_level(SseDeserializer deserializer);
 
   @protected
+  CleanAlbumUpdate sse_decode_clean_album_update(SseDeserializer deserializer);
+
+  @protected
   CleanAssetMetadata sse_decode_clean_asset_metadata(
     SseDeserializer deserializer,
   );
@@ -321,6 +347,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanBatchResult sse_decode_clean_batch_result(SseDeserializer deserializer);
+
+  @protected
+  CleanBulkOutcome sse_decode_clean_bulk_outcome(SseDeserializer deserializer);
 
   @protected
   CleanCompoundKind sse_decode_clean_compound_kind(
@@ -367,6 +396,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanMediaKind sse_decode_clean_media_kind(SseDeserializer deserializer);
 
   @protected
+  CleanMonthCount sse_decode_clean_month_count(SseDeserializer deserializer);
+
+  @protected
   CleanPartChunk sse_decode_clean_part_chunk(SseDeserializer deserializer);
 
   @protected
@@ -376,6 +408,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanPreparedBatch sse_decode_clean_prepared_batch(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanProtectOutcome sse_decode_clean_protect_outcome(
     SseDeserializer deserializer,
   );
 
@@ -452,6 +489,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<CleanGroupMember> sse_decode_list_clean_group_member(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<CleanMonthCount> sse_decode_list_clean_month_count(
     SseDeserializer deserializer,
   );
 
@@ -546,6 +588,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_clean_album_update(
+    CleanAlbumUpdate self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_clean_decision(
     CleanDecision self,
     SseSerializer serializer,
@@ -594,6 +642,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_clean_album_update(
+    CleanAlbumUpdate self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_clean_asset_metadata(
     CleanAssetMetadata self,
     SseSerializer serializer,
@@ -608,6 +662,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_clean_batch_result(
     CleanBatchResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_bulk_outcome(
+    CleanBulkOutcome self,
     SseSerializer serializer,
   );
 
@@ -675,6 +735,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_clean_month_count(
+    CleanMonthCount self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_clean_part_chunk(
     CleanPartChunk self,
     SseSerializer serializer,
@@ -689,6 +755,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_clean_prepared_batch(
     CleanPreparedBatch self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_protect_outcome(
+    CleanProtectOutcome self,
     SseSerializer serializer,
   );
 
@@ -794,6 +866,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_clean_group_member(
     List<CleanGroupMember> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_clean_month_count(
+    List<CleanMonthCount> self,
     SseSerializer serializer,
   );
 

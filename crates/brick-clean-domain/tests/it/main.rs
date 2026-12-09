@@ -3,6 +3,7 @@
 mod easy_wins;
 mod engine;
 mod library;
+mod queues;
 mod review;
 
 use brick_clean_domain::api::engine::CleanEngine;

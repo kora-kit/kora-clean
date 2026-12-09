@@ -21,9 +21,21 @@ abstract class TrayView with _$TrayView {
     required List<ReviewItem> items,
     required TraySummary summary,
     required int requests,
+    int? batchSize,
     @Default(false) bool pending,
     @Default(false) bool busy,
     BatchResult? result,
     ReviewFailure? notice,
   }) = _TrayView;
+}
+
+extension TrayBatch on TrayView {
+  TraySummary get batch {
+    final chosen = items.take(batchSize ?? items.length).toList();
+    return TraySummary(
+      count: batchSize == null ? summary.count : chosen.length,
+      knownBytes: chosen.fold(0, (sum, item) => sum + (item.byteSize ?? 0)),
+      unknownSizeCount: chosen.where((item) => item.byteSize == null).length,
+    );
+  }
 }

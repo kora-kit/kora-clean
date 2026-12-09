@@ -105,6 +105,7 @@ class PhotoManagerGateway implements PhotoLibraryGateway {
           ? Duration(seconds: entity.duration)
           : null,
       screenCapture: kind == MediaKind.photo && _isScreenCapture(entity),
+      favourite: entity.isFavorite,
     );
   }
 

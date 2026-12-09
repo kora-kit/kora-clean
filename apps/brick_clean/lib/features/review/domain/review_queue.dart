@@ -13,6 +13,14 @@ sealed class ReviewQueue with _$ReviewQueue {
   const factory screenCaptures() = ScreenCaptureQueue;
   const factory largeVideos() = LargeVideoQueue;
   const factory identical() = IdenticalQueue;
+  const factory thisDay({
+    required int year,
+    required int month,
+    required int day,
+    required int offsetMinutes,
+  }) = ThisDayQueue;
+  const factory album({required String albumId}) = AlbumQueue;
+  const factory setAside() = SetAsideQueue;
 }
 
 @freezed

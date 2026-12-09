@@ -317,13 +317,98 @@
   "easyWinsFailureCancelled": "The scan was stopped",
   "easyWinsFailureGroupGone": "This group changed, so the list was refreshed",
   "easyWinsFailureNeedsKeeper": "Keep at least one copy",
-  "unlockHeadline": "Suggestions are part of the lifetime unlock",
-  "unlockBenefitLists": "Identical copies, screen captures and large videos",
-  "unlockBenefitOnce": "One purchase that keeps working offline",
-  "unlockBuy": "Unlock",
-  "unlockRestore": "Restore purchase",
-  "unlockFailedCancelled": "The purchase was cancelled",
-  "unlockFailedStore": "The store is not available right now",
-  "unlockFailedNotFound": "The unlock is not available in this build",
-  "unlockFailedUnknown": "The purchase did not complete"
+  "queueThisDay": "On this day",
+  "queueAlbum": "Album",
+  "queueSetAside": "Set aside",
+  "queueAlbumsEntry": "Albums",
+  "monthsTitle": "By month",
+  "monthLeft": "{count, plural, =0{All reviewed} =1{1 left to review} other{{count} left to review}}",
+  "@monthLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "albumsTitle": "Albums",
+  "albumsEmptyTitle": "No albums",
+  "albumsEmptyMessage": "Albums you make in your photo library show up here.",
+  "albumsFailure": "The albums could not be read.",
+  "albumCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@albumCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewFailureAlbumGone": "This album no longer exists, so its review was closed.",
+  "reviewFailureTooManyItems": "Select at most 1,000 items at a time.",
+  "reviewFailureItemsLocked": "{count, plural, =1{1 selected item is waiting for removal, so nothing was changed.} other{{count} selected items are waiting for removal, so nothing was changed.}}",
+  "@reviewFailureItemsLocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewShowGrid": "Grid",
+  "reviewShowDeck": "One by one",
+  "gridSelectAll": "Select all",
+  "gridClearSelection": "Clear selection",
+  "gridSelected": "{count, plural, =0{Nothing selected} =1{1 selected} other{{count} selected}}",
+  "@gridSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gridItemLabel": "{kind}, {date}",
+  "@gridItemLabel": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gridProtect": "Protect",
+  "gridDropped": "{count, plural, =1{1 item is no longer in the library and was left out.} other{{count} items are no longer in the library and were left out.}}",
+  "@gridDropped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "protectLeftTray": "{count, plural, =1{1 protected item left the tray.} other{{count} protected items left the tray.}}",
+  "@protectLeftTray": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewFavourite": "Favourite",
+  "trayBatchSizeTitle": "How many to remove now",
+  "trayBatchAll": "All",
+  "trayBatchSizeOption": "{count}",
+  "@trayBatchSizeOption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trayBatchLeft": "{count, plural, =0{Nothing stays in the tray} =1{1 item stays in the tray} other{{count} items stay in the tray}}",
+  "@trayBatchLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

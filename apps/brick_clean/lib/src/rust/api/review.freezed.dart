@@ -13,6 +13,310 @@ part of 'review.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
+mixin _$CleanAlbumUpdate {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanAlbumUpdate);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanAlbumUpdate()';
+}
+
+
+}
+
+/// @nodoc
+class $CleanAlbumUpdateCopyWith<$Res>  {
+$CleanAlbumUpdateCopyWith(CleanAlbumUpdate _, $Res Function(CleanAlbumUpdate) __);
+}
+
+
+/// Adds pattern-matching-related methods to [CleanAlbumUpdate].
+extension CleanAlbumUpdatePatterns on CleanAlbumUpdate {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CleanAlbumUpdate_Unchanged value)?  unchanged,TResult Function( CleanAlbumUpdate_Members value)?  members,TResult Function( CleanAlbumUpdate_Gone value)?  gone,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case CleanAlbumUpdate_Unchanged() when unchanged != null:
+return unchanged(_that);case CleanAlbumUpdate_Members() when members != null:
+return members(_that);case CleanAlbumUpdate_Gone() when gone != null:
+return gone(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CleanAlbumUpdate_Unchanged value)  unchanged,required TResult Function( CleanAlbumUpdate_Members value)  members,required TResult Function( CleanAlbumUpdate_Gone value)  gone,}){
+final _that = this;
+switch (_that) {
+case CleanAlbumUpdate_Unchanged():
+return unchanged(_that);case CleanAlbumUpdate_Members():
+return members(_that);case CleanAlbumUpdate_Gone():
+return gone(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CleanAlbumUpdate_Unchanged value)?  unchanged,TResult? Function( CleanAlbumUpdate_Members value)?  members,TResult? Function( CleanAlbumUpdate_Gone value)?  gone,}){
+final _that = this;
+switch (_that) {
+case CleanAlbumUpdate_Unchanged() when unchanged != null:
+return unchanged(_that);case CleanAlbumUpdate_Members() when members != null:
+return members(_that);case CleanAlbumUpdate_Gone() when gone != null:
+return gone(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  unchanged,TResult Function( List<String> field0)?  members,TResult Function()?  gone,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case CleanAlbumUpdate_Unchanged() when unchanged != null:
+return unchanged();case CleanAlbumUpdate_Members() when members != null:
+return members(_that.field0);case CleanAlbumUpdate_Gone() when gone != null:
+return gone();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  unchanged,required TResult Function( List<String> field0)  members,required TResult Function()  gone,}) {final _that = this;
+switch (_that) {
+case CleanAlbumUpdate_Unchanged():
+return unchanged();case CleanAlbumUpdate_Members():
+return members(_that.field0);case CleanAlbumUpdate_Gone():
+return gone();}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  unchanged,TResult? Function( List<String> field0)?  members,TResult? Function()?  gone,}) {final _that = this;
+switch (_that) {
+case CleanAlbumUpdate_Unchanged() when unchanged != null:
+return unchanged();case CleanAlbumUpdate_Members() when members != null:
+return members(_that.field0);case CleanAlbumUpdate_Gone() when gone != null:
+return gone();case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class CleanAlbumUpdate_Unchanged extends CleanAlbumUpdate {
+  const CleanAlbumUpdate_Unchanged(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanAlbumUpdate_Unchanged);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanAlbumUpdate.unchanged()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CleanAlbumUpdate_Members extends CleanAlbumUpdate {
+  const CleanAlbumUpdate_Members( List<String> field0): _field0 = field0,super._();
+  
+
+ final  List<String> _field0;
+ List<String> get field0 {
+  if (_field0 is EqualUnmodifiableListView) return _field0;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_field0);
+}
+
+
+/// Create a copy of CleanAlbumUpdate
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CleanAlbumUpdate_MembersCopyWith<CleanAlbumUpdate_Members> get copyWith => _$CleanAlbumUpdate_MembersCopyWithImpl<CleanAlbumUpdate_Members>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanAlbumUpdate_Members&&const DeepCollectionEquality().equals(other.field0, _field0));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_field0));
+}
+
+@override
+String toString() {
+    return 'CleanAlbumUpdate.members(field0: $field0)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CleanAlbumUpdate_MembersCopyWith<$Res> implements $CleanAlbumUpdateCopyWith<$Res> {
+  factory $CleanAlbumUpdate_MembersCopyWith(CleanAlbumUpdate_Members value, $Res Function(CleanAlbumUpdate_Members) _then) = _$CleanAlbumUpdate_MembersCopyWithImpl;
+@useResult
+$Res call({
+ List<String> field0
+});
+
+
+
+
+}
+/// @nodoc
+class _$CleanAlbumUpdate_MembersCopyWithImpl<$Res>
+    implements $CleanAlbumUpdate_MembersCopyWith<$Res> {
+  _$CleanAlbumUpdate_MembersCopyWithImpl(this._self, this._then);
+
+  final CleanAlbumUpdate_Members _self;
+  final $Res Function(CleanAlbumUpdate_Members) _then;
+
+/// Create a copy of CleanAlbumUpdate
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? field0 = null,}) {
+  return _then(CleanAlbumUpdate_Members(
+null == field0 ? _self._field0 : field0 // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class CleanAlbumUpdate_Gone extends CleanAlbumUpdate {
+  const CleanAlbumUpdate_Gone(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanAlbumUpdate_Gone);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanAlbumUpdate.gone()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$CleanQueue {
 
 
@@ -56,7 +360,7 @@ extension CleanQueuePatterns on CleanQueue {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CleanQueue_Newest value)?  newest,TResult Function( CleanQueue_Oldest value)?  oldest,TResult Function( CleanQueue_Largest value)?  largest,TResult Function( CleanQueue_Month value)?  month,TResult Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult Function( CleanQueue_LargeVideos value)?  largeVideos,TResult Function( CleanQueue_Identical value)?  identical,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CleanQueue_Newest value)?  newest,TResult Function( CleanQueue_Oldest value)?  oldest,TResult Function( CleanQueue_Largest value)?  largest,TResult Function( CleanQueue_Month value)?  month,TResult Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult Function( CleanQueue_LargeVideos value)?  largeVideos,TResult Function( CleanQueue_Identical value)?  identical,TResult Function( CleanQueue_ThisDay value)?  thisDay,TResult Function( CleanQueue_Album value)?  album,TResult Function( CleanQueue_SetAside value)?  setAside,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
@@ -66,7 +370,10 @@ return largest(_that);case CleanQueue_Month() when month != null:
 return month(_that);case CleanQueue_ScreenCaptures() when screenCaptures != null:
 return screenCaptures(_that);case CleanQueue_LargeVideos() when largeVideos != null:
 return largeVideos(_that);case CleanQueue_Identical() when identical != null:
-return identical(_that);case _:
+return identical(_that);case CleanQueue_ThisDay() when thisDay != null:
+return thisDay(_that);case CleanQueue_Album() when album != null:
+return album(_that);case CleanQueue_SetAside() when setAside != null:
+return setAside(_that);case _:
   return orElse();
 
 }
@@ -84,7 +391,7 @@ return identical(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CleanQueue_Newest value)  newest,required TResult Function( CleanQueue_Oldest value)  oldest,required TResult Function( CleanQueue_Largest value)  largest,required TResult Function( CleanQueue_Month value)  month,required TResult Function( CleanQueue_ScreenCaptures value)  screenCaptures,required TResult Function( CleanQueue_LargeVideos value)  largeVideos,required TResult Function( CleanQueue_Identical value)  identical,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CleanQueue_Newest value)  newest,required TResult Function( CleanQueue_Oldest value)  oldest,required TResult Function( CleanQueue_Largest value)  largest,required TResult Function( CleanQueue_Month value)  month,required TResult Function( CleanQueue_ScreenCaptures value)  screenCaptures,required TResult Function( CleanQueue_LargeVideos value)  largeVideos,required TResult Function( CleanQueue_Identical value)  identical,required TResult Function( CleanQueue_ThisDay value)  thisDay,required TResult Function( CleanQueue_Album value)  album,required TResult Function( CleanQueue_SetAside value)  setAside,}){
 final _that = this;
 switch (_that) {
 case CleanQueue_Newest():
@@ -94,7 +401,10 @@ return largest(_that);case CleanQueue_Month():
 return month(_that);case CleanQueue_ScreenCaptures():
 return screenCaptures(_that);case CleanQueue_LargeVideos():
 return largeVideos(_that);case CleanQueue_Identical():
-return identical(_that);}
+return identical(_that);case CleanQueue_ThisDay():
+return thisDay(_that);case CleanQueue_Album():
+return album(_that);case CleanQueue_SetAside():
+return setAside(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -108,7 +418,7 @@ return identical(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CleanQueue_Newest value)?  newest,TResult? Function( CleanQueue_Oldest value)?  oldest,TResult? Function( CleanQueue_Largest value)?  largest,TResult? Function( CleanQueue_Month value)?  month,TResult? Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult? Function( CleanQueue_LargeVideos value)?  largeVideos,TResult? Function( CleanQueue_Identical value)?  identical,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CleanQueue_Newest value)?  newest,TResult? Function( CleanQueue_Oldest value)?  oldest,TResult? Function( CleanQueue_Largest value)?  largest,TResult? Function( CleanQueue_Month value)?  month,TResult? Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult? Function( CleanQueue_LargeVideos value)?  largeVideos,TResult? Function( CleanQueue_Identical value)?  identical,TResult? Function( CleanQueue_ThisDay value)?  thisDay,TResult? Function( CleanQueue_Album value)?  album,TResult? Function( CleanQueue_SetAside value)?  setAside,}){
 final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
@@ -118,7 +428,10 @@ return largest(_that);case CleanQueue_Month() when month != null:
 return month(_that);case CleanQueue_ScreenCaptures() when screenCaptures != null:
 return screenCaptures(_that);case CleanQueue_LargeVideos() when largeVideos != null:
 return largeVideos(_that);case CleanQueue_Identical() when identical != null:
-return identical(_that);case _:
+return identical(_that);case CleanQueue_ThisDay() when thisDay != null:
+return thisDay(_that);case CleanQueue_Album() when album != null:
+return album(_that);case CleanQueue_SetAside() when setAside != null:
+return setAside(_that);case _:
   return null;
 
 }
@@ -135,7 +448,7 @@ return identical(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,TResult Function( int month,  int day,  int year,  int offsetMinutes)?  thisDay,TResult Function( String albumId)?  album,TResult Function()?  setAside,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
 return newest();case CleanQueue_Oldest() when oldest != null:
@@ -144,7 +457,10 @@ return largest();case CleanQueue_Month() when month != null:
 return month(_that.startMs,_that.endMs);case CleanQueue_ScreenCaptures() when screenCaptures != null:
 return screenCaptures();case CleanQueue_LargeVideos() when largeVideos != null:
 return largeVideos();case CleanQueue_Identical() when identical != null:
-return identical();case _:
+return identical();case CleanQueue_ThisDay() when thisDay != null:
+return thisDay(_that.month,_that.day,_that.year,_that.offsetMinutes);case CleanQueue_Album() when album != null:
+return album(_that.albumId);case CleanQueue_SetAside() when setAside != null:
+return setAside();case _:
   return orElse();
 
 }
@@ -162,7 +478,7 @@ return identical();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,required TResult Function( int month,  int day,  int year,  int offsetMinutes)  thisDay,required TResult Function( String albumId)  album,required TResult Function()  setAside,}) {final _that = this;
 switch (_that) {
 case CleanQueue_Newest():
 return newest();case CleanQueue_Oldest():
@@ -171,7 +487,10 @@ return largest();case CleanQueue_Month():
 return month(_that.startMs,_that.endMs);case CleanQueue_ScreenCaptures():
 return screenCaptures();case CleanQueue_LargeVideos():
 return largeVideos();case CleanQueue_Identical():
-return identical();}
+return identical();case CleanQueue_ThisDay():
+return thisDay(_that.month,_that.day,_that.year,_that.offsetMinutes);case CleanQueue_Album():
+return album(_that.albumId);case CleanQueue_SetAside():
+return setAside();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -185,7 +504,7 @@ return identical();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,TResult? Function( int month,  int day,  int year,  int offsetMinutes)?  thisDay,TResult? Function( String albumId)?  album,TResult? Function()?  setAside,}) {final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
 return newest();case CleanQueue_Oldest() when oldest != null:
@@ -194,7 +513,10 @@ return largest();case CleanQueue_Month() when month != null:
 return month(_that.startMs,_that.endMs);case CleanQueue_ScreenCaptures() when screenCaptures != null:
 return screenCaptures();case CleanQueue_LargeVideos() when largeVideos != null:
 return largeVideos();case CleanQueue_Identical() when identical != null:
-return identical();case _:
+return identical();case CleanQueue_ThisDay() when thisDay != null:
+return thisDay(_that.month,_that.day,_that.year,_that.offsetMinutes);case CleanQueue_Album() when album != null:
+return album(_that.albumId);case CleanQueue_SetAside() when setAside != null:
+return setAside();case _:
   return null;
 
 }
@@ -456,6 +778,180 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'CleanQueue.identical()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CleanQueue_ThisDay extends CleanQueue {
+  const CleanQueue_ThisDay({required this.month, required this.day, required this.year, required this.offsetMinutes}): super._();
+  
+
+ final  int month;
+ final  int day;
+ final  int year;
+ final  int offsetMinutes;
+
+/// Create a copy of CleanQueue
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CleanQueue_ThisDayCopyWith<CleanQueue_ThisDay> get copyWith => _$CleanQueue_ThisDayCopyWithImpl<CleanQueue_ThisDay>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_ThisDay&&(identical(other.month, month) || other.month == month)&&(identical(other.day, day) || other.day == day)&&(identical(other.year, year) || other.year == year)&&(identical(other.offsetMinutes, offsetMinutes) || other.offsetMinutes == offsetMinutes));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,month,day,year,offsetMinutes);
+}
+
+@override
+String toString() {
+    return 'CleanQueue.thisDay(month: $month, day: $day, year: $year, offsetMinutes: $offsetMinutes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CleanQueue_ThisDayCopyWith<$Res> implements $CleanQueueCopyWith<$Res> {
+  factory $CleanQueue_ThisDayCopyWith(CleanQueue_ThisDay value, $Res Function(CleanQueue_ThisDay) _then) = _$CleanQueue_ThisDayCopyWithImpl;
+@useResult
+$Res call({
+ int month, int day, int year, int offsetMinutes
+});
+
+
+
+
+}
+/// @nodoc
+class _$CleanQueue_ThisDayCopyWithImpl<$Res>
+    implements $CleanQueue_ThisDayCopyWith<$Res> {
+  _$CleanQueue_ThisDayCopyWithImpl(this._self, this._then);
+
+  final CleanQueue_ThisDay _self;
+  final $Res Function(CleanQueue_ThisDay) _then;
+
+/// Create a copy of CleanQueue
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? month = null,Object? day = null,Object? year = null,Object? offsetMinutes = null,}) {
+  return _then(CleanQueue_ThisDay(
+month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
+as int,day: null == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
+as int,year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
+as int,offsetMinutes: null == offsetMinutes ? _self.offsetMinutes : offsetMinutes // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class CleanQueue_Album extends CleanQueue {
+  const CleanQueue_Album({required this.albumId}): super._();
+  
+
+ final  String albumId;
+
+/// Create a copy of CleanQueue
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CleanQueue_AlbumCopyWith<CleanQueue_Album> get copyWith => _$CleanQueue_AlbumCopyWithImpl<CleanQueue_Album>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_Album&&(identical(other.albumId, albumId) || other.albumId == albumId));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,albumId);
+}
+
+@override
+String toString() {
+    return 'CleanQueue.album(albumId: $albumId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CleanQueue_AlbumCopyWith<$Res> implements $CleanQueueCopyWith<$Res> {
+  factory $CleanQueue_AlbumCopyWith(CleanQueue_Album value, $Res Function(CleanQueue_Album) _then) = _$CleanQueue_AlbumCopyWithImpl;
+@useResult
+$Res call({
+ String albumId
+});
+
+
+
+
+}
+/// @nodoc
+class _$CleanQueue_AlbumCopyWithImpl<$Res>
+    implements $CleanQueue_AlbumCopyWith<$Res> {
+  _$CleanQueue_AlbumCopyWithImpl(this._self, this._then);
+
+  final CleanQueue_Album _self;
+  final $Res Function(CleanQueue_Album) _then;
+
+/// Create a copy of CleanQueue
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? albumId = null,}) {
+  return _then(CleanQueue_Album(
+albumId: null == albumId ? _self.albumId : albumId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class CleanQueue_SetAside extends CleanQueue {
+  const CleanQueue_SetAside(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_SetAside);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanQueue.setAside()';
 }
 
 

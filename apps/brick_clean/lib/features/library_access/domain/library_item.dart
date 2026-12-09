@@ -21,5 +21,6 @@ abstract class LibraryItem with _$LibraryItem {
     int? byteSize,
     @Default(false) bool screenCapture,
     String? burstKey,
+    @Default(false) bool favourite,
   }) = _LibraryItem;
 }

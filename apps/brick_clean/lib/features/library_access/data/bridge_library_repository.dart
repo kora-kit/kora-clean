@@ -91,6 +91,7 @@ class BridgeLibraryRepository implements LibraryRepository {
         onDevice: item.onDevice,
         screenCapture: item.screenCapture,
         burstKey: item.burstKey,
+        favourite: item.favourite,
       );
 
   static LibraryFailure _toFailure(String code) => switch (code) {

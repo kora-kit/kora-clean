@@ -24,6 +24,8 @@ class TrayList extends StatelessWidget {
           label: l10n.trayEntry(summary.count, l10n.traySize(summary)),
           valueLabel: l10n.traySize(summary),
         ),
+        if (summary.count > TrayBatchChoice.smallest)
+          TrayBatchChoice(sessionId: sessionId, view: view),
         if (summary.unavailableCount > 0)
           BrickStatusBanner(
             message: l10n.trayUnavailable(summary.unavailableCount),
@@ -31,6 +33,43 @@ class TrayList extends StatelessWidget {
           ),
         for (final item in view.items)
           _TrayItem(sessionId: sessionId, item: item, enabled: !view.busy),
+      ],
+    );
+  }
+}
+
+class TrayBatchChoice extends ConsumerWidget {
+  const new({required this.sessionId, required this.view, super.key});
+
+  static const smallest = 10;
+  static const List<int> _sizes = [smallest, 50, 100];
+
+  final String sessionId;
+  final TrayView view;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final count = view.summary.count;
+    final chosen = view.batch.count;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        BrickListItem(
+          title: l10n.trayBatchSizeTitle,
+          subtitle: l10n.trayBatchLeft(count - chosen),
+        ),
+        BrickSegmentedChoice<int>(
+          selected: chosen,
+          onChanged: (size) => ref
+              .read(trayControllerProvider(sessionId).notifier)
+              .chooseBatchSize(size == count ? null : size),
+          segments: [
+            for (final size in _sizes.where((size) => size < count))
+              BrickSegment(value: size, label: l10n.trayBatchSizeOption(size)),
+            BrickSegment(value: count, label: l10n.trayBatchAll),
+          ],
+        ),
       ],
     );
   }

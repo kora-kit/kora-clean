@@ -12,6 +12,7 @@ const MAX_REPORTED_IDS: usize = 100_000;
 pub struct PrepareBatch {
     pub session_id: String,
     pub per_request_limit: Option<u32>,
+    pub batch_size: Option<u32>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -22,6 +23,8 @@ pub struct PreparedBatch {
     pub known_bytes: i64,
     pub unknown_size_count: u32,
     pub requests: u32,
+    pub left_count: u32,
+    pub left_known_bytes: i64,
 }
 
 impl Command for PrepareBatch {
@@ -109,22 +112,29 @@ fn prepare(
     if command.per_request_limit == Some(0) {
         return Ok(Err(ReviewRefusal::InvalidRequestLimit));
     }
+    if command.batch_size == Some(0) {
+        return Ok(Err(ReviewRefusal::InvalidBatchSize));
+    }
     if let Err(refusal) = open_session(connection, &command.session_id)? {
         return Ok(Err(refusal));
     }
     if pending_batch(connection, &command.session_id)?.is_some() {
         return Ok(Err(ReviewRefusal::BatchAlreadyPending));
     }
-    let items = tray_items(connection, &command.session_id)?;
+    let mut items = tray_items(connection, &command.session_id)?;
     if items.is_empty() {
         return Ok(Err(ReviewRefusal::EmptyTray));
     }
+    let take = command.batch_size.map_or(items.len(), |size| {
+        usize::try_from(size).unwrap_or(usize::MAX).min(items.len())
+    });
+    let left = items.split_off(take);
     let batch_id = Uuid::now_v7().to_string();
     connection.execute(
-        "INSERT INTO clean_batches (id, session_id, created_at, sequence_cutoff, state, outcome, settled_at) \
-         VALUES (?1, ?2, ?3, (SELECT IFNULL(MAX(sequence), 0) FROM clean_decisions WHERE session_id = ?2), \
-         'pending', NULL, NULL);",
-        params![batch_id, command.session_id, now()],
+        "INSERT INTO clean_batches (id, session_id, created_at, sequence_cutoff, state, outcome, settled_at, \
+         requested_size) VALUES (?1, ?2, ?3, (SELECT IFNULL(MAX(sequence), 0) FROM clean_decisions WHERE session_id = ?2), \
+         'pending', NULL, NULL, ?4);",
+        params![batch_id, command.session_id, now(), command.batch_size],
     )?;
     for (ordinal, item) in items.iter().enumerate() {
         connection.execute(
@@ -146,6 +156,8 @@ fn prepare(
         known_bytes: items.iter().filter_map(|item| item.byte_size).sum(),
         unknown_size_count: count(items.iter().filter(|item| item.byte_size.is_none()).count() as i64),
         requests,
+        left_count: count(left.len() as i64),
+        left_known_bytes: left.iter().filter_map(|item| item.byte_size).sum(),
         platform_ids: items.into_iter().map(|item| item.platform_id).collect(),
     }))
 }

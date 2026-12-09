@@ -8,9 +8,35 @@ import 'package:brick_clean/features/review/domain/review_snapshot.dart';
 typedef ReviewResult<T> = Future<Result<T, ReviewFailure>>;
 
 abstract interface class ReviewRepository {
-  ReviewResult<ReviewSnapshot> start(ReviewTarget target);
+  ReviewResult<ReviewSnapshot> start(
+    ReviewTarget target, {
+    List<String> albumMembers = const [],
+  });
 
   ReviewResult<ReviewSnapshot> resume(String sessionId);
+
+  ReviewResult<ReviewSnapshot> refreshAlbum(
+    String sessionId,
+    List<String>? members,
+  );
+
+  ReviewResult<BulkResult> recordMany(
+    String sessionId,
+    List<String> assetIds,
+    Decision decision,
+  );
+
+  ReviewResult<List<ReviewItem>> queueItems(String sessionId);
+
+  ReviewResult<List<MonthCount>> months(
+    MediaFilter filter, {
+    required int offsetMinutes,
+  });
+
+  ReviewResult<ProtectResult> setProtected(
+    List<String> assetIds, {
+    required bool protected,
+  });
 
   ReviewResult<ReviewSnapshot> record(
     String sessionId,
@@ -22,7 +48,11 @@ abstract interface class ReviewRepository {
 
   ReviewResult<List<ReviewItem>> trayItems(String sessionId);
 
-  ReviewResult<PreparedBatch> prepare(String sessionId, {int? perRequestLimit});
+  ReviewResult<PreparedBatch> prepare(
+    String sessionId, {
+    int? perRequestLimit,
+    int? batchSize,
+  });
 
   ReviewResult<BatchResult> settle(
     String batchId, {

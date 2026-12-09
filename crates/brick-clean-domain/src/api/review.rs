@@ -1,20 +1,51 @@
 use crate::commands::{
-    BatchOutcome, BatchResult, CompoundKind, DecisionValue, MediaFilter, MediaKind, PendingBatch, PreparedBatch,
-    QueueItem, QueueKind, ReviewRefusal, SessionSnapshot, SessionStats, Stats, TraySummary, UndoOutcome,
+    AlbumUpdate, BatchOutcome, BatchResult, BulkOutcome, CompoundKind, DecisionValue, MediaFilter, MediaKind,
+    MonthCount, PendingBatch, PreparedBatch, ProtectOutcome, ProtectRefusal, QueueItem, QueueKind, ReviewRefusal,
+    SessionSnapshot, SessionStats, Stats, TraySummary, UndoOutcome,
 };
 
 use super::engine::CleanFailure;
 use super::library::{CleanCompoundKind, CleanMediaKind};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CleanQueue {
     Newest,
     Oldest,
     Largest,
-    Month { start_ms: i64, end_ms: i64 },
+    Month {
+        start_ms: i64,
+        end_ms: i64,
+    },
     ScreenCaptures,
     LargeVideos,
     Identical,
+    ThisDay {
+        month: u32,
+        day: u32,
+        year: i32,
+        offset_minutes: i32,
+    },
+    Album {
+        album_id: String,
+    },
+    SetAside,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CleanAlbumUpdate {
+    Unchanged,
+    Members(Vec<String>),
+    Gone,
+}
+
+impl From<CleanAlbumUpdate> for AlbumUpdate {
+    fn from(update: CleanAlbumUpdate) -> Self {
+        match update {
+            CleanAlbumUpdate::Unchanged => Self::Unchanged,
+            CleanAlbumUpdate::Members(members) => Self::Members(members),
+            CleanAlbumUpdate::Gone => Self::Gone,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -46,6 +77,28 @@ pub struct CleanQueueItem {
     pub byte_size: Option<i64>,
     pub on_device: bool,
     pub screen_capture: bool,
+    pub favourite: bool,
+    pub protected: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct CleanBulkOutcome {
+    pub action_id: String,
+    pub dropped_unavailable: u32,
+    pub snapshot: CleanSessionSnapshot,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct CleanMonthCount {
+    pub year: i32,
+    pub month: u32,
+    pub left: u32,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct CleanProtectOutcome {
+    pub changed: u32,
+    pub left_tray: u32,
 }
 
 #[derive(Debug, Clone)]
@@ -73,6 +126,7 @@ pub struct CleanSessionSnapshot {
 pub struct CleanUndoOutcome {
     pub item: CleanQueueItem,
     pub restored: CleanDecision,
+    pub reversed: u32,
     pub snapshot: CleanSessionSnapshot,
 }
 
@@ -84,6 +138,8 @@ pub struct CleanPreparedBatch {
     pub known_bytes: i64,
     pub unknown_size_count: u32,
     pub requests: u32,
+    pub left_count: u32,
+    pub left_known_bytes: i64,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -144,6 +200,19 @@ impl From<CleanQueue> for QueueKind {
             CleanQueue::ScreenCaptures => Self::ScreenCaptures,
             CleanQueue::LargeVideos => Self::LargeVideos,
             CleanQueue::Identical => Self::Identical,
+            CleanQueue::ThisDay {
+                month,
+                day,
+                year,
+                offset_minutes,
+            } => Self::ThisDay {
+                month,
+                day,
+                year,
+                offset_minutes,
+            },
+            CleanQueue::Album { album_id } => Self::Album { album_id },
+            CleanQueue::SetAside => Self::SetAside,
         }
     }
 }
@@ -158,6 +227,19 @@ impl From<QueueKind> for CleanQueue {
             QueueKind::ScreenCaptures => Self::ScreenCaptures,
             QueueKind::LargeVideos => Self::LargeVideos,
             QueueKind::Identical => Self::Identical,
+            QueueKind::ThisDay {
+                month,
+                day,
+                year,
+                offset_minutes,
+            } => Self::ThisDay {
+                month,
+                day,
+                year,
+                offset_minutes,
+            },
+            QueueKind::Album { album_id } => Self::Album { album_id },
+            QueueKind::SetAside => Self::SetAside,
         }
     }
 }
@@ -228,6 +310,8 @@ impl From<QueueItem> for CleanQueueItem {
             byte_size: item.byte_size,
             on_device: item.on_device,
             screen_capture: item.screen_capture,
+            favourite: item.favourite,
+            protected: item.protected,
         }
     }
 }
@@ -264,6 +348,7 @@ impl From<UndoOutcome> for CleanUndoOutcome {
         Self {
             item: outcome.item.into(),
             restored: outcome.restored.into(),
+            reversed: outcome.reversed,
             snapshot: outcome.snapshot.into(),
         }
     }
@@ -278,6 +363,8 @@ impl From<PreparedBatch> for CleanPreparedBatch {
             known_bytes: batch.known_bytes,
             unknown_size_count: batch.unknown_size_count,
             requests: batch.requests,
+            left_count: batch.left_count,
+            left_known_bytes: batch.left_known_bytes,
         }
     }
 }
@@ -339,9 +426,64 @@ impl From<Stats> for CleanStats {
     }
 }
 
+impl From<BulkOutcome> for CleanBulkOutcome {
+    fn from(outcome: BulkOutcome) -> Self {
+        Self {
+            action_id: outcome.action_id,
+            dropped_unavailable: outcome.dropped_unavailable,
+            snapshot: outcome.snapshot.into(),
+        }
+    }
+}
+
+impl From<MonthCount> for CleanMonthCount {
+    fn from(month: MonthCount) -> Self {
+        Self {
+            year: month.year,
+            month: month.month,
+            left: month.left,
+        }
+    }
+}
+
+impl From<ProtectOutcome> for CleanProtectOutcome {
+    fn from(outcome: ProtectOutcome) -> Self {
+        Self {
+            changed: outcome.changed,
+            left_tray: outcome.left_tray,
+        }
+    }
+}
+
+fn counted(code: &str, message: &str, count: u32) -> CleanFailure {
+    CleanFailure {
+        code: code.to_owned(),
+        message: message.to_owned(),
+        count: Some(count),
+    }
+}
+
+impl From<ProtectRefusal> for CleanFailure {
+    fn from(refusal: ProtectRefusal) -> Self {
+        match refusal {
+            ProtectRefusal::UnknownItems(n) => counted("clean.protect.unknown_items", "some items are unknown", n),
+            ProtectRefusal::ItemsLocked(n) => {
+                counted("clean.decision.items_locked", "some items are in a pending batch", n)
+            }
+            ProtectRefusal::TooManyItems => counted("clean.decision.too_many_items", "too many items", 0),
+        }
+    }
+}
+
 impl From<ReviewRefusal> for CleanFailure {
     fn from(refusal: ReviewRefusal) -> Self {
         let (code, message) = match refusal {
+            ReviewRefusal::UnknownItems(n) => {
+                return counted("clean.decision.unknown_items", "some items are unknown", n);
+            }
+            ReviewRefusal::ItemsLocked(n) => {
+                return counted("clean.decision.items_locked", "some items are in a pending batch", n);
+            }
             ReviewRefusal::EmptyQueue => ("clean.session.empty_queue", "the queue holds no items"),
             ReviewRefusal::InvalidQueue => ("clean.session.invalid_queue", "the queue range is empty"),
             ReviewRefusal::SessionNotFound => ("clean.session.not_found", "no such session"),
@@ -357,10 +499,18 @@ impl From<ReviewRefusal> for CleanFailure {
             ReviewRefusal::UnknownBatch => ("clean.batch.unknown", "no such batch"),
             ReviewRefusal::AlreadySettled => ("clean.batch.already_settled", "the batch is already settled"),
             ReviewRefusal::InvalidReport => ("clean.batch.invalid_report", "the report lists too many items"),
+            ReviewRefusal::AlbumNotFound => ("clean.session.album_not_found", "the album no longer exists"),
+            ReviewRefusal::InvalidAlbum => ("clean.session.invalid_album", "the album members are not valid"),
+            ReviewRefusal::TooManyItems => (
+                "clean.decision.too_many_items",
+                "a bulk action holds at most 1000 items",
+            ),
+            ReviewRefusal::InvalidBatchSize => ("clean.batch.invalid_size", "the batch size is zero"),
         };
         Self {
             code: code.to_owned(),
             message: message.to_owned(),
+            count: None,
         }
     }
 }

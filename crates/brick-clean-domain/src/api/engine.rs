@@ -9,13 +9,15 @@ use super::easy_wins::{
 };
 use super::library::{CleanLibraryStatus, CleanSyncCounts, CleanSyncPage};
 use super::review::{
-    CleanBatchResult, CleanDecision, CleanMediaFilter, CleanPendingBatch, CleanPreparedBatch, CleanQueue,
-    CleanQueueItem, CleanSessionSnapshot, CleanStats, CleanUndoOutcome,
+    CleanAlbumUpdate, CleanBatchResult, CleanBulkOutcome, CleanDecision, CleanMediaFilter, CleanMonthCount,
+    CleanPendingBatch, CleanPreparedBatch, CleanProtectOutcome, CleanQueue, CleanQueueItem, CleanSessionSnapshot,
+    CleanStats, CleanUndoOutcome,
 };
 use crate::commands::{
-    CancelScan, CloseSession, DismissGroup, ListGroups, ListPendingBatches, ListTray, NextScanWork, PrepareBatch,
-    ReadLibraryStatus, ReadStats, RecordDecision, ResolveGroup, ResumeSession, SettleBatch, StartScan, StartSession,
-    SubmitScanInput, SyncLibraryPage, UndoDecision, register,
+    CancelScan, CloseSession, DismissGroup, ListGroups, ListMonths, ListPendingBatches, ListQueue, ListTray,
+    NextScanWork, PrepareBatch, ReadLibraryStatus, ReadStats, RecordDecision, RecordDecisions, ResolveGroup,
+    ResumeSession, SetProtected, SettleBatch, StartScan, StartSession, SubmitScanInput, SyncLibraryPage, UndoDecision,
+    register,
 };
 use crate::schema::CLEAN_SCHEMA;
 
@@ -23,6 +25,7 @@ use crate::schema::CLEAN_SCHEMA;
 pub struct CleanFailure {
     pub code: String,
     pub message: String,
+    pub count: Option<u32>,
 }
 
 impl From<EngineError> for CleanFailure {
@@ -30,6 +33,7 @@ impl From<EngineError> for CleanFailure {
         Self {
             code: error.code().to_owned(),
             message: error.to_string(),
+            count: None,
         }
     }
 }
@@ -75,16 +79,62 @@ impl CleanEngine {
         &self,
         queue: CleanQueue,
         filter: CleanMediaFilter,
+        album_members: Vec<String>,
     ) -> Result<CleanSessionSnapshot, CleanFailure> {
         let command = StartSession {
             queue: queue.into(),
             filter: filter.into(),
+            album_members,
         };
         Ok(self.engine.dispatch(command)??.into())
     }
 
-    pub fn resume_session(&self, session_id: String) -> Result<CleanSessionSnapshot, CleanFailure> {
-        Ok(self.engine.dispatch(ResumeSession { session_id })??.into())
+    pub fn resume_session(
+        &self,
+        session_id: String,
+        album: CleanAlbumUpdate,
+    ) -> Result<CleanSessionSnapshot, CleanFailure> {
+        let command = ResumeSession {
+            session_id,
+            album: album.into(),
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn record_decisions(
+        &self,
+        session_id: String,
+        asset_ids: Vec<String>,
+        decision: CleanDecision,
+    ) -> Result<CleanBulkOutcome, CleanFailure> {
+        let command = RecordDecisions {
+            session_id,
+            asset_ids,
+            value: decision.into(),
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn queue_items(&self, session_id: String) -> Result<Vec<CleanQueueItem>, CleanFailure> {
+        let items = self.engine.dispatch(ListQueue { session_id })??;
+        Ok(items.into_iter().map(CleanQueueItem::from).collect())
+    }
+
+    pub fn list_months(
+        &self,
+        filter: CleanMediaFilter,
+        offset_minutes: i32,
+    ) -> Result<Vec<CleanMonthCount>, CleanFailure> {
+        let command = ListMonths {
+            filter: filter.into(),
+            offset_minutes,
+        };
+        let months = self.engine.dispatch(command)??;
+        Ok(months.into_iter().map(CleanMonthCount::from).collect())
+    }
+
+    pub fn set_protected(&self, asset_ids: Vec<String>, protected: bool) -> Result<CleanProtectOutcome, CleanFailure> {
+        Ok(self.engine.dispatch(SetProtected { asset_ids, protected })??.into())
     }
 
     pub fn close_session(&self, session_id: String) -> Result<(), CleanFailure> {
@@ -118,10 +168,12 @@ impl CleanEngine {
         &self,
         session_id: String,
         per_request_limit: Option<u32>,
+        batch_size: Option<u32>,
     ) -> Result<CleanPreparedBatch, CleanFailure> {
         let command = PrepareBatch {
             session_id,
             per_request_limit,
+            batch_size,
         };
         Ok(self.engine.dispatch(command)??.into())
     }

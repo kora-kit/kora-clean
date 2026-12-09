@@ -1,6 +1,7 @@
 import 'package:brick_clean/app/clock.dart';
 import 'package:brick_clean/app/result.dart';
 import 'package:brick_clean/features/library_access/domain/library_item.dart';
+import 'package:brick_clean/features/review/data/memory_album_source.dart';
 import 'package:brick_clean/features/review/data/memory_media_remover.dart';
 import 'package:brick_clean/features/review/data/memory_review_repository.dart';
 import 'package:brick_clean/features/review/data/review_providers.dart';
@@ -26,6 +27,7 @@ List<ReviewItem> reviewLibrary(int count) => [
 List<Override> reviewOverrides({
   MemoryReviewRepository? repository,
   MemoryMediaRemover? remover,
+  MemoryAlbumSource? albums,
 }) {
   final media = remover ?? MemoryMediaRemover();
   return [
@@ -34,6 +36,7 @@ List<Override> reviewOverrides({
     ),
     mediaRemoverProvider.overrideWithValue(media),
     thumbnailSourceProvider.overrideWithValue(media),
+    albumSourceProvider.overrideWithValue(albums ?? MemoryAlbumSource()),
     clockProvider.overrideWithValue(() => DateTime(2026, 12, 9)),
   ];
 }

@@ -7,8 +7,8 @@ use uuid::Uuid;
 
 use super::now;
 use super::review::{
-    DecisionValue, ITEM_COLUMNS, QueueItem, QueueKind, asset_locked, current_decision, insert_decision, item_from_row,
-    list_session,
+    DecisionValue, ITEM_COLUMNS, NOT_PROTECTED, QueueItem, QueueKind, asset_locked, current_decision, insert_decision,
+    item_from_row, list_session,
 };
 use super::scan::{CONTENT_HASH_VERSION, ScanKind, hashed_copies, scan_ever_ran, unscanned_count};
 
@@ -126,7 +126,20 @@ fn identical_sets(connection: &Connection) -> Result<Vec<Vec<String>>, StorageEr
             set.insert(asset);
         }
     }
-    Ok(sets.into_values().map(|set| set.into_iter().collect()).collect())
+    let mut protected = connection.prepare("SELECT EXISTS (SELECT 1 FROM clean_protect_marks WHERE asset_id = ?1);")?;
+    let mut kept = Vec::with_capacity(sets.len());
+    for set in sets.into_values() {
+        let mut members = Vec::with_capacity(set.len());
+        for member in set {
+            if !protected.query_row(params![member], |row| row.get::<_, bool>(0))? {
+                members.push(member);
+            }
+        }
+        if members.len() > 1 {
+            kept.push(members);
+        }
+    }
+    Ok(kept)
 }
 
 fn signature(members: &[String]) -> String {
@@ -179,7 +192,7 @@ fn sync_groups(connection: &Connection, kind: GroupListKind, sets: &[Vec<String>
 fn members(connection: &Connection, group_id: &str) -> Result<Vec<QueueItem>, StorageError> {
     let mut statement = connection.prepare(&format!(
         "SELECT {ITEM_COLUMNS} FROM clean_group_members m JOIN clean_assets a ON a.id = m.asset_id \
-         WHERE m.group_id = ?1 AND a.available = 1 ORDER BY a.captured_at, a.first_seen_at, a.id;"
+         WHERE m.group_id = ?1 AND a.available = 1 AND {NOT_PROTECTED} ORDER BY a.captured_at, a.first_seen_at, a.id;"
     ))?;
     let items = statement
         .query_map(params![group_id], item_from_row)?
@@ -188,7 +201,9 @@ fn members(connection: &Connection, group_id: &str) -> Result<Vec<QueueItem>, St
 }
 
 fn suggest(items: Vec<(QueueItem, Option<DecisionValue>)>) -> Vec<GroupMember> {
-    let decided_keep = items.iter().any(|(_, current)| *current == Some(DecisionValue::Keep));
+    let held =
+        |item: &QueueItem, current: Option<DecisionValue>| item.favourite || current == Some(DecisionValue::Keep);
+    let decided_keep = items.iter().any(|(item, current)| held(item, *current));
     let keeper = if decided_keep {
         None
     } else {
@@ -201,7 +216,7 @@ fn suggest(items: Vec<(QueueItem, Option<DecisionValue>)>) -> Vec<GroupMember> {
         .into_iter()
         .enumerate()
         .map(|(index, (item, current))| {
-            let keep = current == Some(DecisionValue::Keep) || keeper == Some(index);
+            let keep = held(&item, current) || keeper == Some(index);
             GroupMember {
                 item,
                 suggested: if keep {
@@ -217,7 +232,7 @@ fn suggest(items: Vec<(QueueItem, Option<DecisionValue>)>) -> Vec<GroupMember> {
 
 fn group(connection: &Connection, group_id: String) -> Result<Option<Group>, StorageError> {
     let items = members(connection, &group_id)?;
-    if items.len() < 2 {
+    if items.len() < 2 || items.iter().all(|item| item.favourite) {
         return Ok(None);
     }
     let mut decided = Vec::with_capacity(items.len());
@@ -322,7 +337,7 @@ fn resolve(
             return Ok(Err(GroupRefusal::ItemLocked));
         }
     }
-    let session_id = list_session(connection, QueueKind::Identical)?;
+    let session_id = list_session(connection, &QueueKind::Identical)?;
     let (mut kept, mut removed) = (0, 0);
     for id in member_ids {
         let keep = command.keep.iter().any(|k| k == id);
@@ -331,7 +346,7 @@ fn resolve(
         } else {
             DecisionValue::Remove
         };
-        insert_decision(connection, &session_id, id, value)?;
+        insert_decision(connection, &session_id, id, value, None)?;
         if keep {
             kept += 1;
         } else {

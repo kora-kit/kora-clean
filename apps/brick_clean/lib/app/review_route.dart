@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:brick_clean/features/review/domain/review_queue.dart';
 
 abstract final class ReviewRoute {
@@ -5,6 +7,9 @@ abstract final class ReviewRoute {
   static const _screenCaptures = 'screen-captures';
   static const _largeVideos = 'large-videos';
   static const _identical = 'identical';
+  static const _setAside = 'set-aside';
+  static const _thisDay = 'this-day_';
+  static const _album = 'album_';
 
   static String encode(ReviewTarget target) {
     final queue = switch (target.queue) {
@@ -15,6 +20,16 @@ abstract final class ReviewRoute {
       ScreenCaptureQueue() => _screenCaptures,
       LargeVideoQueue() => _largeVideos,
       IdenticalQueue() => _identical,
+      SetAsideQueue() => _setAside,
+      ThisDayQueue(
+        :final year,
+        :final month,
+        :final day,
+        :final offsetMinutes,
+      ) =>
+        '$_thisDay${year}_${month}_${day}_$offsetMinutes',
+      AlbumQueue(:final albumId) =>
+        '$_album${base64Url.encode(utf8.encode(albumId))}',
     };
     return '/review/$queue/${target.filter.name}';
   }
@@ -28,8 +43,15 @@ abstract final class ReviewRoute {
       _screenCaptures => const ReviewQueue.screenCaptures(),
       _largeVideos => const ReviewQueue.largeVideos(),
       _identical => const ReviewQueue.identical(),
+      _setAside => const ReviewQueue.setAside(),
       final String text when text.startsWith(_month) => _monthOf(
         text.substring(_month.length),
+      ),
+      final String text when text.startsWith(_thisDay) => _thisDayOf(
+        text.substring(_thisDay.length),
+      ),
+      final String text when text.startsWith(_album) => _albumOf(
+        text.substring(_album.length),
       ),
       _ => null,
     };
@@ -46,5 +68,36 @@ abstract final class ReviewRoute {
     return ReviewQueue.month(year: year, month: month);
   }
 
+  static ReviewQueue? _thisDayOf(String text) {
+    final parts = text.split('_').map(int.tryParse).toList();
+    if (parts.length != 4 || parts.contains(null)) return null;
+    final [year!, month!, day!, offset!] = parts;
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    return ReviewQueue.thisDay(
+      year: year,
+      month: month,
+      day: day,
+      offsetMinutes: offset,
+    );
+  }
+
+  static ReviewQueue? _albumOf(String text) {
+    try {
+      final id = utf8.decode(base64Url.decode(text));
+      return id.isEmpty ? null : ReviewQueue.album(albumId: id);
+    } on FormatException {
+      return null;
+    }
+  }
+
   static String tray(String sessionId) => '/tray/$sessionId';
+}
+
+abstract final class AlbumRoutes {
+  static const path = '/albums/:filter';
+
+  static String albums(MediaFilter filter) => '/albums/${filter.name}';
+
+  static MediaFilter filterOf(String? name) =>
+      MediaFilter.values.asNameMap()[name] ?? MediaFilter.all;
 }

@@ -1,6 +1,7 @@
 mod batch;
 mod groups;
 mod library;
+mod protect;
 mod review;
 mod scan;
 mod stats;
@@ -19,9 +20,11 @@ pub use library::{
     AccessLevel, AssetMetadata, CompoundKind, LibraryRefusal, LibraryStatus, MAX_PAGE_ITEMS, MediaKind,
     ReadLibraryStatus, SyncCounts, SyncLibraryPage,
 };
+pub use protect::{ProtectOutcome, ProtectRefusal, SetProtected};
 pub use review::{
-    CloseSession, DecisionValue, ListTray, MediaFilter, QueueItem, QueueKind, RecordDecision, ResumeSession,
-    ReviewRefusal, SessionSnapshot, StartSession, TraySummary, UndoDecision, UndoOutcome,
+    AlbumUpdate, BulkOutcome, CloseSession, DecisionValue, ListMonths, ListQueue, ListTray, MediaFilter, MonthCount,
+    QueueItem, QueueKind, RecordDecision, RecordDecisions, ResumeSession, ReviewRefusal, SessionSnapshot, StartSession,
+    TraySummary, UndoDecision, UndoOutcome,
 };
 pub use scan::{
     CancelScan, NextScanWork, PartChunk, ScanBatch, ScanInput, ScanKind, ScanProgress, ScanRefusal, ScanStarted,
@@ -35,6 +38,7 @@ pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), Command
     batch::register(bus, store)?;
     scan::register(bus, store)?;
     groups::register(bus, store)?;
+    protect::register(bus, store)?;
     stats::register(bus, store)
 }
 

@@ -16,20 +16,100 @@ class BridgeReviewRepository implements ReviewRepository {
   final Future<rust.CleanEngine> Function() _engine;
 
   @override
-  ReviewResult<ReviewSnapshot> start(ReviewTarget target) => _guard(
+  ReviewResult<ReviewSnapshot> start(
+    ReviewTarget target, {
+    List<String> albumMembers = const [],
+  }) => _guard(
     () async => _snapshot(
       await (await _engine()).startSession(
         queue: _queue(target.queue),
         filter: _filter(target.filter),
+        albumMembers: albumMembers,
       ),
     ),
   );
 
   @override
   ReviewResult<ReviewSnapshot> resume(String sessionId) => _guard(
-    () async =>
-        _snapshot(await (await _engine()).resumeSession(sessionId: sessionId)),
+    () async => _snapshot(
+      await (await _engine()).resumeSession(
+        sessionId: sessionId,
+        album: const rust.CleanAlbumUpdate.unchanged(),
+      ),
+    ),
   );
+
+  @override
+  ReviewResult<ReviewSnapshot> refreshAlbum(
+    String sessionId,
+    List<String>? members,
+  ) => _guard(
+    () async => _snapshot(
+      await (await _engine()).resumeSession(
+        sessionId: sessionId,
+        album: members == null
+            ? const rust.CleanAlbumUpdate.gone()
+            : rust.CleanAlbumUpdate.members(members),
+      ),
+    ),
+  );
+
+  @override
+  ReviewResult<BulkResult> recordMany(
+    String sessionId,
+    List<String> assetIds,
+    Decision decision,
+  ) => _guard(() async {
+    final outcome = await (await _engine()).recordDecisions(
+      sessionId: sessionId,
+      assetIds: assetIds,
+      decision: _decision(decision),
+    );
+    return BulkResult(
+      snapshot: _snapshot(outcome.snapshot),
+      droppedUnavailable: outcome.droppedUnavailable,
+    );
+  });
+
+  @override
+  ReviewResult<List<ReviewItem>> queueItems(String sessionId) => _guard(
+    () async =>
+        (await (await _engine()).queueItems(sessionId: sessionId))
+            .map(itemOf)
+            .toList(growable: false),
+  );
+
+  @override
+  ReviewResult<List<MonthCount>> months(
+    MediaFilter filter, {
+    required int offsetMinutes,
+  }) => _guard(
+    () async =>
+        (await (await _engine()).listMonths(
+              filter: _filter(filter),
+              offsetMinutes: offsetMinutes,
+            ))
+            .map(
+              (month) => MonthCount(
+                year: month.year,
+                month: month.month,
+                left: month.left,
+              ),
+            )
+            .toList(growable: false),
+  );
+
+  @override
+  ReviewResult<ProtectResult> setProtected(
+    List<String> assetIds, {
+    required bool protected,
+  }) => _guard(() async {
+    final outcome = await (await _engine()).setProtected(
+      assetIds: assetIds,
+      protected: protected,
+    );
+    return ProtectResult(changed: outcome.changed, leftTray: outcome.leftTray);
+  });
 
   @override
   ReviewResult<ReviewSnapshot> record(
@@ -41,15 +121,17 @@ class BridgeReviewRepository implements ReviewRepository {
       await (await _engine()).recordDecision(
         sessionId: sessionId,
         assetId: assetId,
-        decision: switch (decision) {
-          Decision.keep => rust.CleanDecision.keep,
-          Decision.remove => rust.CleanDecision.remove,
-          Decision.skip => rust.CleanDecision.skip,
-          Decision.undecided => rust.CleanDecision.undecided,
-        },
+        decision: _decision(decision),
       ),
     ),
   );
+
+  static rust.CleanDecision _decision(Decision decision) => switch (decision) {
+    Decision.keep => rust.CleanDecision.keep,
+    Decision.remove => rust.CleanDecision.remove,
+    Decision.skip => rust.CleanDecision.skip,
+    Decision.undecided => rust.CleanDecision.undecided,
+  };
 
   @override
   ReviewResult<UndoResult> undo(String sessionId) => _guard(() async {
@@ -63,6 +145,7 @@ class BridgeReviewRepository implements ReviewRepository {
         rust.CleanDecision.undecided => Decision.undecided,
       },
       snapshot: _snapshot(outcome.snapshot),
+      reversed: outcome.reversed,
     );
   });
 
@@ -78,10 +161,12 @@ class BridgeReviewRepository implements ReviewRepository {
   ReviewResult<PreparedBatch> prepare(
     String sessionId, {
     int? perRequestLimit,
+    int? batchSize,
   }) => _guard(() async {
     final batch = await (await _engine()).prepareBatch(
       sessionId: sessionId,
       perRequestLimit: perRequestLimit,
+      batchSize: batchSize,
     );
     return PreparedBatch(
       batchId: batch.batchId,
@@ -89,6 +174,8 @@ class BridgeReviewRepository implements ReviewRepository {
       knownBytes: batch.knownBytes,
       unknownSizeCount: batch.unknownSizeCount,
       requests: batch.requests,
+      leftCount: batch.leftCount,
+      leftKnownBytes: batch.leftKnownBytes,
     );
   });
 
@@ -134,7 +221,7 @@ class BridgeReviewRepository implements ReviewRepository {
     try {
       return Ok(await call());
     } on rust.CleanFailure catch (failure) {
-      return Err(_toFailure(failure.code));
+      return Err(_toFailure(failure.code, failure.count ?? 0));
     }
   }
 
@@ -149,6 +236,15 @@ class BridgeReviewRepository implements ReviewRepository {
     ScreenCaptureQueue() => const rust.CleanQueue.screenCaptures(),
     LargeVideoQueue() => const rust.CleanQueue.largeVideos(),
     IdenticalQueue() => const rust.CleanQueue.identical(),
+    ThisDayQueue(:final year, :final month, :final day, :final offsetMinutes) =>
+      rust.CleanQueue.thisDay(
+        month: month,
+        day: day,
+        year: year,
+        offsetMinutes: offsetMinutes,
+      ),
+    AlbumQueue(:final albumId) => rust.CleanQueue.album(albumId: albumId),
+    SetAsideQueue() => const rust.CleanQueue.setAside(),
   };
 
   static ReviewQueue _fromQueue(rust.CleanQueue queue) => switch (queue) {
@@ -161,6 +257,22 @@ class BridgeReviewRepository implements ReviewRepository {
     rust.CleanQueue_ScreenCaptures() => const ReviewQueue.screenCaptures(),
     rust.CleanQueue_LargeVideos() => const ReviewQueue.largeVideos(),
     rust.CleanQueue_Identical() => const ReviewQueue.identical(),
+    rust.CleanQueue_ThisDay(
+      :final year,
+      :final month,
+      :final day,
+      :final offsetMinutes,
+    ) =>
+      ReviewQueue.thisDay(
+        year: year,
+        month: month,
+        day: day,
+        offsetMinutes: offsetMinutes,
+      ),
+    rust.CleanQueue_Album(:final albumId) => ReviewQueue.album(
+      albumId: albumId,
+    ),
+    rust.CleanQueue_SetAside() => const ReviewQueue.setAside(),
   };
 
   static ReviewQueue _month(DateTime start) =>
@@ -227,9 +339,11 @@ class BridgeReviewRepository implements ReviewRepository {
                 (item.durationSeconds! * Duration.microsecondsPerSecond)
                     .round(),
           ),
+    favourite: item.favourite,
+    protected: item.protected,
   );
 
-  static ReviewFailure _toFailure(String code) => switch (code) {
+  static ReviewFailure _toFailure(String code, int count) => switch (code) {
     'storage.wrong_key' || 'storage.invalid_key' => const ReviewLocked(),
     'storage.database_newer' => const ReviewNewerData(),
     'clean.session.empty_queue' => const ReviewEmptyQueue(),
@@ -242,6 +356,11 @@ class BridgeReviewRepository implements ReviewRepository {
     'clean.batch.empty_tray' => const ReviewEmptyTray(),
     'clean.batch.already_pending' ||
     'clean.session.batch_pending' => const ReviewBatchPending(),
+    'clean.session.album_not_found' => const ReviewAlbumGone(),
+    'clean.decision.too_many_items' => const ReviewTooManyItems(),
+    'clean.decision.items_locked' => ReviewItemsLocked(count),
+    'clean.decision.unknown_items' ||
+    'clean.protect.unknown_items' => const ReviewItemUnavailable(),
     _ => ReviewUnexpected(code),
   };
 }

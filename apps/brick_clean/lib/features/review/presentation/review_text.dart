@@ -17,6 +17,9 @@ extension ReviewText on AppLocalizations {
     ReviewNothingToUndo() => reviewFailureNothingToUndo,
     ReviewEmptyTray() => reviewFailureEmptyTray,
     ReviewBatchPending() => reviewFailureBatchPending,
+    ReviewAlbumGone() => reviewFailureAlbumGone,
+    ReviewTooManyItems() => reviewFailureTooManyItems,
+    ReviewItemsLocked(:final count) => reviewFailureItemsLocked(count),
     ReviewUnexpected(:final code) => reviewFailureUnexpected(code),
   };
 
@@ -28,6 +31,9 @@ extension ReviewText on AppLocalizations {
     ScreenCaptureQueue() => queueScreenCaptures,
     LargeVideoQueue() => queueLargeVideos,
     IdenticalQueue() => queueIdentical,
+    ThisDayQueue() => queueThisDay,
+    AlbumQueue() => queueAlbum,
+    SetAsideQueue() => queueSetAside,
   };
 
   String filterTitle(MediaFilter filter) => switch (filter) {

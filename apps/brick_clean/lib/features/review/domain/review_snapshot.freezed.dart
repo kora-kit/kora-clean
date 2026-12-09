@@ -615,7 +615,7 @@ $TraySummaryCopyWith<$Res> get tray {
 /// @nodoc
 mixin _$UndoResult {
 
- ReviewItem get item; Decision get restored; ReviewSnapshot get snapshot;
+ ReviewItem get item; Decision get restored; ReviewSnapshot get snapshot; int get reversed;
 /// Create a copy of UndoResult
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -627,20 +627,20 @@ $UndoResultCopyWith<UndoResult> get copyWith => _$UndoResultCopyWithImpl<UndoRes
 @override
 bool operator ==(Object other) {
   final _this = this as UndoResult;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UndoResult&&(identical(other.item, _this.item) || other.item == _this.item)&&(identical(other.restored, _this.restored) || other.restored == _this.restored)&&(identical(other.snapshot, _this.snapshot) || other.snapshot == _this.snapshot));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UndoResult&&(identical(other.item, _this.item) || other.item == _this.item)&&(identical(other.restored, _this.restored) || other.restored == _this.restored)&&(identical(other.snapshot, _this.snapshot) || other.snapshot == _this.snapshot)&&(identical(other.reversed, _this.reversed) || other.reversed == _this.reversed));
 }
 
 
 @override
 int get hashCode {
   final _this = this as UndoResult;
-  return Object.hash(runtimeType,_this.item,_this.restored,_this.snapshot);
+  return Object.hash(runtimeType,_this.item,_this.restored,_this.snapshot,_this.reversed);
 }
 
 @override
 String toString() {
   final _this = this as UndoResult;
-  return 'UndoResult(item: ${_this.item}, restored: ${_this.restored}, snapshot: ${_this.snapshot})';
+  return 'UndoResult(item: ${_this.item}, restored: ${_this.restored}, snapshot: ${_this.snapshot}, reversed: ${_this.reversed})';
 }
 
 
@@ -651,7 +651,7 @@ abstract mixin class $UndoResultCopyWith<$Res>  {
   factory $UndoResultCopyWith(UndoResult value, $Res Function(UndoResult) _then) = _$UndoResultCopyWithImpl;
 @useResult
 $Res call({
- ReviewItem item, Decision restored, ReviewSnapshot snapshot
+ ReviewItem item, Decision restored, ReviewSnapshot snapshot, int reversed
 });
 
 
@@ -668,12 +668,13 @@ class _$UndoResultCopyWithImpl<$Res>
 
 /// Create a copy of UndoResult
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? item = null,Object? restored = null,Object? snapshot = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? item = null,Object? restored = null,Object? snapshot = null,Object? reversed = null,}) {
   return _then(UndoResult(
 item: null == item ? _self.item : item // ignore: cast_nullable_to_non_nullable
 as ReviewItem,restored: null == restored ? _self.restored : restored // ignore: cast_nullable_to_non_nullable
 as Decision,snapshot: null == snapshot ? _self.snapshot : snapshot // ignore: cast_nullable_to_non_nullable
-as ReviewSnapshot,
+as ReviewSnapshot,reversed: null == reversed ? _self.reversed : reversed // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 /// Create a copy of UndoResult
@@ -776,10 +777,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ReviewItem item,  Decision restored,  ReviewSnapshot snapshot)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ReviewItem item,  Decision restored,  ReviewSnapshot snapshot,  int reversed)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UndoResult() when $default != null:
-return $default(_that.item,_that.restored,_that.snapshot);case _:
+return $default(_that.item,_that.restored,_that.snapshot,_that.reversed);case _:
   return orElse();
 
 }
@@ -797,10 +798,10 @@ return $default(_that.item,_that.restored,_that.snapshot);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ReviewItem item,  Decision restored,  ReviewSnapshot snapshot)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ReviewItem item,  Decision restored,  ReviewSnapshot snapshot,  int reversed)  $default,) {final _that = this;
 switch (_that) {
 case _UndoResult():
-return $default(_that.item,_that.restored,_that.snapshot);case _:
+return $default(_that.item,_that.restored,_that.snapshot,_that.reversed);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -817,10 +818,10 @@ return $default(_that.item,_that.restored,_that.snapshot);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ReviewItem item,  Decision restored,  ReviewSnapshot snapshot)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ReviewItem item,  Decision restored,  ReviewSnapshot snapshot,  int reversed)?  $default,) {final _that = this;
 switch (_that) {
 case _UndoResult() when $default != null:
-return $default(_that.item,_that.restored,_that.snapshot);case _:
+return $default(_that.item,_that.restored,_that.snapshot,_that.reversed);case _:
   return null;
 
 }
@@ -832,12 +833,13 @@ return $default(_that.item,_that.restored,_that.snapshot);case _:
 
 
 class _UndoResult implements UndoResult {
-  const _UndoResult({required this.item, required this.restored, required this.snapshot});
+  const _UndoResult({required this.item, required this.restored, required this.snapshot, this.reversed = 1});
   
 
 @override final  ReviewItem item;
 @override final  Decision restored;
 @override final  ReviewSnapshot snapshot;
+@override@JsonKey() final  int reversed;
 
 /// Create a copy of UndoResult
 /// with the given fields replaced by the non-null parameter values.
@@ -849,18 +851,18 @@ _$UndoResultCopyWith<_UndoResult> get copyWith => __$UndoResultCopyWithImpl<_Und
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UndoResult&&(identical(other.item, item) || other.item == item)&&(identical(other.restored, restored) || other.restored == restored)&&(identical(other.snapshot, snapshot) || other.snapshot == snapshot));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UndoResult&&(identical(other.item, item) || other.item == item)&&(identical(other.restored, restored) || other.restored == restored)&&(identical(other.snapshot, snapshot) || other.snapshot == snapshot)&&(identical(other.reversed, reversed) || other.reversed == reversed));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,item,restored,snapshot);
+    return Object.hash(runtimeType,item,restored,snapshot,reversed);
 }
 
 @override
 String toString() {
-    return 'UndoResult(item: $item, restored: $restored, snapshot: $snapshot)';
+    return 'UndoResult(item: $item, restored: $restored, snapshot: $snapshot, reversed: $reversed)';
 }
 
 
@@ -871,7 +873,7 @@ abstract mixin class _$UndoResultCopyWith<$Res> implements $UndoResultCopyWith<$
   factory _$UndoResultCopyWith(_UndoResult value, $Res Function(_UndoResult) _then) = __$UndoResultCopyWithImpl;
 @override @useResult
 $Res call({
- ReviewItem item, Decision restored, ReviewSnapshot snapshot
+ ReviewItem item, Decision restored, ReviewSnapshot snapshot, int reversed
 });
 
 
@@ -888,12 +890,13 @@ class __$UndoResultCopyWithImpl<$Res>
 
 /// Create a copy of UndoResult
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? item = null,Object? restored = null,Object? snapshot = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? item = null,Object? restored = null,Object? snapshot = null,Object? reversed = null,}) {
   return _then(_UndoResult(
 item: null == item ? _self.item : item // ignore: cast_nullable_to_non_nullable
 as ReviewItem,restored: null == restored ? _self.restored : restored // ignore: cast_nullable_to_non_nullable
 as Decision,snapshot: null == snapshot ? _self.snapshot : snapshot // ignore: cast_nullable_to_non_nullable
-as ReviewSnapshot,
+as ReviewSnapshot,reversed: null == reversed ? _self.reversed : reversed // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -916,6 +919,828 @@ $ReviewSnapshotCopyWith<$Res> get snapshot {
     return _then(_self.copyWith(snapshot: value));
   });
 }
+}
+
+/// @nodoc
+mixin _$BulkResult {
+
+ ReviewSnapshot get snapshot; int get droppedUnavailable;
+/// Create a copy of BulkResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BulkResultCopyWith<BulkResult> get copyWith => _$BulkResultCopyWithImpl<BulkResult>(this as BulkResult, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as BulkResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BulkResult&&(identical(other.snapshot, _this.snapshot) || other.snapshot == _this.snapshot)&&(identical(other.droppedUnavailable, _this.droppedUnavailable) || other.droppedUnavailable == _this.droppedUnavailable));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as BulkResult;
+  return Object.hash(runtimeType,_this.snapshot,_this.droppedUnavailable);
+}
+
+@override
+String toString() {
+  final _this = this as BulkResult;
+  return 'BulkResult(snapshot: ${_this.snapshot}, droppedUnavailable: ${_this.droppedUnavailable})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BulkResultCopyWith<$Res>  {
+  factory $BulkResultCopyWith(BulkResult value, $Res Function(BulkResult) _then) = _$BulkResultCopyWithImpl;
+@useResult
+$Res call({
+ ReviewSnapshot snapshot, int droppedUnavailable
+});
+
+
+$ReviewSnapshotCopyWith<$Res> get snapshot;
+
+}
+/// @nodoc
+class _$BulkResultCopyWithImpl<$Res>
+    implements $BulkResultCopyWith<$Res> {
+  _$BulkResultCopyWithImpl(this._self, this._then);
+
+  final BulkResult _self;
+  final $Res Function(BulkResult) _then;
+
+/// Create a copy of BulkResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? snapshot = null,Object? droppedUnavailable = null,}) {
+  return _then(BulkResult(
+snapshot: null == snapshot ? _self.snapshot : snapshot // ignore: cast_nullable_to_non_nullable
+as ReviewSnapshot,droppedUnavailable: null == droppedUnavailable ? _self.droppedUnavailable : droppedUnavailable // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+/// Create a copy of BulkResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ReviewSnapshotCopyWith<$Res> get snapshot {
+  
+  return $ReviewSnapshotCopyWith<$Res>(_self.snapshot, (value) {
+    return _then(_self.copyWith(snapshot: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [BulkResult].
+extension BulkResultPatterns on BulkResult {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BulkResult value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BulkResult() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BulkResult value)  $default,){
+final _that = this;
+switch (_that) {
+case _BulkResult():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BulkResult value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BulkResult() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ReviewSnapshot snapshot,  int droppedUnavailable)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BulkResult() when $default != null:
+return $default(_that.snapshot,_that.droppedUnavailable);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ReviewSnapshot snapshot,  int droppedUnavailable)  $default,) {final _that = this;
+switch (_that) {
+case _BulkResult():
+return $default(_that.snapshot,_that.droppedUnavailable);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ReviewSnapshot snapshot,  int droppedUnavailable)?  $default,) {final _that = this;
+switch (_that) {
+case _BulkResult() when $default != null:
+return $default(_that.snapshot,_that.droppedUnavailable);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _BulkResult implements BulkResult {
+  const _BulkResult({required this.snapshot, this.droppedUnavailable = 0});
+  
+
+@override final  ReviewSnapshot snapshot;
+@override@JsonKey() final  int droppedUnavailable;
+
+/// Create a copy of BulkResult
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BulkResultCopyWith<_BulkResult> get copyWith => __$BulkResultCopyWithImpl<_BulkResult>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BulkResult&&(identical(other.snapshot, snapshot) || other.snapshot == snapshot)&&(identical(other.droppedUnavailable, droppedUnavailable) || other.droppedUnavailable == droppedUnavailable));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,snapshot,droppedUnavailable);
+}
+
+@override
+String toString() {
+    return 'BulkResult(snapshot: $snapshot, droppedUnavailable: $droppedUnavailable)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BulkResultCopyWith<$Res> implements $BulkResultCopyWith<$Res> {
+  factory _$BulkResultCopyWith(_BulkResult value, $Res Function(_BulkResult) _then) = __$BulkResultCopyWithImpl;
+@override @useResult
+$Res call({
+ ReviewSnapshot snapshot, int droppedUnavailable
+});
+
+
+@override $ReviewSnapshotCopyWith<$Res> get snapshot;
+
+}
+/// @nodoc
+class __$BulkResultCopyWithImpl<$Res>
+    implements _$BulkResultCopyWith<$Res> {
+  __$BulkResultCopyWithImpl(this._self, this._then);
+
+  final _BulkResult _self;
+  final $Res Function(_BulkResult) _then;
+
+/// Create a copy of BulkResult
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? snapshot = null,Object? droppedUnavailable = null,}) {
+  return _then(_BulkResult(
+snapshot: null == snapshot ? _self.snapshot : snapshot // ignore: cast_nullable_to_non_nullable
+as ReviewSnapshot,droppedUnavailable: null == droppedUnavailable ? _self.droppedUnavailable : droppedUnavailable // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+/// Create a copy of BulkResult
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ReviewSnapshotCopyWith<$Res> get snapshot {
+  
+  return $ReviewSnapshotCopyWith<$Res>(_self.snapshot, (value) {
+    return _then(_self.copyWith(snapshot: value));
+  });
+}
+}
+
+/// @nodoc
+mixin _$MonthCount {
+
+ int get year; int get month; int get left;
+/// Create a copy of MonthCount
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MonthCountCopyWith<MonthCount> get copyWith => _$MonthCountCopyWithImpl<MonthCount>(this as MonthCount, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as MonthCount;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MonthCount&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.month, _this.month) || other.month == _this.month)&&(identical(other.left, _this.left) || other.left == _this.left));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as MonthCount;
+  return Object.hash(runtimeType,_this.year,_this.month,_this.left);
+}
+
+@override
+String toString() {
+  final _this = this as MonthCount;
+  return 'MonthCount(year: ${_this.year}, month: ${_this.month}, left: ${_this.left})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MonthCountCopyWith<$Res>  {
+  factory $MonthCountCopyWith(MonthCount value, $Res Function(MonthCount) _then) = _$MonthCountCopyWithImpl;
+@useResult
+$Res call({
+ int year, int month, int left
+});
+
+
+
+
+}
+/// @nodoc
+class _$MonthCountCopyWithImpl<$Res>
+    implements $MonthCountCopyWith<$Res> {
+  _$MonthCountCopyWithImpl(this._self, this._then);
+
+  final MonthCount _self;
+  final $Res Function(MonthCount) _then;
+
+/// Create a copy of MonthCount
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? year = null,Object? month = null,Object? left = null,}) {
+  return _then(MonthCount(
+year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
+as int,month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
+as int,left: null == left ? _self.left : left // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [MonthCount].
+extension MonthCountPatterns on MonthCount {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _MonthCount value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _MonthCount() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _MonthCount value)  $default,){
+final _that = this;
+switch (_that) {
+case _MonthCount():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _MonthCount value)?  $default,){
+final _that = this;
+switch (_that) {
+case _MonthCount() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int year,  int month,  int left)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _MonthCount() when $default != null:
+return $default(_that.year,_that.month,_that.left);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int year,  int month,  int left)  $default,) {final _that = this;
+switch (_that) {
+case _MonthCount():
+return $default(_that.year,_that.month,_that.left);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int year,  int month,  int left)?  $default,) {final _that = this;
+switch (_that) {
+case _MonthCount() when $default != null:
+return $default(_that.year,_that.month,_that.left);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _MonthCount implements MonthCount {
+  const _MonthCount({required this.year, required this.month, required this.left});
+  
+
+@override final  int year;
+@override final  int month;
+@override final  int left;
+
+/// Create a copy of MonthCount
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$MonthCountCopyWith<_MonthCount> get copyWith => __$MonthCountCopyWithImpl<_MonthCount>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MonthCount&&(identical(other.year, year) || other.year == year)&&(identical(other.month, month) || other.month == month)&&(identical(other.left, left) || other.left == left));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,year,month,left);
+}
+
+@override
+String toString() {
+    return 'MonthCount(year: $year, month: $month, left: $left)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$MonthCountCopyWith<$Res> implements $MonthCountCopyWith<$Res> {
+  factory _$MonthCountCopyWith(_MonthCount value, $Res Function(_MonthCount) _then) = __$MonthCountCopyWithImpl;
+@override @useResult
+$Res call({
+ int year, int month, int left
+});
+
+
+
+
+}
+/// @nodoc
+class __$MonthCountCopyWithImpl<$Res>
+    implements _$MonthCountCopyWith<$Res> {
+  __$MonthCountCopyWithImpl(this._self, this._then);
+
+  final _MonthCount _self;
+  final $Res Function(_MonthCount) _then;
+
+/// Create a copy of MonthCount
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? year = null,Object? month = null,Object? left = null,}) {
+  return _then(_MonthCount(
+year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
+as int,month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
+as int,left: null == left ? _self.left : left // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$ProtectResult {
+
+ int get changed; int get leftTray;
+/// Create a copy of ProtectResult
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProtectResultCopyWith<ProtectResult> get copyWith => _$ProtectResultCopyWithImpl<ProtectResult>(this as ProtectResult, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProtectResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProtectResult&&(identical(other.changed, _this.changed) || other.changed == _this.changed)&&(identical(other.leftTray, _this.leftTray) || other.leftTray == _this.leftTray));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ProtectResult;
+  return Object.hash(runtimeType,_this.changed,_this.leftTray);
+}
+
+@override
+String toString() {
+  final _this = this as ProtectResult;
+  return 'ProtectResult(changed: ${_this.changed}, leftTray: ${_this.leftTray})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProtectResultCopyWith<$Res>  {
+  factory $ProtectResultCopyWith(ProtectResult value, $Res Function(ProtectResult) _then) = _$ProtectResultCopyWithImpl;
+@useResult
+$Res call({
+ int changed, int leftTray
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProtectResultCopyWithImpl<$Res>
+    implements $ProtectResultCopyWith<$Res> {
+  _$ProtectResultCopyWithImpl(this._self, this._then);
+
+  final ProtectResult _self;
+  final $Res Function(ProtectResult) _then;
+
+/// Create a copy of ProtectResult
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? changed = null,Object? leftTray = null,}) {
+  return _then(ProtectResult(
+changed: null == changed ? _self.changed : changed // ignore: cast_nullable_to_non_nullable
+as int,leftTray: null == leftTray ? _self.leftTray : leftTray // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProtectResult].
+extension ProtectResultPatterns on ProtectResult {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProtectResult value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProtectResult() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProtectResult value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProtectResult():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProtectResult value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProtectResult() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int changed,  int leftTray)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProtectResult() when $default != null:
+return $default(_that.changed,_that.leftTray);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int changed,  int leftTray)  $default,) {final _that = this;
+switch (_that) {
+case _ProtectResult():
+return $default(_that.changed,_that.leftTray);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int changed,  int leftTray)?  $default,) {final _that = this;
+switch (_that) {
+case _ProtectResult() when $default != null:
+return $default(_that.changed,_that.leftTray);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _ProtectResult implements ProtectResult {
+  const _ProtectResult({required this.changed, required this.leftTray});
+  
+
+@override final  int changed;
+@override final  int leftTray;
+
+/// Create a copy of ProtectResult
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProtectResultCopyWith<_ProtectResult> get copyWith => __$ProtectResultCopyWithImpl<_ProtectResult>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProtectResult&&(identical(other.changed, changed) || other.changed == changed)&&(identical(other.leftTray, leftTray) || other.leftTray == leftTray));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,changed,leftTray);
+}
+
+@override
+String toString() {
+    return 'ProtectResult(changed: $changed, leftTray: $leftTray)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProtectResultCopyWith<$Res> implements $ProtectResultCopyWith<$Res> {
+  factory _$ProtectResultCopyWith(_ProtectResult value, $Res Function(_ProtectResult) _then) = __$ProtectResultCopyWithImpl;
+@override @useResult
+$Res call({
+ int changed, int leftTray
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProtectResultCopyWithImpl<$Res>
+    implements _$ProtectResultCopyWith<$Res> {
+  __$ProtectResultCopyWithImpl(this._self, this._then);
+
+  final _ProtectResult _self;
+  final $Res Function(_ProtectResult) _then;
+
+/// Create a copy of ProtectResult
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? changed = null,Object? leftTray = null,}) {
+  return _then(_ProtectResult(
+changed: null == changed ? _self.changed : changed // ignore: cast_nullable_to_non_nullable
+as int,leftTray: null == leftTray ? _self.leftTray : leftTray // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
 }
 
 // dart format on

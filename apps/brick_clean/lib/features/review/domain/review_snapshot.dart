@@ -34,5 +34,25 @@ abstract class UndoResult with _$UndoResult {
     required ReviewItem item,
     required Decision restored,
     required ReviewSnapshot snapshot,
+    @Default(1) int reversed,
   }) = _UndoResult;
+}
+
+@freezed
+abstract class BulkResult with _$BulkResult {
+  const factory({
+    required ReviewSnapshot snapshot,
+    @Default(0) int droppedUnavailable,
+  }) = _BulkResult;
+}
+
+@freezed
+abstract class MonthCount with _$MonthCount {
+  const factory({required int year, required int month, required int left}) =
+      _MonthCount;
+}
+
+@freezed
+abstract class ProtectResult with _$ProtectResult {
+  const factory({required int changed, required int leftTray}) = _ProtectResult;
 }

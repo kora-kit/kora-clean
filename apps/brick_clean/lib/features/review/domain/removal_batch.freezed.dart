@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PreparedBatch {
 
- String get batchId; List<String> get platformIds; int get knownBytes; int get unknownSizeCount; int get requests;
+ String get batchId; List<String> get platformIds; int get knownBytes; int get unknownSizeCount; int get requests; int get leftCount; int get leftKnownBytes;
 /// Create a copy of PreparedBatch
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $PreparedBatchCopyWith<PreparedBatch> get copyWith => _$PreparedBatchCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as PreparedBatch;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PreparedBatch&&(identical(other.batchId, _this.batchId) || other.batchId == _this.batchId)&&const DeepCollectionEquality().equals(other.platformIds, _this.platformIds)&&(identical(other.knownBytes, _this.knownBytes) || other.knownBytes == _this.knownBytes)&&(identical(other.unknownSizeCount, _this.unknownSizeCount) || other.unknownSizeCount == _this.unknownSizeCount)&&(identical(other.requests, _this.requests) || other.requests == _this.requests));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PreparedBatch&&(identical(other.batchId, _this.batchId) || other.batchId == _this.batchId)&&const DeepCollectionEquality().equals(other.platformIds, _this.platformIds)&&(identical(other.knownBytes, _this.knownBytes) || other.knownBytes == _this.knownBytes)&&(identical(other.unknownSizeCount, _this.unknownSizeCount) || other.unknownSizeCount == _this.unknownSizeCount)&&(identical(other.requests, _this.requests) || other.requests == _this.requests)&&(identical(other.leftCount, _this.leftCount) || other.leftCount == _this.leftCount)&&(identical(other.leftKnownBytes, _this.leftKnownBytes) || other.leftKnownBytes == _this.leftKnownBytes));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PreparedBatch;
-  return Object.hash(runtimeType,_this.batchId,const DeepCollectionEquality().hash(_this.platformIds),_this.knownBytes,_this.unknownSizeCount,_this.requests);
+  return Object.hash(runtimeType,_this.batchId,const DeepCollectionEquality().hash(_this.platformIds),_this.knownBytes,_this.unknownSizeCount,_this.requests,_this.leftCount,_this.leftKnownBytes);
 }
 
 @override
 String toString() {
   final _this = this as PreparedBatch;
-  return 'PreparedBatch(batchId: ${_this.batchId}, platformIds: ${_this.platformIds}, knownBytes: ${_this.knownBytes}, unknownSizeCount: ${_this.unknownSizeCount}, requests: ${_this.requests})';
+  return 'PreparedBatch(batchId: ${_this.batchId}, platformIds: ${_this.platformIds}, knownBytes: ${_this.knownBytes}, unknownSizeCount: ${_this.unknownSizeCount}, requests: ${_this.requests}, leftCount: ${_this.leftCount}, leftKnownBytes: ${_this.leftKnownBytes})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $PreparedBatchCopyWith<$Res>  {
   factory $PreparedBatchCopyWith(PreparedBatch value, $Res Function(PreparedBatch) _then) = _$PreparedBatchCopyWithImpl;
 @useResult
 $Res call({
- String batchId, List<String> platformIds, int knownBytes, int unknownSizeCount, int requests
+ String batchId, List<String> platformIds, int knownBytes, int unknownSizeCount, int requests, int leftCount, int leftKnownBytes
 });
 
 
@@ -68,13 +68,15 @@ class _$PreparedBatchCopyWithImpl<$Res>
 
 /// Create a copy of PreparedBatch
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? batchId = null,Object? platformIds = null,Object? knownBytes = null,Object? unknownSizeCount = null,Object? requests = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? batchId = null,Object? platformIds = null,Object? knownBytes = null,Object? unknownSizeCount = null,Object? requests = null,Object? leftCount = null,Object? leftKnownBytes = null,}) {
   return _then(PreparedBatch(
 batchId: null == batchId ? _self.batchId : batchId // ignore: cast_nullable_to_non_nullable
 as String,platformIds: null == platformIds ? _self.platformIds : platformIds // ignore: cast_nullable_to_non_nullable
 as List<String>,knownBytes: null == knownBytes ? _self.knownBytes : knownBytes // ignore: cast_nullable_to_non_nullable
 as int,unknownSizeCount: null == unknownSizeCount ? _self.unknownSizeCount : unknownSizeCount // ignore: cast_nullable_to_non_nullable
 as int,requests: null == requests ? _self.requests : requests // ignore: cast_nullable_to_non_nullable
+as int,leftCount: null == leftCount ? _self.leftCount : leftCount // ignore: cast_nullable_to_non_nullable
+as int,leftKnownBytes: null == leftKnownBytes ? _self.leftKnownBytes : leftKnownBytes // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -160,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String batchId,  List<String> platformIds,  int knownBytes,  int unknownSizeCount,  int requests)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String batchId,  List<String> platformIds,  int knownBytes,  int unknownSizeCount,  int requests,  int leftCount,  int leftKnownBytes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PreparedBatch() when $default != null:
-return $default(_that.batchId,_that.platformIds,_that.knownBytes,_that.unknownSizeCount,_that.requests);case _:
+return $default(_that.batchId,_that.platformIds,_that.knownBytes,_that.unknownSizeCount,_that.requests,_that.leftCount,_that.leftKnownBytes);case _:
   return orElse();
 
 }
@@ -181,10 +183,10 @@ return $default(_that.batchId,_that.platformIds,_that.knownBytes,_that.unknownSi
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String batchId,  List<String> platformIds,  int knownBytes,  int unknownSizeCount,  int requests)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String batchId,  List<String> platformIds,  int knownBytes,  int unknownSizeCount,  int requests,  int leftCount,  int leftKnownBytes)  $default,) {final _that = this;
 switch (_that) {
 case _PreparedBatch():
-return $default(_that.batchId,_that.platformIds,_that.knownBytes,_that.unknownSizeCount,_that.requests);case _:
+return $default(_that.batchId,_that.platformIds,_that.knownBytes,_that.unknownSizeCount,_that.requests,_that.leftCount,_that.leftKnownBytes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +203,10 @@ return $default(_that.batchId,_that.platformIds,_that.knownBytes,_that.unknownSi
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String batchId,  List<String> platformIds,  int knownBytes,  int unknownSizeCount,  int requests)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String batchId,  List<String> platformIds,  int knownBytes,  int unknownSizeCount,  int requests,  int leftCount,  int leftKnownBytes)?  $default,) {final _that = this;
 switch (_that) {
 case _PreparedBatch() when $default != null:
-return $default(_that.batchId,_that.platformIds,_that.knownBytes,_that.unknownSizeCount,_that.requests);case _:
+return $default(_that.batchId,_that.platformIds,_that.knownBytes,_that.unknownSizeCount,_that.requests,_that.leftCount,_that.leftKnownBytes);case _:
   return null;
 
 }
@@ -216,7 +218,7 @@ return $default(_that.batchId,_that.platformIds,_that.knownBytes,_that.unknownSi
 
 
 class _PreparedBatch implements PreparedBatch {
-  const _PreparedBatch({required this.batchId, required  List<String> platformIds, required this.knownBytes, required this.unknownSizeCount, required this.requests}): _platformIds = platformIds;
+  const _PreparedBatch({required this.batchId, required  List<String> platformIds, required this.knownBytes, required this.unknownSizeCount, required this.requests, this.leftCount = 0, this.leftKnownBytes = 0}): _platformIds = platformIds;
   
 
 @override final  String batchId;
@@ -230,6 +232,8 @@ class _PreparedBatch implements PreparedBatch {
 @override final  int knownBytes;
 @override final  int unknownSizeCount;
 @override final  int requests;
+@override@JsonKey() final  int leftCount;
+@override@JsonKey() final  int leftKnownBytes;
 
 /// Create a copy of PreparedBatch
 /// with the given fields replaced by the non-null parameter values.
@@ -241,18 +245,18 @@ _$PreparedBatchCopyWith<_PreparedBatch> get copyWith => __$PreparedBatchCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PreparedBatch&&(identical(other.batchId, batchId) || other.batchId == batchId)&&const DeepCollectionEquality().equals(other.platformIds, _platformIds)&&(identical(other.knownBytes, knownBytes) || other.knownBytes == knownBytes)&&(identical(other.unknownSizeCount, unknownSizeCount) || other.unknownSizeCount == unknownSizeCount)&&(identical(other.requests, requests) || other.requests == requests));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PreparedBatch&&(identical(other.batchId, batchId) || other.batchId == batchId)&&const DeepCollectionEquality().equals(other.platformIds, _platformIds)&&(identical(other.knownBytes, knownBytes) || other.knownBytes == knownBytes)&&(identical(other.unknownSizeCount, unknownSizeCount) || other.unknownSizeCount == unknownSizeCount)&&(identical(other.requests, requests) || other.requests == requests)&&(identical(other.leftCount, leftCount) || other.leftCount == leftCount)&&(identical(other.leftKnownBytes, leftKnownBytes) || other.leftKnownBytes == leftKnownBytes));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,batchId,const DeepCollectionEquality().hash(_platformIds),knownBytes,unknownSizeCount,requests);
+    return Object.hash(runtimeType,batchId,const DeepCollectionEquality().hash(_platformIds),knownBytes,unknownSizeCount,requests,leftCount,leftKnownBytes);
 }
 
 @override
 String toString() {
-    return 'PreparedBatch(batchId: $batchId, platformIds: $platformIds, knownBytes: $knownBytes, unknownSizeCount: $unknownSizeCount, requests: $requests)';
+    return 'PreparedBatch(batchId: $batchId, platformIds: $platformIds, knownBytes: $knownBytes, unknownSizeCount: $unknownSizeCount, requests: $requests, leftCount: $leftCount, leftKnownBytes: $leftKnownBytes)';
 }
 
 
@@ -263,7 +267,7 @@ abstract mixin class _$PreparedBatchCopyWith<$Res> implements $PreparedBatchCopy
   factory _$PreparedBatchCopyWith(_PreparedBatch value, $Res Function(_PreparedBatch) _then) = __$PreparedBatchCopyWithImpl;
 @override @useResult
 $Res call({
- String batchId, List<String> platformIds, int knownBytes, int unknownSizeCount, int requests
+ String batchId, List<String> platformIds, int knownBytes, int unknownSizeCount, int requests, int leftCount, int leftKnownBytes
 });
 
 
@@ -280,13 +284,15 @@ class __$PreparedBatchCopyWithImpl<$Res>
 
 /// Create a copy of PreparedBatch
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? batchId = null,Object? platformIds = null,Object? knownBytes = null,Object? unknownSizeCount = null,Object? requests = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? batchId = null,Object? platformIds = null,Object? knownBytes = null,Object? unknownSizeCount = null,Object? requests = null,Object? leftCount = null,Object? leftKnownBytes = null,}) {
   return _then(_PreparedBatch(
 batchId: null == batchId ? _self.batchId : batchId // ignore: cast_nullable_to_non_nullable
 as String,platformIds: null == platformIds ? _self._platformIds : platformIds // ignore: cast_nullable_to_non_nullable
 as List<String>,knownBytes: null == knownBytes ? _self.knownBytes : knownBytes // ignore: cast_nullable_to_non_nullable
 as int,unknownSizeCount: null == unknownSizeCount ? _self.unknownSizeCount : unknownSizeCount // ignore: cast_nullable_to_non_nullable
 as int,requests: null == requests ? _self.requests : requests // ignore: cast_nullable_to_non_nullable
+as int,leftCount: null == leftCount ? _self.leftCount : leftCount // ignore: cast_nullable_to_non_nullable
+as int,leftKnownBytes: null == leftKnownBytes ? _self.leftKnownBytes : leftKnownBytes // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

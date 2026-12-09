@@ -1,6 +1,7 @@
 import 'package:brick_clean/app/review_route.dart';
 import 'package:brick_clean/features/easy_wins/presentation/easy_wins_screen.dart';
 import 'package:brick_clean/features/library_access/presentation/library_screen.dart';
+import 'package:brick_clean/features/review/presentation/album_screen.dart';
 import 'package:brick_clean/features/review/presentation/review_screen.dart';
 import 'package:brick_clean/features/review/presentation/tray_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -37,6 +38,12 @@ GoRouter appRouter(Ref ref) => GoRouter(
           state.pathParameters['queue'],
           state.pathParameters['filter'],
         )!,
+      ),
+    ),
+    GoRoute(
+      path: AlbumRoutes.path,
+      builder: (context, state) => AlbumScreen(
+        filter: AlbumRoutes.filterOf(state.pathParameters['filter']),
       ),
     ),
     GoRoute(

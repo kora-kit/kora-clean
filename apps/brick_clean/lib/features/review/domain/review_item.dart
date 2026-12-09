@@ -17,5 +17,7 @@ abstract class ReviewItem with _$ReviewItem {
     @Default(1) int partCount,
     int? byteSize,
     Duration? duration,
+    @Default(false) bool favourite,
+    @Default(false) bool protected,
   }) = _ReviewItem;
 }

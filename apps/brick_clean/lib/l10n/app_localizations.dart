@@ -772,59 +772,173 @@ abstract class AppLocalizations {
   /// **'Keep at least one copy'**
   String get easyWinsFailureNeedsKeeper;
 
-  /// No description provided for @unlockHeadline.
+  /// No description provided for @queueThisDay.
   ///
   /// In en, this message translates to:
-  /// **'Suggestions are part of the lifetime unlock'**
-  String get unlockHeadline;
+  /// **'On this day'**
+  String get queueThisDay;
 
-  /// No description provided for @unlockBenefitLists.
+  /// No description provided for @queueAlbum.
   ///
   /// In en, this message translates to:
-  /// **'Identical copies, screen captures and large videos'**
-  String get unlockBenefitLists;
+  /// **'Album'**
+  String get queueAlbum;
 
-  /// No description provided for @unlockBenefitOnce.
+  /// No description provided for @queueSetAside.
   ///
   /// In en, this message translates to:
-  /// **'One purchase that keeps working offline'**
-  String get unlockBenefitOnce;
+  /// **'Set aside'**
+  String get queueSetAside;
 
-  /// No description provided for @unlockBuy.
+  /// No description provided for @queueAlbumsEntry.
   ///
   /// In en, this message translates to:
-  /// **'Unlock'**
-  String get unlockBuy;
+  /// **'Albums'**
+  String get queueAlbumsEntry;
 
-  /// No description provided for @unlockRestore.
+  /// No description provided for @monthsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Restore purchase'**
-  String get unlockRestore;
+  /// **'By month'**
+  String get monthsTitle;
 
-  /// No description provided for @unlockFailedCancelled.
+  /// No description provided for @monthLeft.
   ///
   /// In en, this message translates to:
-  /// **'The purchase was cancelled'**
-  String get unlockFailedCancelled;
+  /// **'{count, plural, =0{All reviewed} =1{1 left to review} other{{count} left to review}}'**
+  String monthLeft(int count);
 
-  /// No description provided for @unlockFailedStore.
+  /// No description provided for @albumsTitle.
   ///
   /// In en, this message translates to:
-  /// **'The store is not available right now'**
-  String get unlockFailedStore;
+  /// **'Albums'**
+  String get albumsTitle;
 
-  /// No description provided for @unlockFailedNotFound.
+  /// No description provided for @albumsEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'The unlock is not available in this build'**
-  String get unlockFailedNotFound;
+  /// **'No albums'**
+  String get albumsEmptyTitle;
 
-  /// No description provided for @unlockFailedUnknown.
+  /// No description provided for @albumsEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'The purchase did not complete'**
-  String get unlockFailedUnknown;
+  /// **'Albums you make in your photo library show up here.'**
+  String get albumsEmptyMessage;
+
+  /// No description provided for @albumsFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The albums could not be read.'**
+  String get albumsFailure;
+
+  /// No description provided for @albumCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{1 item} other{{count} items}}'**
+  String albumCount(int count);
+
+  /// No description provided for @reviewFailureAlbumGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This album no longer exists, so its review was closed.'**
+  String get reviewFailureAlbumGone;
+
+  /// No description provided for @reviewFailureTooManyItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at most 1,000 items at a time.'**
+  String get reviewFailureTooManyItems;
+
+  /// No description provided for @reviewFailureItemsLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 selected item is waiting for removal, so nothing was changed.} other{{count} selected items are waiting for removal, so nothing was changed.}}'**
+  String reviewFailureItemsLocked(int count);
+
+  /// No description provided for @reviewShowGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get reviewShowGrid;
+
+  /// No description provided for @reviewShowDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'One by one'**
+  String get reviewShowDeck;
+
+  /// No description provided for @gridSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get gridSelectAll;
+
+  /// No description provided for @gridClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get gridClearSelection;
+
+  /// No description provided for @gridSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing selected} =1{1 selected} other{{count} selected}}'**
+  String gridSelected(int count);
+
+  /// No description provided for @gridItemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, {date}'**
+  String gridItemLabel(String kind, String date);
+
+  /// No description provided for @gridProtect.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect'**
+  String get gridProtect;
+
+  /// No description provided for @gridDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is no longer in the library and was left out.} other{{count} items are no longer in the library and were left out.}}'**
+  String gridDropped(int count);
+
+  /// No description provided for @protectLeftTray.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 protected item left the tray.} other{{count} protected items left the tray.}}'**
+  String protectLeftTray(int count);
+
+  /// No description provided for @reviewFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get reviewFavourite;
+
+  /// No description provided for @trayBatchSizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How many to remove now'**
+  String get trayBatchSizeTitle;
+
+  /// No description provided for @trayBatchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get trayBatchAll;
+
+  /// No description provided for @trayBatchSizeOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String trayBatchSizeOption(int count);
+
+  /// No description provided for @trayBatchLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing stays in the tray} =1{1 item stays in the tray} other{{count} items stay in the tray}}'**
+  String trayBatchLeft(int count);
 }
 
 class _AppLocalizationsDelegate

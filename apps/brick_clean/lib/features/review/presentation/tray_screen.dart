@@ -80,7 +80,8 @@ class _CommitButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final count = view.summary.count;
+    final batch = view.batch;
+    final count = batch.count;
     return BrickButton(
       label: l10n.trayCommit(count),
       icon: Icons.delete_outline,
@@ -94,7 +95,7 @@ class _CommitButton extends ConsumerWidget {
                 context: context,
                 title: l10n.trayConfirmTitle(count),
                 message:
-                    '${l10n.trayConfirmMessage(l10n.traySize(view.summary))} '
+                    '${l10n.trayConfirmMessage(l10n.traySize(batch))} '
                     '${l10n.trayConfirmRequests(view.requests)}',
                 confirmLabel: l10n.trayConfirm,
                 cancelLabel: l10n.trayCancel,

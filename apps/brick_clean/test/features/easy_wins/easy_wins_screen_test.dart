@@ -17,18 +17,13 @@ Future<void> _pump(
   WidgetTester tester, {
   MemoryEasyWinsRepository? repository,
   MemoryMediaReader? reader,
-  LifetimeUnlockStore? store,
   bool dark = false,
   TextDirection direction = TextDirection.ltr,
   double textScale = 1,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
-      overrides: easyWinsOverrides(
-        repository: repository,
-        reader: reader,
-        store: store,
-      ),
+      overrides: easyWinsOverrides(repository: repository, reader: reader),
       child: MaterialApp(
         theme: dark ? BrickTheme.dark() : BrickTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -57,24 +52,13 @@ Future<void> _scrollTo(WidgetTester tester, Finder finder) => tester
     .scrollUntilVisible(finder, 200, scrollable: find.byType(Scrollable).first);
 
 void main() {
-  testWidgets('without the unlock the lists stay closed and offer the unlock', (
+  testWidgets('every suggestion list is open without any purchase', (
     tester,
   ) async {
-    await _pump(tester, store: MemoryLifetimeUnlockStore(catalog: null));
-    expect(find.text(_l10n.unlockHeadline), findsOneWidget);
-    expect(find.text(_l10n.queueScreenCaptures), findsNothing);
-    await tester.tap(find.text(_l10n.unlockBuy));
-    await tester.pumpAndSettle();
-    expect(find.text(_l10n.unlockFailedNotFound), findsOneWidget);
-    expect(find.text(_l10n.queueScreenCaptures), findsNothing);
-  });
-
-  testWidgets('a completed purchase opens the lists', (tester) async {
-    await _pump(tester, store: MemoryLifetimeUnlockStore());
-    await tester.tap(find.text(_l10n.unlockBuy));
-    await tester.pumpAndSettle();
+    await _pump(tester);
     expect(find.text(_l10n.queueScreenCaptures), findsOneWidget);
     expect(find.text(_l10n.queueLargeVideos), findsOneWidget);
+    expect(find.text(_l10n.identicalScan), findsOneWidget);
   });
 
   testWidgets('before any scan only the scan button is offered', (

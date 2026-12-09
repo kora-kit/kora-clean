@@ -12,7 +12,9 @@ class _Session {
 
   final String id;
   final ReviewTarget target;
-  final List<(String, Decision)> history = [];
+  final List<(String, Decision, int)> history = [];
+  List<String>? album;
+  bool open = true;
   int cutoff = 0;
 }
 
@@ -30,18 +32,28 @@ class MemoryReviewRepository implements ReviewRepository {
 
   final List<ReviewItem> _items;
   final Set<String> unavailable = {};
+  final Set<String> protectedIds = {};
+  final List<MonthCount> monthCounts = [];
   final Map<String, _Session> _sessions = {};
   final Map<String, _Batch> _batches = {};
   ReviewFailure? failure;
   int _ids = 0;
 
   @override
-  ReviewResult<ReviewSnapshot> start(ReviewTarget target) async {
+  ReviewResult<ReviewSnapshot> start(
+    ReviewTarget target, {
+    List<String> albumMembers = const [],
+  }) async {
     final failure = this.failure;
     if (failure != null) return Err(failure);
-    final existing = _sessions.values.where((s) => s.target == target);
-    if (existing.isNotEmpty) return Ok(_snapshot(existing.first));
-    final session = _Session('session-${_ids++}', target);
+    final album = target.queue is AlbumQueue ? albumMembers : null;
+    final existing = _sessions.values.where(
+      (s) => s.open && s.target == target,
+    );
+    if (existing.isNotEmpty) {
+      return Ok(_snapshot(existing.first..album = album));
+    }
+    final session = _Session('session-${_ids++}', target)..album = album;
     if (_queue(session).isEmpty) return const Err(ReviewEmptyQueue());
     _sessions[session.id] = session;
     return Ok(_snapshot(session));
@@ -49,9 +61,89 @@ class MemoryReviewRepository implements ReviewRepository {
 
   @override
   ReviewResult<ReviewSnapshot> resume(String sessionId) async {
-    final session = _sessions[sessionId];
+    final session = _open(sessionId);
     if (session == null) return const Err(ReviewSessionGone());
     return Ok(_snapshot(session));
+  }
+
+  @override
+  ReviewResult<ReviewSnapshot> refreshAlbum(
+    String sessionId,
+    List<String>? members,
+  ) async {
+    final session = _open(sessionId);
+    if (session == null) return const Err(ReviewSessionGone());
+    if (members == null) {
+      session.open = false;
+      return const Err(ReviewAlbumGone());
+    }
+    session.album = members;
+    return Ok(_snapshot(session));
+  }
+
+  @override
+  ReviewResult<BulkResult> recordMany(
+    String sessionId,
+    List<String> assetIds,
+    Decision decision,
+  ) async {
+    final session = _open(sessionId);
+    if (session == null) return const Err(ReviewSessionGone());
+    if (assetIds.length > 1000) return const Err(ReviewTooManyItems());
+    final locked = assetIds.where(_locked).length;
+    if (locked > 0) return Err(ReviewItemsLocked(locked));
+    final action = _ids++;
+    final kept = assetIds.where((id) => !unavailable.contains(id)).toList();
+    for (final id in kept) {
+      session.history.add((id, decision, action));
+    }
+    return Ok(
+      BulkResult(
+        snapshot: _snapshot(session),
+        droppedUnavailable: assetIds.length - kept.length,
+      ),
+    );
+  }
+
+  @override
+  ReviewResult<List<ReviewItem>> queueItems(String sessionId) async {
+    final session = _open(sessionId);
+    if (session == null) return const Err(ReviewSessionGone());
+    return Ok(_queue(session));
+  }
+
+  @override
+  ReviewResult<List<MonthCount>> months(
+    MediaFilter filter, {
+    required int offsetMinutes,
+  }) async => Ok([...monthCounts]);
+
+  @override
+  ReviewResult<ProtectResult> setProtected(
+    List<String> assetIds, {
+    required bool protected,
+  }) async {
+    var changed = 0;
+    var leftTray = 0;
+    for (final id in assetIds) {
+      if (protected) {
+        if (protectedIds.add(id)) changed++;
+        for (final session in _sessions.values) {
+          if (_current(session)[id] == Decision.remove) {
+            session.history.removeWhere((entry) => entry.$1 == id);
+            leftTray++;
+          }
+        }
+      } else if (protectedIds.remove(id)) {
+        changed++;
+      }
+    }
+    return Ok(ProtectResult(changed: changed, leftTray: leftTray));
+  }
+
+  _Session? _open(String sessionId) {
+    final session = _sessions[sessionId];
+    return session != null && session.open ? session : null;
   }
 
   @override
@@ -66,7 +158,7 @@ class MemoryReviewRepository implements ReviewRepository {
       return const Err(ReviewItemUnavailable());
     }
     if (_locked(assetId)) return const Err(ReviewItemLocked());
-    session.history.add((assetId, decision));
+    session.history.add((assetId, decision, _ids++));
     return Ok(_snapshot(session));
   }
 
@@ -77,12 +169,15 @@ class MemoryReviewRepository implements ReviewRepository {
     if (session.history.length <= session.cutoff) {
       return const Err(ReviewNothingToUndo());
     }
-    final (assetId, _) = session.history.removeLast();
+    final (assetId, _, action) = session.history.last;
+    final before = session.history.length;
+    session.history.removeWhere((entry) => entry.$3 == action);
     return Ok(
       UndoResult(
         item: _items.firstWhere((item) => item.assetId == assetId),
         restored: _current(session)[assetId] ?? Decision.undecided,
         snapshot: _snapshot(session),
+        reversed: before - session.history.length,
       ),
     );
   }
@@ -98,14 +193,17 @@ class MemoryReviewRepository implements ReviewRepository {
   ReviewResult<PreparedBatch> prepare(
     String sessionId, {
     int? perRequestLimit,
+    int? batchSize,
   }) async {
     final session = _sessions[sessionId];
     if (session == null) return const Err(ReviewSessionGone());
     if (_batches.values.any((b) => b.session == session && !b.settled)) {
       return const Err(ReviewBatchPending());
     }
-    final items = _tray(session);
-    if (items.isEmpty) return const Err(ReviewEmptyTray());
+    final tray = _tray(session);
+    if (tray.isEmpty) return const Err(ReviewEmptyTray());
+    final items = tray.take(batchSize ?? tray.length).toList();
+    final left = tray.skip(items.length).toList();
     final batch = _Batch('batch-${_ids++}', session, items);
     _batches[batch.id] = batch;
     final limit = perRequestLimit ?? items.length;
@@ -116,6 +214,8 @@ class MemoryReviewRepository implements ReviewRepository {
         knownBytes: _known(items),
         unknownSizeCount: items.where((i) => i.byteSize == null).length,
         requests: (items.length + limit - 1) ~/ limit,
+        leftCount: left.length,
+        leftKnownBytes: _known(left),
       ),
     );
   }
@@ -169,15 +269,18 @@ class MemoryReviewRepository implements ReviewRepository {
   );
 
   Map<String, Decision> _current(_Session session) => {
-    for (final (asset, decision) in session.history) asset: decision,
+    for (final (asset, decision, _) in session.history) asset: decision,
   };
 
   List<ReviewItem> _queue(_Session session) {
     final current = _current(session);
     final filter = session.target.filter;
+    final album = session.album;
     final queue = _items.where((item) {
       final decided = current[item.assetId] ?? Decision.undecided;
       return !unavailable.contains(item.assetId) &&
+          !protectedIds.contains(item.assetId) &&
+          (album == null || album.contains(item.platformId)) &&
           decided == Decision.undecided &&
           !_locked(item.assetId) &&
           (filter == MediaFilter.all ||

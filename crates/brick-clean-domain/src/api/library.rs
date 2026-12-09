@@ -42,6 +42,7 @@ pub struct CleanAssetMetadata {
     pub on_device: bool,
     pub screen_capture: bool,
     pub burst_key: Option<String>,
+    pub favourite: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -108,6 +109,7 @@ impl From<CleanAssetMetadata> for AssetMetadata {
             on_device: item.on_device,
             screen_capture: item.screen_capture,
             burst_key: item.burst_key,
+            favourite: item.favourite,
         }
     }
 }
@@ -145,6 +147,7 @@ impl From<LibraryRefusal> for CleanFailure {
         Self {
             code: code.to_owned(),
             message,
+            count: None,
         }
     }
 }

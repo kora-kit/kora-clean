@@ -303,7 +303,7 @@ $ReviewSnapshotCopyWith<$Res> get snapshot {
 /// @nodoc
 mixin _$TrayView {
 
- List<ReviewItem> get items; TraySummary get summary; int get requests; bool get pending; bool get busy; BatchResult? get result; ReviewFailure? get notice;
+ List<ReviewItem> get items; TraySummary get summary; int get requests; int? get batchSize; bool get pending; bool get busy; BatchResult? get result; ReviewFailure? get notice;
 /// Create a copy of TrayView
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -315,20 +315,20 @@ $TrayViewCopyWith<TrayView> get copyWith => _$TrayViewCopyWithImpl<TrayView>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as TrayView;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrayView&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.requests, _this.requests) || other.requests == _this.requests)&&(identical(other.pending, _this.pending) || other.pending == _this.pending)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.result, _this.result) || other.result == _this.result)&&(identical(other.notice, _this.notice) || other.notice == _this.notice));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TrayView&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&(identical(other.requests, _this.requests) || other.requests == _this.requests)&&(identical(other.batchSize, _this.batchSize) || other.batchSize == _this.batchSize)&&(identical(other.pending, _this.pending) || other.pending == _this.pending)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.result, _this.result) || other.result == _this.result)&&(identical(other.notice, _this.notice) || other.notice == _this.notice));
 }
 
 
 @override
 int get hashCode {
   final _this = this as TrayView;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.summary,_this.requests,_this.pending,_this.busy,_this.result,_this.notice);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.summary,_this.requests,_this.batchSize,_this.pending,_this.busy,_this.result,_this.notice);
 }
 
 @override
 String toString() {
   final _this = this as TrayView;
-  return 'TrayView(items: ${_this.items}, summary: ${_this.summary}, requests: ${_this.requests}, pending: ${_this.pending}, busy: ${_this.busy}, result: ${_this.result}, notice: ${_this.notice})';
+  return 'TrayView(items: ${_this.items}, summary: ${_this.summary}, requests: ${_this.requests}, batchSize: ${_this.batchSize}, pending: ${_this.pending}, busy: ${_this.busy}, result: ${_this.result}, notice: ${_this.notice})';
 }
 
 
@@ -339,7 +339,7 @@ abstract mixin class $TrayViewCopyWith<$Res>  {
   factory $TrayViewCopyWith(TrayView value, $Res Function(TrayView) _then) = _$TrayViewCopyWithImpl;
 @useResult
 $Res call({
- List<ReviewItem> items, TraySummary summary, int requests, bool pending, bool busy, BatchResult? result, ReviewFailure? notice
+ List<ReviewItem> items, TraySummary summary, int requests, int? batchSize, bool pending, bool busy, BatchResult? result, ReviewFailure? notice
 });
 
 
@@ -356,12 +356,13 @@ class _$TrayViewCopyWithImpl<$Res>
 
 /// Create a copy of TrayView
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? summary = null,Object? requests = null,Object? pending = null,Object? busy = null,Object? result = freezed,Object? notice = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? summary = null,Object? requests = null,Object? batchSize = freezed,Object? pending = null,Object? busy = null,Object? result = freezed,Object? notice = freezed,}) {
   return _then(TrayView(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<ReviewItem>,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as TraySummary,requests: null == requests ? _self.requests : requests // ignore: cast_nullable_to_non_nullable
-as int,pending: null == pending ? _self.pending : pending // ignore: cast_nullable_to_non_nullable
+as int,batchSize: freezed == batchSize ? _self.batchSize : batchSize // ignore: cast_nullable_to_non_nullable
+as int?,pending: null == pending ? _self.pending : pending // ignore: cast_nullable_to_non_nullable
 as bool,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
 as bool,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
 as BatchResult?,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
@@ -471,10 +472,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<ReviewItem> items,  TraySummary summary,  int requests,  bool pending,  bool busy,  BatchResult? result,  ReviewFailure? notice)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<ReviewItem> items,  TraySummary summary,  int requests,  int? batchSize,  bool pending,  bool busy,  BatchResult? result,  ReviewFailure? notice)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TrayView() when $default != null:
-return $default(_that.items,_that.summary,_that.requests,_that.pending,_that.busy,_that.result,_that.notice);case _:
+return $default(_that.items,_that.summary,_that.requests,_that.batchSize,_that.pending,_that.busy,_that.result,_that.notice);case _:
   return orElse();
 
 }
@@ -492,10 +493,10 @@ return $default(_that.items,_that.summary,_that.requests,_that.pending,_that.bus
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<ReviewItem> items,  TraySummary summary,  int requests,  bool pending,  bool busy,  BatchResult? result,  ReviewFailure? notice)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<ReviewItem> items,  TraySummary summary,  int requests,  int? batchSize,  bool pending,  bool busy,  BatchResult? result,  ReviewFailure? notice)  $default,) {final _that = this;
 switch (_that) {
 case _TrayView():
-return $default(_that.items,_that.summary,_that.requests,_that.pending,_that.busy,_that.result,_that.notice);case _:
+return $default(_that.items,_that.summary,_that.requests,_that.batchSize,_that.pending,_that.busy,_that.result,_that.notice);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -512,10 +513,10 @@ return $default(_that.items,_that.summary,_that.requests,_that.pending,_that.bus
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<ReviewItem> items,  TraySummary summary,  int requests,  bool pending,  bool busy,  BatchResult? result,  ReviewFailure? notice)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<ReviewItem> items,  TraySummary summary,  int requests,  int? batchSize,  bool pending,  bool busy,  BatchResult? result,  ReviewFailure? notice)?  $default,) {final _that = this;
 switch (_that) {
 case _TrayView() when $default != null:
-return $default(_that.items,_that.summary,_that.requests,_that.pending,_that.busy,_that.result,_that.notice);case _:
+return $default(_that.items,_that.summary,_that.requests,_that.batchSize,_that.pending,_that.busy,_that.result,_that.notice);case _:
   return null;
 
 }
@@ -527,7 +528,7 @@ return $default(_that.items,_that.summary,_that.requests,_that.pending,_that.bus
 
 
 class _TrayView implements TrayView {
-  const _TrayView({required  List<ReviewItem> items, required this.summary, required this.requests, this.pending = false, this.busy = false, this.result, this.notice}): _items = items;
+  const _TrayView({required  List<ReviewItem> items, required this.summary, required this.requests, this.batchSize, this.pending = false, this.busy = false, this.result, this.notice}): _items = items;
   
 
  final  List<ReviewItem> _items;
@@ -539,6 +540,7 @@ class _TrayView implements TrayView {
 
 @override final  TraySummary summary;
 @override final  int requests;
+@override final  int? batchSize;
 @override@JsonKey() final  bool pending;
 @override@JsonKey() final  bool busy;
 @override final  BatchResult? result;
@@ -554,18 +556,18 @@ _$TrayViewCopyWith<_TrayView> get copyWith => __$TrayViewCopyWithImpl<_TrayView>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrayView&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.requests, requests) || other.requests == requests)&&(identical(other.pending, pending) || other.pending == pending)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.result, result) || other.result == result)&&(identical(other.notice, notice) || other.notice == notice));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TrayView&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.requests, requests) || other.requests == requests)&&(identical(other.batchSize, batchSize) || other.batchSize == batchSize)&&(identical(other.pending, pending) || other.pending == pending)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.result, result) || other.result == result)&&(identical(other.notice, notice) || other.notice == notice));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),summary,requests,pending,busy,result,notice);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),summary,requests,batchSize,pending,busy,result,notice);
 }
 
 @override
 String toString() {
-    return 'TrayView(items: $items, summary: $summary, requests: $requests, pending: $pending, busy: $busy, result: $result, notice: $notice)';
+    return 'TrayView(items: $items, summary: $summary, requests: $requests, batchSize: $batchSize, pending: $pending, busy: $busy, result: $result, notice: $notice)';
 }
 
 
@@ -576,7 +578,7 @@ abstract mixin class _$TrayViewCopyWith<$Res> implements $TrayViewCopyWith<$Res>
   factory _$TrayViewCopyWith(_TrayView value, $Res Function(_TrayView) _then) = __$TrayViewCopyWithImpl;
 @override @useResult
 $Res call({
- List<ReviewItem> items, TraySummary summary, int requests, bool pending, bool busy, BatchResult? result, ReviewFailure? notice
+ List<ReviewItem> items, TraySummary summary, int requests, int? batchSize, bool pending, bool busy, BatchResult? result, ReviewFailure? notice
 });
 
 
@@ -593,12 +595,13 @@ class __$TrayViewCopyWithImpl<$Res>
 
 /// Create a copy of TrayView
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? summary = null,Object? requests = null,Object? pending = null,Object? busy = null,Object? result = freezed,Object? notice = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? summary = null,Object? requests = null,Object? batchSize = freezed,Object? pending = null,Object? busy = null,Object? result = freezed,Object? notice = freezed,}) {
   return _then(_TrayView(
 items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<ReviewItem>,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as TraySummary,requests: null == requests ? _self.requests : requests // ignore: cast_nullable_to_non_nullable
-as int,pending: null == pending ? _self.pending : pending // ignore: cast_nullable_to_non_nullable
+as int,batchSize: freezed == batchSize ? _self.batchSize : batchSize // ignore: cast_nullable_to_non_nullable
+as int?,pending: null == pending ? _self.pending : pending // ignore: cast_nullable_to_non_nullable
 as bool,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
 as bool,result: freezed == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
 as BatchResult?,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable

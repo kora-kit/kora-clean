@@ -96,6 +96,168 @@ final class MediaRemoverProvider
 
 String _$mediaRemoverHash() => r'5c7110df9984884d236d554ba9e120f98aac0f72';
 
+@ProviderFor(albumSource)
+final albumSourceProvider = AlbumSourceProvider._();
+
+final class AlbumSourceProvider
+    extends $FunctionalProvider<AlbumSource, AlbumSource, AlbumSource>
+    with $Provider<AlbumSource> {
+  AlbumSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'albumSourceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$albumSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<AlbumSource> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AlbumSource create(Ref ref) {
+    return albumSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AlbumSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AlbumSource>(value),
+    );
+  }
+}
+
+String _$albumSourceHash() => r'05c6b0a776a8dc8b3883e18c5cc263ada3310a85';
+
+@ProviderFor(albums)
+final albumsProvider = AlbumsProvider._();
+
+final class AlbumsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<AlbumSummary>>,
+          List<AlbumSummary>,
+          FutureOr<List<AlbumSummary>>
+        >
+    with
+        $FutureModifier<List<AlbumSummary>>,
+        $FutureProvider<List<AlbumSummary>> {
+  AlbumsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'albumsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$albumsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<AlbumSummary>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<AlbumSummary>> create(Ref ref) {
+    return albums(ref);
+  }
+}
+
+String _$albumsHash() => r'2a57bf28382872571c8141ab7c271922609a74ce';
+
+@ProviderFor(monthCounts)
+final monthCountsProvider = MonthCountsFamily._();
+
+final class MonthCountsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Result<List<MonthCount>, ReviewFailure>>,
+          Result<List<MonthCount>, ReviewFailure>,
+          FutureOr<Result<List<MonthCount>, ReviewFailure>>
+        >
+    with
+        $FutureModifier<Result<List<MonthCount>, ReviewFailure>>,
+        $FutureProvider<Result<List<MonthCount>, ReviewFailure>> {
+  MonthCountsProvider._({
+    required MonthCountsFamily super.from,
+    required MediaFilter super.argument,
+  }) : super(
+         retry: null,
+         name: r'monthCountsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$monthCountsHash();
+
+  @override
+  String toString() {
+    return r'monthCountsProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<Result<List<MonthCount>, ReviewFailure>>
+  $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Result<List<MonthCount>, ReviewFailure>> create(Ref ref) {
+    final argument = this.argument as MediaFilter;
+    return monthCounts(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is MonthCountsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$monthCountsHash() => r'0a15f897c75a3ab2d567422324f342489012097d';
+
+final class MonthCountsFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<Result<List<MonthCount>, ReviewFailure>>,
+          MediaFilter
+        > {
+  MonthCountsFamily._()
+    : super(
+        retry: null,
+        name: r'monthCountsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  MonthCountsProvider call(MediaFilter filter) =>
+      MonthCountsProvider._(argument: filter, from: this);
+
+  @override
+  String toString() => r'monthCountsProvider';
+}
+
 @ProviderFor(thumbnailSource)
 final thumbnailSourceProvider = ThumbnailSourceProvider._();
 

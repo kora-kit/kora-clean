@@ -24,6 +24,7 @@ class CleanAssetMetadata {
   final bool onDevice;
   final bool screenCapture;
   final String? burstKey;
+  final bool favourite;
 
   const CleanAssetMetadata({
     required this.platformId,
@@ -38,6 +39,7 @@ class CleanAssetMetadata {
     required this.onDevice,
     required this.screenCapture,
     this.burstKey,
+    required this.favourite,
   });
 
   @override
@@ -53,7 +55,8 @@ class CleanAssetMetadata {
       byteSize.hashCode ^
       onDevice.hashCode ^
       screenCapture.hashCode ^
-      burstKey.hashCode;
+      burstKey.hashCode ^
+      favourite.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -71,7 +74,8 @@ class CleanAssetMetadata {
           byteSize == other.byteSize &&
           onDevice == other.onDevice &&
           screenCapture == other.screenCapture &&
-          burstKey == other.burstKey;
+          burstKey == other.burstKey &&
+          favourite == other.favourite;
 }
 
 enum CleanCompoundKind { single, livePair, burst, rawPair, motionPhoto }

@@ -141,4 +141,50 @@ void main() {
       );
     },
   );
+
+  test('a bulk action is undone in one step through the engine', () async {
+    final snapshot = _ok(
+      await repository.start(
+        const ReviewTarget(
+          queue: ReviewQueue.newest(),
+          filter: MediaFilter.all,
+        ),
+      ),
+    );
+    final ids = _ok(await repository.queueItems(snapshot.sessionId))
+        .map((item) => item.assetId)
+        .toList();
+    final bulk = _ok(
+      await repository.recordMany(snapshot.sessionId, ids, Decision.remove),
+    );
+    expect(bulk.snapshot.tray.count, ids.length);
+    final undone = _ok(await repository.undo(snapshot.sessionId));
+    expect(undone.reversed, ids.length);
+    expect(undone.snapshot.tray.count, 0);
+  });
+
+  test('a protected item leaves the tray through the engine', () async {
+    final snapshot = _ok(
+      await repository.start(
+        const ReviewTarget(
+          queue: ReviewQueue.newest(),
+          filter: MediaFilter.all,
+        ),
+      ),
+    );
+    final item = snapshot.next.first;
+    _ok(
+      await repository.record(
+        snapshot.sessionId,
+        item.assetId,
+        Decision.remove,
+      ),
+    );
+    final outcome = _ok(
+      await repository.setProtected([item.assetId], protected: true),
+    );
+    expect(outcome.leftTray, 1);
+    final tray = _ok(await repository.trayItems(snapshot.sessionId));
+    expect(tray, isEmpty);
+  });
 }

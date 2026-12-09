@@ -12,6 +12,8 @@ abstract class PreparedBatch with _$PreparedBatch {
     required int knownBytes,
     required int unknownSizeCount,
     required int requests,
+    @Default(0) int leftCount,
+    @Default(0) int leftKnownBytes,
   }) = _PreparedBatch;
 }
 

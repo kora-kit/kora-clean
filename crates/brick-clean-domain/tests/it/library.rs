@@ -21,6 +21,7 @@ fn photo(id: &str) -> CleanAssetMetadata {
         on_device: true,
         screen_capture: false,
         burst_key: None,
+        favourite: false,
     }
 }
 

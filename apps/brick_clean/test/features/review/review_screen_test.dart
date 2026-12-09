@@ -25,8 +25,10 @@ const _target = ReviewTarget(
 
 class _NeverStarts extends MemoryReviewRepository {
   @override
-  ReviewResult<ReviewSnapshot> start(ReviewTarget target) =>
-      Completer<Never>().future;
+  ReviewResult<ReviewSnapshot> start(
+    ReviewTarget target, {
+    List<String> albumMembers = const [],
+  }) => Completer<Never>().future;
 }
 
 Future<void> _pump(

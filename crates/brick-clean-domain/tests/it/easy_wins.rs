@@ -39,6 +39,7 @@ fn file(id: &str, minute: i64, parts: Vec<Vec<u8>>) -> File {
             on_device: true,
             screen_capture: false,
             burst_key: None,
+            favourite: false,
         },
         parts,
     }
@@ -222,7 +223,9 @@ fn the_earliest_copy_is_suggested_keep_and_every_other_copy_remove() {
 #[test]
 fn a_group_keeps_one_member_even_when_every_member_was_already_marked_remove() {
     let (_dir, engine, _) = scanned(&mixed_library());
-    let session = engine.start_session(CleanQueue::Oldest, CleanMediaFilter::All).unwrap();
+    let session = engine
+        .start_session(CleanQueue::Oldest, CleanMediaFilter::All, Vec::new())
+        .unwrap();
     for item in groups(&engine).unwrap().groups.iter().flat_map(|g| g.members.clone()) {
         engine
             .record_decision(session.session_id.clone(), item.item.asset_id, CleanDecision::Remove)
@@ -248,7 +251,9 @@ fn a_member_already_kept_stays_the_keeper_of_its_group() {
         .flat_map(|g| g.members)
         .find(|m| m.item.platform_id == "a2")
         .unwrap();
-    let session = engine.start_session(CleanQueue::Newest, CleanMediaFilter::All).unwrap();
+    let session = engine
+        .start_session(CleanQueue::Newest, CleanMediaFilter::All, Vec::new())
+        .unwrap();
     engine
         .record_decision(session.session_id, later.item.asset_id, CleanDecision::Keep)
         .unwrap();
@@ -526,7 +531,7 @@ fn a_large_library_scan_never_hands_out_more_than_the_bound_at_once() {
 }
 
 fn queue_ids(engine: &CleanEngine, queue: CleanQueue) -> Vec<String> {
-    let mut snapshot = engine.start_session(queue, CleanMediaFilter::All).unwrap();
+    let mut snapshot = engine.start_session(queue, CleanMediaFilter::All, Vec::new()).unwrap();
     let mut seen = Vec::new();
     while let Some(next) = snapshot.next.first().cloned() {
         seen.push(next.platform_id);
@@ -597,4 +602,52 @@ fn work_handed_out_and_not_yet_answered_counts_against_the_bound() {
     let third = engine.next_scan_work(scan, 100).unwrap();
     assert_eq!((first.work.len(), second.work.len(), third.work.len()), (5, 3, 0));
     assert!(!third.finished);
+}
+
+#[test]
+fn protected_copies_join_no_group_and_favourite_copies_are_always_suggested_keep() {
+    let files = mixed_library();
+    let (_dir, engine, _) = scanned(&files);
+    let ids: HashMap<String, String> = groups(&engine)
+        .unwrap()
+        .groups
+        .into_iter()
+        .flat_map(|g| g.members)
+        .map(|m| (m.item.platform_id, m.item.asset_id))
+        .collect();
+    let all: Vec<String> = ids.values().cloned().collect();
+    let mut seed = 11_u64;
+    let mut next = |bound: u64| {
+        seed = seed
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
+        (seed >> 33) % bound
+    };
+    let mut shown = 0;
+    for generation in 2..30 {
+        let favourites: BTreeSet<String> = ids.keys().filter(|_| next(3) == 0).cloned().collect();
+        let protected: BTreeSet<String> = ids.keys().filter(|_| next(4) == 0).cloned().collect();
+        let mut synced = files.clone();
+        for f in &mut synced {
+            f.meta.favourite = favourites.contains(&f.meta.platform_id);
+        }
+        sync(&engine, generation, &synced);
+        engine.set_protected(all.clone(), false).unwrap();
+        engine
+            .set_protected(protected.iter().map(|p| ids[p].clone()).collect(), true)
+            .unwrap();
+        for group in groups(&engine).unwrap().groups {
+            shown += 1;
+            assert!(group.members.len() > 1);
+            assert!(!group.members.iter().all(|m| favourites.contains(&m.item.platform_id)));
+            assert!(group.members.iter().any(|m| m.suggested == CleanDecision::Keep));
+            for member in &group.members {
+                assert!(!protected.contains(&member.item.platform_id));
+                if favourites.contains(&member.item.platform_id) {
+                    assert_eq!(member.suggested, CleanDecision::Keep);
+                }
+            }
+        }
+    }
+    assert!(shown > 10);
 }

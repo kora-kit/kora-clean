@@ -528,31 +528,154 @@ class AppLocalizationsEn extends AppLocalizations {
   String get easyWinsFailureNeedsKeeper => 'Keep at least one copy';
 
   @override
-  String get unlockHeadline => 'Suggestions are part of the lifetime unlock';
+  String get queueThisDay => 'On this day';
 
   @override
-  String get unlockBenefitLists =>
-      'Identical copies, screen captures and large videos';
+  String get queueAlbum => 'Album';
 
   @override
-  String get unlockBenefitOnce => 'One purchase that keeps working offline';
+  String get queueSetAside => 'Set aside';
 
   @override
-  String get unlockBuy => 'Unlock';
+  String get queueAlbumsEntry => 'Albums';
 
   @override
-  String get unlockRestore => 'Restore purchase';
+  String get monthsTitle => 'By month';
 
   @override
-  String get unlockFailedCancelled => 'The purchase was cancelled';
+  String monthLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count left to review',
+      one: '1 left to review',
+      zero: 'All reviewed',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get unlockFailedStore => 'The store is not available right now';
+  String get albumsTitle => 'Albums';
 
   @override
-  String get unlockFailedNotFound =>
-      'The unlock is not available in this build';
+  String get albumsEmptyTitle => 'No albums';
 
   @override
-  String get unlockFailedUnknown => 'The purchase did not complete';
+  String get albumsEmptyMessage =>
+      'Albums you make in your photo library show up here.';
+
+  @override
+  String get albumsFailure => 'The albums could not be read.';
+
+  @override
+  String albumCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewFailureAlbumGone =>
+      'This album no longer exists, so its review was closed.';
+
+  @override
+  String get reviewFailureTooManyItems =>
+      'Select at most 1,000 items at a time.';
+
+  @override
+  String reviewFailureItemsLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count selected items are waiting for removal, so nothing was changed.',
+      one: '1 selected item is waiting for removal, so nothing was changed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewShowGrid => 'Grid';
+
+  @override
+  String get reviewShowDeck => 'One by one';
+
+  @override
+  String get gridSelectAll => 'Select all';
+
+  @override
+  String get gridClearSelection => 'Clear selection';
+
+  @override
+  String gridSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+      zero: 'Nothing selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gridItemLabel(String kind, String date) {
+    return '$kind, $date';
+  }
+
+  @override
+  String get gridProtect => 'Protect';
+
+  @override
+  String gridDropped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are no longer in the library and were left out.',
+      one: '1 item is no longer in the library and was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String protectLeftTray(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count protected items left the tray.',
+      one: '1 protected item left the tray.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewFavourite => 'Favourite';
+
+  @override
+  String get trayBatchSizeTitle => 'How many to remove now';
+
+  @override
+  String get trayBatchAll => 'All';
+
+  @override
+  String trayBatchSizeOption(int count) {
+    return '$count';
+  }
+
+  @override
+  String trayBatchLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items stay in the tray',
+      one: '1 item stays in the tray',
+      zero: 'Nothing stays in the tray',
+    );
+    return '$_temp0';
+  }
 }

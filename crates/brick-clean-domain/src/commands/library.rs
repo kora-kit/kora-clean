@@ -95,6 +95,7 @@ pub struct AssetMetadata {
     pub on_device: bool,
     pub screen_capture: bool,
     pub burst_key: Option<String>,
+    pub favourite: bool,
 }
 
 pub struct SyncLibraryPage {
@@ -159,6 +160,7 @@ struct Row {
     on_device: bool,
     screen_capture: bool,
     burst_key: Option<String>,
+    favourite: bool,
 }
 
 fn invalid(reason: &str) -> LibraryRefusal {
@@ -220,6 +222,7 @@ fn to_row(item: &AssetMetadata) -> Result<Row, LibraryRefusal> {
         on_device: item.on_device,
         screen_capture: item.screen_capture,
         burst_key: item.burst_key.clone(),
+        favourite: item.favourite,
     })
 }
 
@@ -245,7 +248,16 @@ fn sync_page(store: &SharedStore, page: SyncLibraryPage) -> Result<Result<SyncCo
             }
             let mut counts = SyncCounts::default();
             for row in &rows {
-                match apply_row(tx, row, page.generation)? {
+                let applied = apply_row(tx, row, page.generation)?;
+                let favourite_moved = tx.execute(
+                    "UPDATE clean_assets SET favourite = ?2 WHERE platform_id = ?1 AND favourite <> ?2;",
+                    params![row.platform_id, row.favourite],
+                )? > 0;
+                let applied = match applied {
+                    Applied::Same if favourite_moved => Applied::Changed,
+                    other => other,
+                };
+                match applied {
                     Applied::Added => counts.added += 1,
                     Applied::Changed => counts.changed += 1,
                     Applied::Same => {}

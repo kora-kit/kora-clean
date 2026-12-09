@@ -5,7 +5,7 @@ use brick_clean_domain::api::library::{
     CleanAccessLevel, CleanAssetMetadata, CleanCompoundKind, CleanMediaKind, CleanSyncPage,
 };
 use brick_clean_domain::api::review::{
-    CleanBatchOutcome, CleanDecision, CleanMediaFilter, CleanQueue, CleanSessionSnapshot,
+    CleanAlbumUpdate, CleanBatchOutcome, CleanDecision, CleanMediaFilter, CleanQueue, CleanSessionSnapshot,
 };
 
 use crate::open;
@@ -30,6 +30,7 @@ fn item(index: usize, size: Option<i64>) -> CleanAssetMetadata {
         on_device: true,
         screen_capture: false,
         burst_key: None,
+        favourite: false,
     }
 }
 
@@ -60,7 +61,7 @@ fn engine_with(dir: &tempfile::TempDir, items: usize) -> CleanEngine {
 
 fn start(engine: &CleanEngine, queue: CleanQueue) -> Result<CleanSessionSnapshot, String> {
     engine
-        .start_session(queue, CleanMediaFilter::All)
+        .start_session(queue, CleanMediaFilter::All, Vec::new())
         .map_err(|failure| failure.code)
 }
 
@@ -183,7 +184,7 @@ fn prepared_batches_hold_only_items_whose_current_decision_is_remove() {
             .filter(|(_, value)| matches!(value, CleanDecision::Remove))
             .map(|(asset, _)| platform[*asset].clone())
             .collect();
-        match engine.prepare_batch(session.clone(), None) {
+        match engine.prepare_batch(session.clone(), None, None) {
             Ok(batch) => assert_eq!(batch.platform_ids.into_iter().collect::<BTreeSet<_>>(), expected),
             Err(failure) => {
                 assert_eq!(failure.code, "clean.batch.empty_tray");
@@ -262,13 +263,15 @@ fn cancelled_and_failed_settles_change_no_decision_and_no_statistic() {
     let snapshot = tray_of(&engine, 4);
     let before = (view(&engine, &snapshot), stats(&engine));
     for failed in [false, true] {
-        let batch = engine.prepare_batch(snapshot.session_id.clone(), None).unwrap();
+        let batch = engine.prepare_batch(snapshot.session_id.clone(), None, None).unwrap();
         let result = engine.settle_batch(batch.batch_id, vec![], failed).unwrap();
         assert!(matches!(
             (result.outcome, failed),
             (CleanBatchOutcome::Cancelled, false) | (CleanBatchOutcome::Failed, true)
         ));
-        let after = engine.resume_session(snapshot.session_id.clone()).unwrap();
+        let after = engine
+            .resume_session(snapshot.session_id.clone(), CleanAlbumUpdate::Unchanged)
+            .unwrap();
         assert_eq!((view(&engine, &after), stats(&engine)), before);
     }
 }
@@ -279,7 +282,7 @@ fn space_freed_is_the_sum_of_known_sizes_of_items_reported_gone() {
         let dir = tempfile::tempdir().unwrap();
         let engine = engine_with(&dir, 10);
         let snapshot = tray_of(&engine, 5);
-        let batch = engine.prepare_batch(snapshot.session_id.clone(), None).unwrap();
+        let batch = engine.prepare_batch(snapshot.session_id.clone(), None, None).unwrap();
         let gone: Vec<String> = batch.platform_ids.iter().take(gone_count).cloned().collect();
         let sizes: Vec<Option<i64>> = gone
             .iter()
@@ -304,7 +307,7 @@ fn items_left_present_return_to_the_tray_unlocked() {
     let dir = tempfile::tempdir().unwrap();
     let engine = engine_with(&dir, 8);
     let snapshot = tray_of(&engine, 4);
-    let batch = engine.prepare_batch(snapshot.session_id.clone(), None).unwrap();
+    let batch = engine.prepare_batch(snapshot.session_id.clone(), None, None).unwrap();
     let locked = engine.tray_items(snapshot.session_id.clone()).unwrap()[0].clone();
     let refused = decide(&engine, &snapshot.session_id, &locked.asset_id, CleanDecision::Keep);
     assert_eq!(refused.err().as_deref(), Some("clean.decision.item_locked"));
@@ -323,9 +326,11 @@ fn undo_cannot_cross_a_batch_that_removed_items() {
     let dir = tempfile::tempdir().unwrap();
     let engine = engine_with(&dir, 6);
     let snapshot = tray_of(&engine, 2);
-    let batch = engine.prepare_batch(snapshot.session_id.clone(), None).unwrap();
+    let batch = engine.prepare_batch(snapshot.session_id.clone(), None, None).unwrap();
     engine.settle_batch(batch.batch_id, batch.platform_ids, false).unwrap();
-    let resumed = engine.resume_session(snapshot.session_id.clone()).unwrap();
+    let resumed = engine
+        .resume_session(snapshot.session_id.clone(), CleanAlbumUpdate::Unchanged)
+        .unwrap();
     assert!(!resumed.can_undo);
     let undo = engine.undo_decision(snapshot.session_id.clone()).map_err(|f| f.code);
     assert_eq!(undo.err().as_deref(), Some("clean.decision.nothing_to_undo"));
@@ -338,7 +343,7 @@ fn an_interrupted_commit_settles_after_restart_like_an_uninterrupted_one() {
         let dir = tempfile::tempdir().unwrap();
         let mut engine = engine_with(&dir, 9);
         let snapshot = tray_of(&engine, 4);
-        let batch = engine.prepare_batch(snapshot.session_id.clone(), None).unwrap();
+        let batch = engine.prepare_batch(snapshot.session_id.clone(), None, None).unwrap();
         if restart {
             drop(engine);
             engine = open(&dir, 7).unwrap();
@@ -359,10 +364,12 @@ fn a_batch_over_the_request_limit_needs_several_requests_and_settles_once() {
     let dir = tempfile::tempdir().unwrap();
     let engine = engine_with(&dir, 9);
     let snapshot = tray_of(&engine, 7);
-    let batch = engine.prepare_batch(snapshot.session_id.clone(), Some(3)).unwrap();
+    let batch = engine
+        .prepare_batch(snapshot.session_id.clone(), Some(3), None)
+        .unwrap();
     assert_eq!((batch.count, batch.requests), (7, 3));
     let again = engine
-        .prepare_batch(snapshot.session_id.clone(), Some(3))
+        .prepare_batch(snapshot.session_id.clone(), Some(3), None)
         .map_err(|f| f.code);
     assert_eq!(again.err().as_deref(), Some("clean.batch.already_pending"));
     let result = engine
@@ -386,7 +393,9 @@ fn a_kept_item_stays_out_of_every_other_open_session() {
     assert_eq!(oldest.remaining, 2);
     assert!(oldest.next.iter().all(|item| item.asset_id != kept));
     engine.close_session(newest.session_id).unwrap();
-    let reopened = engine.resume_session(oldest.session_id).unwrap();
+    let reopened = engine
+        .resume_session(oldest.session_id, CleanAlbumUpdate::Unchanged)
+        .unwrap();
     assert_eq!(reopened.remaining, 3);
 }
 
@@ -465,9 +474,11 @@ fn a_tray_item_that_vanishes_leaves_the_tray_with_a_notice_and_no_error() {
     let gone = tray(&engine, &snapshot.session_id).into_iter().next().unwrap();
     let remaining: Vec<_> = library(6).into_iter().filter(|item| item.platform_id != gone).collect();
     sync(&engine, 2, remaining);
-    let after = engine.resume_session(snapshot.session_id.clone()).unwrap();
+    let after = engine
+        .resume_session(snapshot.session_id.clone(), CleanAlbumUpdate::Unchanged)
+        .unwrap();
     assert_eq!((after.tray.count, after.tray.unavailable_count), (2, 1));
-    let batch = engine.prepare_batch(snapshot.session_id, None).unwrap();
+    let batch = engine.prepare_batch(snapshot.session_id, None, None).unwrap();
     assert!(!batch.platform_ids.contains(&gone));
 }
 
@@ -476,7 +487,7 @@ fn a_closed_session_refuses_decisions_and_a_pending_batch_blocks_closing() {
     let dir = tempfile::tempdir().unwrap();
     let engine = engine_with(&dir, 4);
     let snapshot = tray_of(&engine, 1);
-    let batch = engine.prepare_batch(snapshot.session_id.clone(), None).unwrap();
+    let batch = engine.prepare_batch(snapshot.session_id.clone(), None, None).unwrap();
     let blocked = engine.close_session(snapshot.session_id.clone()).map_err(|f| f.code);
     assert_eq!(blocked.err().as_deref(), Some("clean.session.batch_pending"));
     engine.settle_batch(batch.batch_id, vec![], false).unwrap();
