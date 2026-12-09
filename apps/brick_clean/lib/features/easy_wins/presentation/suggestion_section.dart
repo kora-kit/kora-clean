@@ -24,35 +24,78 @@ class SuggestionSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(easyWinsControllerProvider);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        BrickListItem(
-          icon: icon,
-          title: l10n.suggestionTitle(kind),
-          subtitle: l10n.suggestionExplain(kind),
+    final spacing = context.brick.spacing;
+    return Padding(
+      padding: EdgeInsets.only(bottom: spacing.sm),
+      child: BrickCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _SectionTitle(kind: kind, icon: icon),
+            SizedBox(height: spacing.md),
+            switch (state) {
+              AsyncData(value: Ok(:final value)) => _SectionBody(
+                kind: kind,
+                view: value,
+              ),
+              AsyncData(value: Err(:final failure)) => BrickStatusBanner(
+                message: l10n.easyWinsFailure(failure),
+                tone: BrickTone.danger,
+                icon: Icons.error_outline,
+                action: BrickButton(
+                  label: l10n.reviewRetry,
+                  variant: BrickButtonVariant.quiet,
+                  onPressed: () => ref.invalidate(easyWinsControllerProvider),
+                ),
+              ),
+              AsyncError() => BrickStatusBanner(
+                message: l10n.reviewFailureUnexpected('app'),
+                tone: BrickTone.danger,
+              ),
+              AsyncLoading() => BrickProgress(
+                label: l10n.suggestionScanning(kind),
+              ),
+            },
+          ],
         ),
-        switch (state) {
-          AsyncData(value: Ok(:final value)) => _SectionBody(
-            kind: kind,
-            view: value,
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const new({required this.kind, required this.icon});
+
+  final SuggestionKind kind;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = context.brick;
+    return Row(
+      children: [
+        BrickIconTile(icon: icon, hue: BrickHue.cobalt),
+        SizedBox(width: tokens.spacing.sm + tokens.spacing.xs),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.suggestionTitle(kind),
+                style: tokens.typography.heading.copyWith(
+                  color: tokens.colors.onSurface,
+                ),
+              ),
+              Text(
+                l10n.suggestionExplain(kind),
+                style: tokens.typography.caption.copyWith(
+                  color: tokens.colors.muted,
+                ),
+              ),
+            ],
           ),
-          AsyncData(value: Err(:final failure)) => BrickStatusBanner(
-            message: l10n.easyWinsFailure(failure),
-            tone: BrickTone.danger,
-            icon: Icons.error_outline,
-            action: BrickButton(
-              label: l10n.reviewRetry,
-              variant: BrickButtonVariant.quiet,
-              onPressed: () => ref.invalidate(easyWinsControllerProvider),
-            ),
-          ),
-          AsyncError() => BrickStatusBanner(
-            message: l10n.reviewFailureUnexpected('app'),
-            tone: BrickTone.danger,
-          ),
-          AsyncLoading() => BrickProgress(label: l10n.suggestionScanning(kind)),
-        },
+        ),
       ],
     );
   }

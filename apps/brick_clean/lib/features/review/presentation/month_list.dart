@@ -25,15 +25,15 @@ class MonthList extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BrickListItem(title: l10n.monthsTitle),
-        for (final month in months)
-          BrickListItem(
-            icon: Icons.calendar_month_outlined,
+        BrickSectionHeader(title: l10n.monthsTitle),
+        for (final month in months) ...[
+          BrickCardItem(
+            icon: Icons.calendar_month_rounded,
+            hue: BrickHue.violet,
             title: l10n.queueTitle(
               ReviewQueue.month(year: month.year, month: month.month),
             ),
             subtitle: l10n.monthLeft(month.left),
-            trailing: const Icon(Icons.chevron_right),
             onTap: month.left == 0
                 ? null
                 : () => context.push(
@@ -48,6 +48,8 @@ class MonthList extends ConsumerWidget {
                     ),
                   ),
           ),
+          SizedBox(height: context.brick.spacing.sm),
+        ],
       ],
     );
   }

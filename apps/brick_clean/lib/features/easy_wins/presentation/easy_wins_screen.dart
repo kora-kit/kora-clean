@@ -16,6 +16,8 @@ class EasyWinsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return BrickScaffold(
       title: l10n.easyWinsTitle,
+      largeTitle: true,
+      subtitle: l10n.homeQuickWinsDetail,
       body: const _EasyWinsLists(),
     );
   }
@@ -27,16 +29,20 @@ class _EasyWinsLists extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final spacing = context.brick.spacing;
     return ListView(
+      padding: EdgeInsets.symmetric(vertical: spacing.sm),
       children: [
         _QueueEntry(
           queue: const ReviewQueue.screenCaptures(),
-          icon: Icons.screenshot_outlined,
+          icon: Icons.screenshot_rounded,
+          hue: BrickHue.amber,
           detail: l10n.easyWinsScreenCapturesDetail,
         ),
         _QueueEntry(
           queue: const ReviewQueue.largeVideos(),
-          icon: Icons.video_file_outlined,
+          icon: Icons.video_file_rounded,
+          hue: BrickHue.rose,
           detail: l10n.easyWinsLargeVideosDetail,
         ),
         const SuggestionSection(
@@ -65,22 +71,33 @@ class _EasyWinsLists extends StatelessWidget {
 }
 
 class _QueueEntry extends StatelessWidget {
-  const new({required this.queue, required this.icon, required this.detail});
+  const new({
+    required this.queue,
+    required this.icon,
+    required this.hue,
+    required this.detail,
+  });
 
   final ReviewQueue queue;
   final IconData icon;
+  final BrickHue hue;
   final String detail;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return BrickListItem(
-      icon: icon,
-      title: l10n.queueTitle(queue),
-      subtitle: detail,
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push(
-        ReviewRoute.encode(ReviewTarget(queue: queue, filter: MediaFilter.all)),
+    return Padding(
+      padding: EdgeInsets.only(bottom: context.brick.spacing.sm),
+      child: BrickCardItem(
+        icon: icon,
+        hue: hue,
+        title: l10n.queueTitle(queue),
+        subtitle: detail,
+        onTap: () => context.push(
+          ReviewRoute.encode(
+            ReviewTarget(queue: queue, filter: MediaFilter.all),
+          ),
+        ),
       ),
     );
   }

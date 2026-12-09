@@ -95,13 +95,13 @@ class _MemberRow extends StatelessWidget {
     return Semantics(
       hint: l10n.identicalMemberHint,
       child: BrickListItem(
-        icon: keep ? Icons.check_circle_outline : Icons.delete_outline,
+        icon: keep ? Icons.check_circle_rounded : Icons.delete_rounded,
         title: l10n.reviewCardLabel(l10n.kindTitle(item.kind), date),
         subtitle: l10n.itemSize(item.byteSize),
-        trailing: Wrap(
+        hue: keep ? BrickHue.lagoon : BrickHue.rose,
+        below: Wrap(
           spacing: context.brick.spacing.xs,
           runSpacing: context.brick.spacing.xs,
-          alignment: WrapAlignment.end,
           children: [
             if (bestShot)
               BrickBadge(label: l10n.bestShotLabel, icon: Icons.star_outline),

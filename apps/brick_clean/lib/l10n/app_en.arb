@@ -632,5 +632,12 @@
   "burstNoFrames": "This burst has no other frames on this device.",
   "burstUnavailable": "The frames of this burst could not be read.",
   "burstDecidedRemove": "This whole burst is already marked remove, which removes every frame.",
-  "burstSaved": "Your choice is saved."
+  "burstSaved": "Your choice is saved.",
+  "homeHeroLabel": "Space you've cleared",
+  "homeHeroStart": "Start reviewing",
+  "homeHeroEmpty": "Swipe through your library to clear space",
+  "homeToolsTitle": "Tools",
+  "homeQuickWinsDetail": "Duplicates, screenshots, big videos",
+  "homeInsightsDetail": "Streaks, sessions and export",
+  "homeReviewDetail": "Pick where to start"
 }

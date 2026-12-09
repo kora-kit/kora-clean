@@ -58,8 +58,7 @@ Future<void> _pump(
   if (settle) await tester.pumpAndSettle();
 }
 
-Finder _button(String label) =>
-    find.widgetWithText(BrickButton, label).hitTestable();
+Finder _button(String label) => find.text(label).hitTestable();
 
 void main() {
   testWidgets('while the session starts a progress indicator is shown', (

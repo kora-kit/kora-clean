@@ -24,6 +24,7 @@ class LibraryScreen extends ConsumerWidget {
     return _ResumeListener(
       child: BrickScaffold(
         title: l10n.homeTitle,
+        largeTitle: true,
         banner: switch (view) {
           LibraryView(pendingCommits: > 0) => BrickStatusBanner(
             message: l10n.pendingCommitMessage,

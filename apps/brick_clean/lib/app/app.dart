@@ -13,8 +13,8 @@ class BrickCleanApp extends ConsumerWidget {
     ref.watch(homeWidgetLifecycleProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      theme: BrickTheme.light(),
-      darkTheme: BrickTheme.dark(),
+      theme: BrickTheme.light(accent: BrickAccent.lagoon),
+      darkTheme: BrickTheme.dark(accent: BrickAccent.lagoon),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(appRouterProvider),

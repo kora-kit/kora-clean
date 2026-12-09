@@ -12,44 +12,84 @@ class StatsTotals extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final spacing = context.brick.spacing;
+    final cleared = stats.freedBytes + stats.convertedBytes;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BrickListItem(
-          icon: Icons.local_fire_department_outlined,
+        SizedBox(height: spacing.sm),
+        BrickHero(
+          label: l10n.homeHeroLabel,
+          figure: l10n.bytes(cleared),
+          detail: l10n.statsReviewed(stats.reviewed),
+        ),
+        SizedBox(height: spacing.md),
+        _StatCard(
+          icon: Icons.local_fire_department_rounded,
+          hue: BrickHue.ember,
           title: l10n.statsCurrentStreak(stats.currentStreak),
           subtitle: l10n.statsLongestStreak(stats.longestStreak),
         ),
-        BrickListItem(
-          icon: Icons.fact_check_outlined,
+        _StatCard(
+          icon: Icons.fact_check_rounded,
+          hue: BrickHue.accent,
           title: l10n.statsReviewed(stats.reviewed),
           subtitle: l10n.statsKeptSkipped(stats.kept, stats.skipped),
         ),
-        BrickListItem(
-          icon: Icons.delete_outline,
+        _StatCard(
+          icon: Icons.delete_rounded,
+          hue: BrickHue.rose,
           title: l10n.statsRemoved(stats.removed),
           subtitle: stats.removedUnknownSize == 0
               ? null
               : l10n.statsUnknownSize(stats.removedUnknownSize),
         ),
-        BrickListItem(
-          icon: Icons.sd_storage_outlined,
+        _StatCard(
+          icon: Icons.sd_storage_rounded,
+          hue: BrickHue.cobalt,
           title: l10n.statsFreed(l10n.bytes(stats.freedBytes)),
           subtitle: l10n.statsFreedDetail,
         ),
         if (stats.convertedBytes > 0) ...[
-          BrickListItem(
-            icon: Icons.compress_outlined,
+          _StatCard(
+            icon: Icons.compress_rounded,
+            hue: BrickHue.violet,
             title: l10n.statsConverted(l10n.bytes(stats.convertedBytes)),
           ),
-          BrickListItem(
-            icon: Icons.summarize_outlined,
-            title: l10n.statsTotal(
-              l10n.bytes(stats.freedBytes + stats.convertedBytes),
-            ),
+          _StatCard(
+            icon: Icons.summarize_rounded,
+            hue: BrickHue.slate,
+            title: l10n.statsTotal(l10n.bytes(cleared)),
           ),
         ],
       ],
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  const new({
+    required this.icon,
+    required this.hue,
+    required this.title,
+    this.subtitle,
+  });
+
+  final IconData icon;
+  final BrickHue hue;
+  final String title;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: context.brick.spacing.sm),
+      child: BrickCardItem(
+        icon: icon,
+        hue: hue,
+        title: title,
+        subtitle: subtitle,
+      ),
     );
   }
 }
@@ -66,12 +106,13 @@ class StatsSessions extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BrickListItem(title: l10n.statsSessionsTitle),
+        BrickSectionHeader(title: l10n.statsSessionsTitle),
         for (final (index, session) in sessions.indexed)
-          BrickListItem(
+          _StatCard(
+            hue: session.open ? BrickHue.accent : BrickHue.slate,
             icon: session.open
-                ? Icons.play_circle_outline
-                : Icons.check_circle_outline,
+                ? Icons.play_circle_rounded
+                : Icons.check_circle_rounded,
             title: l10n.statsSession(index + 1),
             subtitle: l10n.statsSessionDetail(
               session.reviewed,

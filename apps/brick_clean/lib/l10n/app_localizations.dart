@@ -1467,6 +1467,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your choice is saved.'**
   String get burstSaved;
+
+  /// No description provided for @homeHeroLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Space you\'ve cleared'**
+  String get homeHeroLabel;
+
+  /// No description provided for @homeHeroStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start reviewing'**
+  String get homeHeroStart;
+
+  /// No description provided for @homeHeroEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe through your library to clear space'**
+  String get homeHeroEmpty;
+
+  /// No description provided for @homeToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get homeToolsTitle;
+
+  /// No description provided for @homeQuickWinsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicates, screenshots, big videos'**
+  String get homeQuickWinsDetail;
+
+  /// No description provided for @homeInsightsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks, sessions and export'**
+  String get homeInsightsDetail;
+
+  /// No description provided for @homeReviewDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick where to start'**
+  String get homeReviewDetail;
 }
 
 class _AppLocalizationsDelegate

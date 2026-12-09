@@ -18,12 +18,16 @@ class TrayList extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final summary = view.summary;
+    final spacing = context.brick.spacing;
     return ListView(
+      padding: EdgeInsets.symmetric(vertical: spacing.sm),
       children: [
-        BrickStorageMeter(
-          label: l10n.trayEntry(summary.count, l10n.traySize(summary)),
-          valueLabel: l10n.traySize(summary),
+        BrickHero(
+          label: l10n.trayTitle,
+          figure: l10n.traySize(summary),
+          detail: l10n.trayEntry(summary.count, l10n.traySize(summary)),
         ),
+        SizedBox(height: spacing.sm),
         if (summary.count > TrayBatchChoice.smallest)
           TrayBatchChoice(sessionId: sessionId, view: view),
         if (summary.unavailableCount > 0)
@@ -144,6 +148,23 @@ class BatchResultPanel extends ConsumerWidget {
         l10n.resultDropped(result.droppedUnavailable),
       if (result.removed == 0) l10n.resultUnchanged,
     ];
+    if (result.outcome == BatchOutcome.allRemoved) {
+      return BrickCelebration(
+        icon: Icons.auto_awesome_rounded,
+        figure: l10n.knownSize(result.freedBytes, result.removedUnknownSize),
+        title: l10n.resultAllTitle,
+        message: lines.join('\n'),
+        actions: [
+          BrickButton(
+            label: l10n.resultDone,
+            expand: true,
+            onPressed: ref
+                .read(trayControllerProvider(sessionId).notifier)
+                .dismissResult,
+          ),
+        ],
+      );
+    }
     return BrickEmptyState(
       icon: switch (result.outcome) {
         BatchOutcome.allRemoved => Icons.check_circle_outline,

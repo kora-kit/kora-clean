@@ -18,11 +18,7 @@ class ExportSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BrickListItem(
-          icon: Icons.download_outlined,
-          title: l10n.exportTitle,
-          subtitle: l10n.exportExplain,
-        ),
+        BrickSectionHeader(title: l10n.exportTitle, detail: l10n.exportExplain),
         if (outcome != null)
           BrickStatusBanner(
             message: switch (outcome) {

@@ -1048,4 +1048,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get burstSaved => 'Your choice is saved.';
+
+  @override
+  String get homeHeroLabel => 'Space you\'ve cleared';
+
+  @override
+  String get homeHeroStart => 'Start reviewing';
+
+  @override
+  String get homeHeroEmpty => 'Swipe through your library to clear space';
+
+  @override
+  String get homeToolsTitle => 'Tools';
+
+  @override
+  String get homeQuickWinsDetail => 'Duplicates, screenshots, big videos';
+
+  @override
+  String get homeInsightsDetail => 'Streaks, sessions and export';
+
+  @override
+  String get homeReviewDetail => 'Pick where to start';
 }

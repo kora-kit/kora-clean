@@ -60,16 +60,19 @@ class _AlbumEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return BrickListItem(
-      icon: Icons.photo_album_outlined,
-      title: album.name,
-      subtitle: l10n.albumCount(album.count),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push(
-        ReviewRoute.encode(
-          ReviewTarget(
-            queue: ReviewQueue.album(albumId: album.albumId),
-            filter: filter,
+    return Padding(
+      padding: EdgeInsets.only(bottom: context.brick.spacing.sm),
+      child: BrickCardItem(
+        icon: Icons.photo_album_rounded,
+        hue: BrickHue.slate,
+        title: album.name,
+        subtitle: l10n.albumCount(album.count),
+        onTap: () => context.push(
+          ReviewRoute.encode(
+            ReviewTarget(
+              queue: ReviewQueue.album(albumId: album.albumId),
+              filter: filter,
+            ),
           ),
         ),
       ),

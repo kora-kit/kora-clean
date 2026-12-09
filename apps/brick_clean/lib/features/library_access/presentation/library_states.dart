@@ -1,5 +1,6 @@
 import 'package:brick_clean/app/router.dart';
 import 'package:brick_clean/features/library_access/domain/library_status.dart';
+import 'package:brick_clean/features/library_access/presentation/home_hero.dart';
 import 'package:brick_clean/features/library_access/presentation/library_controller.dart';
 import 'package:brick_clean/features/review/presentation/review_queue_list.dart';
 import 'package:brick_clean/l10n/app_localizations.dart';
@@ -99,30 +100,79 @@ class LibrarySummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final spacing = context.brick.spacing;
     return ListView(
+      padding: EdgeInsets.only(bottom: spacing.xl),
       children: [
-        BrickListItem(
-          icon: Icons.photo_outlined,
-          title: l10n.libraryPhotos(status.availablePhotos),
+        SizedBox(height: spacing.sm),
+        const HomeHero(),
+        SizedBox(height: spacing.sm),
+        Row(
+          children: [
+            Expanded(
+              child: _CountCard(
+                icon: Icons.photo_rounded,
+                hue: BrickHue.cobalt,
+                label: l10n.libraryPhotos(status.availablePhotos),
+              ),
+            ),
+            SizedBox(width: spacing.sm),
+            Expanded(
+              child: _CountCard(
+                icon: Icons.videocam_rounded,
+                hue: BrickHue.rose,
+                label: l10n.libraryVideos(status.availableVideos),
+              ),
+            ),
+          ],
         ),
-        BrickListItem(
-          icon: Icons.videocam_outlined,
-          title: l10n.libraryVideos(status.availableVideos),
-        ),
-        const ReviewQueueList(),
-        BrickListItem(
-          icon: Icons.auto_awesome_outlined,
+        BrickSectionHeader(title: l10n.homeToolsTitle),
+        BrickCardItem(
+          icon: Icons.auto_awesome_rounded,
+          hue: BrickHue.amber,
           title: l10n.easyWinsTitle,
-          trailing: const Icon(Icons.chevron_right),
+          subtitle: l10n.homeQuickWinsDetail,
           onTap: () => context.push(AppRoutes.suggestions),
         ),
-        BrickListItem(
-          icon: Icons.insights_outlined,
+        SizedBox(height: spacing.sm),
+        BrickCardItem(
+          icon: Icons.insights_rounded,
+          hue: BrickHue.violet,
           title: l10n.statsEntry,
-          trailing: const Icon(Icons.chevron_right),
+          subtitle: l10n.homeInsightsDetail,
           onTap: () => context.push(AppRoutes.stats),
         ),
+        const ReviewQueueList(),
       ],
+    );
+  }
+}
+
+class _CountCard extends StatelessWidget {
+  const new({required this.icon, required this.hue, required this.label});
+
+  final IconData icon;
+  final BrickHue hue;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.brick;
+    return BrickCard(
+      child: Row(
+        children: [
+          BrickIconTile(icon: icon, hue: hue, soft: true),
+          SizedBox(width: tokens.spacing.sm),
+          Expanded(
+            child: Text(
+              label,
+              style: tokens.typography.label.copyWith(
+                color: tokens.colors.onSurface,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

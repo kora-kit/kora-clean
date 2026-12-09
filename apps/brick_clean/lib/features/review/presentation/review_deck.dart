@@ -119,11 +119,18 @@ class _TrayEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tray = snapshot.tray;
-    return BrickListItem(
-      icon: Icons.inventory_2_outlined,
-      title: l10n.trayEntry(tray.count, l10n.traySize(tray)),
-      subtitle: l10n.reviewProgress(snapshot.position, snapshot.remaining),
-      onTap: () => openTray(context, snapshot.sessionId),
+    return Padding(
+      padding: EdgeInsets.only(
+        top: context.brick.spacing.sm,
+        bottom: context.brick.spacing.md,
+      ),
+      child: BrickCardItem(
+        icon: Icons.inventory_2_rounded,
+        hue: BrickHue.rose,
+        title: l10n.trayEntry(tray.count, l10n.traySize(tray)),
+        subtitle: l10n.reviewProgress(snapshot.position, snapshot.remaining),
+        onTap: () => openTray(context, snapshot.sessionId),
+      ),
     );
   }
 }
@@ -142,16 +149,19 @@ class ReviewEnd extends ConsumerWidget {
     };
     if (snapshot == null) return const SizedBox.shrink();
     final tray = snapshot.tray;
-    return BrickEmptyState(
-      icon: Icons.flag_outlined,
+    return BrickCelebration(
+      icon: Icons.celebration_rounded,
+      figure: tray.count == 0 ? null : l10n.traySize(tray),
       title: l10n.reviewEndTitle,
       message: l10n.trayEntry(tray.count, l10n.traySize(tray)),
-      action: tray.count == 0
-          ? null
-          : BrickButton(
-              label: l10n.trayOpen,
-              onPressed: () => openTray(context, snapshot.sessionId),
-            ),
+      actions: [
+        if (tray.count > 0)
+          BrickButton(
+            label: l10n.trayOpen,
+            expand: true,
+            onPressed: () => openTray(context, snapshot.sessionId),
+          ),
+      ],
     );
   }
 }

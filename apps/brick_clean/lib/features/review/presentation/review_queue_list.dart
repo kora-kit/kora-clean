@@ -2,6 +2,7 @@ import 'package:brick_clean/app/clock.dart';
 import 'package:brick_clean/app/review_route.dart';
 import 'package:brick_clean/features/review/domain/review_queue.dart';
 import 'package:brick_clean/features/review/presentation/month_list.dart';
+import 'package:brick_clean/features/review/presentation/queue_look.dart';
 import 'package:brick_clean/features/review/presentation/review_text.dart';
 import 'package:brick_clean/l10n/app_localizations.dart';
 import 'package:brick_ui/brick_ui.dart';
@@ -45,53 +46,117 @@ class ReviewQueueList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final spacing = context.brick.spacing;
     final filter = ref.watch(reviewFilterChoiceProvider);
     final queues = ref.watch(reviewQueuesProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BrickListItem(title: l10n.reviewQueuesTitle),
-        BrickSegmentedChoice<MediaFilter>(
-          selected: filter,
-          onChanged: (value) =>
-              ref.read(reviewFilterChoiceProvider.notifier).filter = value,
-          segments: [
+        BrickSectionHeader(
+          title: l10n.reviewQueuesTitle,
+          detail: l10n.homeReviewDetail,
+        ),
+        Wrap(
+          spacing: spacing.sm,
+          runSpacing: spacing.sm,
+          children: [
             for (final value in MediaFilter.values)
-              BrickSegment(value: value, label: l10n.filterTitle(value)),
+              BrickChip(
+                label: l10n.filterTitle(value),
+                selected: value == filter,
+                onTap: () =>
+                    ref.read(reviewFilterChoiceProvider.notifier).filter =
+                        value,
+              ),
           ],
         ),
-        for (final queue in queues)
-          BrickListItem(
-            icon: switch (queue) {
-              NewestQueue() => Icons.arrow_downward,
-              OldestQueue() => Icons.arrow_upward,
-              LargestQueue() => Icons.sd_storage_outlined,
-              MonthQueue() => Icons.calendar_month_outlined,
-              ScreenCaptureQueue() => Icons.screenshot_outlined,
-              LargeVideoQueue() => Icons.video_file_outlined,
-              IdenticalQueue() => Icons.file_copy_outlined,
-              ThisDayQueue() => Icons.today_outlined,
-              AlbumQueue() => Icons.photo_album_outlined,
-              SetAsideQueue() => Icons.schedule,
-              LookAlikeQueue() => Icons.burst_mode_outlined,
-              ScreenLookAlikeQueue() => Icons.screenshot_monitor_outlined,
-              VideoLookAlikeQueue() => Icons.video_library_outlined,
-              SoftShotQueue() => Icons.blur_on,
-            },
-            title: l10n.queueTitle(queue),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push(
-              ReviewRoute.encode(ReviewTarget(queue: queue, filter: filter)),
+        SizedBox(height: spacing.md),
+        _QueueGrid(
+          children: [
+            for (final queue in queues)
+              _QueueTile(
+                icon: queue.icon,
+                hue: queue.hue,
+                title: l10n.queueTitle(queue),
+                onTap: () => context.push(
+                  ReviewRoute.encode(
+                    ReviewTarget(queue: queue, filter: filter),
+                  ),
+                ),
+              ),
+            _QueueTile(
+              icon: Icons.photo_album_rounded,
+              hue: BrickHue.slate,
+              title: l10n.queueAlbumsEntry,
+              onTap: () => context.push(AlbumRoutes.albums(filter)),
             ),
-          ),
-        BrickListItem(
-          icon: Icons.photo_album_outlined,
-          title: l10n.queueAlbumsEntry,
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => context.push(AlbumRoutes.albums(filter)),
+          ],
         ),
         MonthList(filter: filter),
       ],
+    );
+  }
+}
+
+class _QueueGrid extends StatelessWidget {
+  const new({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final spacing = context.brick.spacing;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = (constraints.maxWidth - spacing.sm) / 2;
+        return Wrap(
+          spacing: spacing.sm,
+          runSpacing: spacing.sm,
+          children: [
+            for (final child in children) SizedBox(width: width, child: child),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _QueueTile extends StatelessWidget {
+  const new({
+    required this.icon,
+    required this.hue,
+    required this.title,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final BrickHue hue;
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.brick;
+    return BrickCard(
+      onTap: onTap,
+      semanticLabel: title,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BrickIconTile(icon: icon, hue: hue),
+          SizedBox(height: tokens.spacing.md),
+          ExcludeSemantics(
+            child: Text(
+              title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: tokens.typography.heading.copyWith(
+                color: tokens.colors.onSurface,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
