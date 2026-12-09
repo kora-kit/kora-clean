@@ -603,6 +603,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong ({code}).'**
   String reviewFailureUnexpected(String code);
+
+  /// No description provided for @queueScreenCaptures.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen captures'**
+  String get queueScreenCaptures;
+
+  /// No description provided for @queueLargeVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Large videos'**
+  String get queueLargeVideos;
+
+  /// No description provided for @queueIdentical.
+  ///
+  /// In en, this message translates to:
+  /// **'Identical copies'**
+  String get queueIdentical;
+
+  /// No description provided for @easyWinsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get easyWinsTitle;
+
+  /// No description provided for @easyWinsScreenCapturesDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshots, oldest first'**
+  String get easyWinsScreenCapturesDetail;
+
+  /// No description provided for @easyWinsLargeVideosDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos of 100 MB or more, largest first'**
+  String get easyWinsLargeVideosDetail;
+
+  /// No description provided for @identicalExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds photos and videos whose files are exactly the same. Only items stored on this device are read, and nothing is removed until you confirm the tray.'**
+  String get identicalExplain;
+
+  /// No description provided for @identicalScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Find identical copies'**
+  String get identicalScan;
+
+  /// No description provided for @identicalScanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get identicalScanAgain;
+
+  /// No description provided for @identicalScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing files'**
+  String get identicalScanning;
+
+  /// No description provided for @identicalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{finished} of {total}'**
+  String identicalProgress(int finished, int total);
+
+  /// No description provided for @identicalStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get identicalStop;
+
+  /// No description provided for @identicalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No identical copies found'**
+  String get identicalNone;
+
+  /// No description provided for @identicalNotScanned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item not scanned yet} other{{count} items not scanned yet}}'**
+  String identicalNotScanned(num count);
+
+  /// No description provided for @identicalGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} identical copies'**
+  String identicalGroupTitle(int count);
+
+  /// No description provided for @identicalGroupDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Same bytes. Frees {size}'**
+  String identicalGroupDetail(String size);
+
+  /// No description provided for @identicalKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get identicalKeep;
+
+  /// No description provided for @identicalRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get identicalRemove;
+
+  /// No description provided for @identicalMemberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to switch between keep and remove'**
+  String get identicalMemberHint;
+
+  /// No description provided for @identicalApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get identicalApply;
+
+  /// No description provided for @identicalHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get identicalHide;
+
+  /// No description provided for @identicalAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices were added to the tray'**
+  String get identicalAdded;
+
+  /// No description provided for @identicalOpenTray.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tray'**
+  String get identicalOpenTray;
+
+  /// No description provided for @easyWinsFailureScanRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'A scan is already running'**
+  String get easyWinsFailureScanRunning;
+
+  /// No description provided for @easyWinsFailureScanNotRun.
+  ///
+  /// In en, this message translates to:
+  /// **'No scan has run yet'**
+  String get easyWinsFailureScanNotRun;
+
+  /// No description provided for @easyWinsFailureCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan was stopped'**
+  String get easyWinsFailureCancelled;
+
+  /// No description provided for @easyWinsFailureGroupGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This group changed, so the list was refreshed'**
+  String get easyWinsFailureGroupGone;
+
+  /// No description provided for @easyWinsFailureNeedsKeeper.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at least one copy'**
+  String get easyWinsFailureNeedsKeeper;
+
+  /// No description provided for @unlockHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions are part of the lifetime unlock'**
+  String get unlockHeadline;
+
+  /// No description provided for @unlockBenefitLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Identical copies, screen captures and large videos'**
+  String get unlockBenefitLists;
+
+  /// No description provided for @unlockBenefitOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'One purchase that keeps working offline'**
+  String get unlockBenefitOnce;
+
+  /// No description provided for @unlockBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get unlockBuy;
+
+  /// No description provided for @unlockRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get unlockRestore;
+
+  /// No description provided for @unlockFailedCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase was cancelled'**
+  String get unlockFailedCancelled;
+
+  /// No description provided for @unlockFailedStore.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is not available right now'**
+  String get unlockFailedStore;
+
+  /// No description provided for @unlockFailedNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The unlock is not available in this build'**
+  String get unlockFailedNotFound;
+
+  /// No description provided for @unlockFailedUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase did not complete'**
+  String get unlockFailedUnknown;
 }
 
 class _AppLocalizationsDelegate

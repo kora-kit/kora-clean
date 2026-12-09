@@ -6,6 +6,7 @@
 // Static analysis wrongly picks the IO variant, thus ignore this
 // ignore_for_file: argument_type_not_assignable
 
+import 'api/easy_wins.dart';
 import 'api/engine.dart';
 import 'api/library.dart';
 import 'api/review.dart';
@@ -54,7 +55,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool dco_decode_bool(dynamic raw);
 
   @protected
+  CleanDecision dco_decode_box_autoadd_clean_decision(dynamic raw);
+
+  @protected
+  CleanPartChunk dco_decode_box_autoadd_clean_part_chunk(dynamic raw);
+
+  @protected
   CleanQueue dco_decode_box_autoadd_clean_queue(dynamic raw);
+
+  @protected
+  CleanScanInput dco_decode_box_autoadd_clean_scan_input(dynamic raw);
 
   @protected
   CleanSyncPage dco_decode_box_autoadd_clean_sync_page(dynamic raw);
@@ -93,6 +103,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanFailure dco_decode_clean_failure(dynamic raw);
 
   @protected
+  CleanGroup dco_decode_clean_group(dynamic raw);
+
+  @protected
+  CleanGroupList dco_decode_clean_group_list(dynamic raw);
+
+  @protected
+  CleanGroupListKind dco_decode_clean_group_list_kind(dynamic raw);
+
+  @protected
+  CleanGroupMember dco_decode_clean_group_member(dynamic raw);
+
+  @protected
+  CleanGroupResolution dco_decode_clean_group_resolution(dynamic raw);
+
+  @protected
   CleanLibraryStatus dco_decode_clean_library_status(dynamic raw);
 
   @protected
@@ -100,6 +125,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanMediaKind dco_decode_clean_media_kind(dynamic raw);
+
+  @protected
+  CleanPartChunk dco_decode_clean_part_chunk(dynamic raw);
 
   @protected
   CleanPendingBatch dco_decode_clean_pending_batch(dynamic raw);
@@ -112,6 +140,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanQueueItem dco_decode_clean_queue_item(dynamic raw);
+
+  @protected
+  CleanScanBatch dco_decode_clean_scan_batch(dynamic raw);
+
+  @protected
+  CleanScanInput dco_decode_clean_scan_input(dynamic raw);
+
+  @protected
+  CleanScanKind dco_decode_clean_scan_kind(dynamic raw);
+
+  @protected
+  CleanScanProgress dco_decode_clean_scan_progress(dynamic raw);
+
+  @protected
+  CleanScanStarted dco_decode_clean_scan_started(dynamic raw);
+
+  @protected
+  CleanScanWork dco_decode_clean_scan_work(dynamic raw);
 
   @protected
   CleanSessionSnapshot dco_decode_clean_session_snapshot(dynamic raw);
@@ -150,10 +196,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<CleanAssetMetadata> dco_decode_list_clean_asset_metadata(dynamic raw);
 
   @protected
+  List<CleanGroup> dco_decode_list_clean_group(dynamic raw);
+
+  @protected
+  List<CleanGroupMember> dco_decode_list_clean_group_member(dynamic raw);
+
+  @protected
   List<CleanPendingBatch> dco_decode_list_clean_pending_batch(dynamic raw);
 
   @protected
   List<CleanQueueItem> dco_decode_list_clean_queue_item(dynamic raw);
+
+  @protected
+  List<CleanScanKind> dco_decode_list_clean_scan_kind(dynamic raw);
+
+  @protected
+  List<CleanScanWork> dco_decode_list_clean_scan_work(dynamic raw);
 
   @protected
   List<CleanSessionStats> dco_decode_list_clean_session_stats(dynamic raw);
@@ -168,6 +226,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
+  CleanDecision? dco_decode_opt_box_autoadd_clean_decision(dynamic raw);
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
 
   @protected
@@ -178,6 +239,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   int dco_decode_u_32(dynamic raw);
+
+  @protected
+  BigInt dco_decode_u_64(dynamic raw);
 
   @protected
   int dco_decode_u_8(dynamic raw);
@@ -213,7 +277,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
+  CleanDecision sse_decode_box_autoadd_clean_decision(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanPartChunk sse_decode_box_autoadd_clean_part_chunk(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   CleanQueue sse_decode_box_autoadd_clean_queue(SseDeserializer deserializer);
+
+  @protected
+  CleanScanInput sse_decode_box_autoadd_clean_scan_input(
+    SseDeserializer deserializer,
+  );
 
   @protected
   CleanSyncPage sse_decode_box_autoadd_clean_sync_page(
@@ -260,6 +339,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanFailure sse_decode_clean_failure(SseDeserializer deserializer);
 
   @protected
+  CleanGroup sse_decode_clean_group(SseDeserializer deserializer);
+
+  @protected
+  CleanGroupList sse_decode_clean_group_list(SseDeserializer deserializer);
+
+  @protected
+  CleanGroupListKind sse_decode_clean_group_list_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanGroupMember sse_decode_clean_group_member(SseDeserializer deserializer);
+
+  @protected
+  CleanGroupResolution sse_decode_clean_group_resolution(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   CleanLibraryStatus sse_decode_clean_library_status(
     SseDeserializer deserializer,
   );
@@ -269,6 +367,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanMediaKind sse_decode_clean_media_kind(SseDeserializer deserializer);
+
+  @protected
+  CleanPartChunk sse_decode_clean_part_chunk(SseDeserializer deserializer);
 
   @protected
   CleanPendingBatch sse_decode_clean_pending_batch(
@@ -285,6 +386,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CleanQueueItem sse_decode_clean_queue_item(SseDeserializer deserializer);
+
+  @protected
+  CleanScanBatch sse_decode_clean_scan_batch(SseDeserializer deserializer);
+
+  @protected
+  CleanScanInput sse_decode_clean_scan_input(SseDeserializer deserializer);
+
+  @protected
+  CleanScanKind sse_decode_clean_scan_kind(SseDeserializer deserializer);
+
+  @protected
+  CleanScanProgress sse_decode_clean_scan_progress(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CleanScanStarted sse_decode_clean_scan_started(SseDeserializer deserializer);
+
+  @protected
+  CleanScanWork sse_decode_clean_scan_work(SseDeserializer deserializer);
 
   @protected
   CleanSessionSnapshot sse_decode_clean_session_snapshot(
@@ -329,12 +450,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<CleanGroup> sse_decode_list_clean_group(SseDeserializer deserializer);
+
+  @protected
+  List<CleanGroupMember> sse_decode_list_clean_group_member(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<CleanPendingBatch> sse_decode_list_clean_pending_batch(
     SseDeserializer deserializer,
   );
 
   @protected
   List<CleanQueueItem> sse_decode_list_clean_queue_item(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<CleanScanKind> sse_decode_list_clean_scan_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<CleanScanWork> sse_decode_list_clean_scan_work(
     SseDeserializer deserializer,
   );
 
@@ -353,6 +492,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
+  CleanDecision? sse_decode_opt_box_autoadd_clean_decision(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
@@ -363,6 +507,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   int sse_decode_u_32(SseDeserializer deserializer);
+
+  @protected
+  BigInt sse_decode_u_64(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_8(SseDeserializer deserializer);
@@ -401,8 +548,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_clean_decision(
+    CleanDecision self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_clean_part_chunk(
+    CleanPartChunk self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_clean_queue(
     CleanQueue self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_clean_scan_input(
+    CleanScanInput self,
     SseSerializer serializer,
   );
 
@@ -467,6 +632,33 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_clean_failure(CleanFailure self, SseSerializer serializer);
 
   @protected
+  void sse_encode_clean_group(CleanGroup self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_clean_group_list(
+    CleanGroupList self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_group_list_kind(
+    CleanGroupListKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_group_member(
+    CleanGroupMember self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_group_resolution(
+    CleanGroupResolution self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_clean_library_status(
     CleanLibraryStatus self,
     SseSerializer serializer,
@@ -481,6 +673,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_clean_media_kind(
     CleanMediaKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_part_chunk(
+    CleanPartChunk self,
     SseSerializer serializer,
   );
 
@@ -504,6 +702,36 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     CleanQueueItem self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_clean_scan_batch(
+    CleanScanBatch self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_scan_input(
+    CleanScanInput self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_scan_kind(CleanScanKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_clean_scan_progress(
+    CleanScanProgress self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_scan_started(
+    CleanScanStarted self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_clean_scan_work(CleanScanWork self, SseSerializer serializer);
 
   @protected
   void sse_encode_clean_session_snapshot(
@@ -560,6 +788,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_clean_group(
+    List<CleanGroup> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_clean_group_member(
+    List<CleanGroupMember> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_clean_pending_batch(
     List<CleanPendingBatch> self,
     SseSerializer serializer,
@@ -568,6 +808,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_clean_queue_item(
     List<CleanQueueItem> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_clean_scan_kind(
+    List<CleanScanKind> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_clean_scan_work(
+    List<CleanScanWork> self,
     SseSerializer serializer,
   );
 
@@ -590,6 +842,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_clean_decision(
+    CleanDecision? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
 
   @protected
@@ -603,6 +861,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_64(BigInt self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_8(int self, SseSerializer serializer);

@@ -132,6 +132,9 @@ sealed class CleanQueue with _$CleanQueue {
     required PlatformInt64 startMs,
     required PlatformInt64 endMs,
   }) = CleanQueue_Month;
+  const factory CleanQueue.screenCaptures() = CleanQueue_ScreenCaptures;
+  const factory CleanQueue.largeVideos() = CleanQueue_LargeVideos;
+  const factory CleanQueue.identical() = CleanQueue_Identical;
 }
 
 class CleanQueueItem {

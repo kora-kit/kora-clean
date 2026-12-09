@@ -3,14 +3,19 @@ use std::path::Path;
 use brick_engine::{Engine, EngineError, GetEngineInfo, StorageKey};
 use flutter_rust_bridge::frb;
 
+use super::easy_wins::{
+    CleanGroupList, CleanGroupListKind, CleanGroupResolution, CleanScanBatch, CleanScanInput, CleanScanKind,
+    CleanScanProgress, CleanScanStarted,
+};
 use super::library::{CleanLibraryStatus, CleanSyncCounts, CleanSyncPage};
 use super::review::{
     CleanBatchResult, CleanDecision, CleanMediaFilter, CleanPendingBatch, CleanPreparedBatch, CleanQueue,
     CleanQueueItem, CleanSessionSnapshot, CleanStats, CleanUndoOutcome,
 };
 use crate::commands::{
-    CloseSession, ListPendingBatches, ListTray, PrepareBatch, ReadLibraryStatus, ReadStats, RecordDecision,
-    ResumeSession, SettleBatch, StartSession, SyncLibraryPage, UndoDecision, register,
+    CancelScan, CloseSession, DismissGroup, ListGroups, ListPendingBatches, ListTray, NextScanWork, PrepareBatch,
+    ReadLibraryStatus, ReadStats, RecordDecision, ResolveGroup, ResumeSession, SettleBatch, StartScan, StartSession,
+    SubmitScanInput, SyncLibraryPage, UndoDecision, register,
 };
 use crate::schema::CLEAN_SCHEMA;
 
@@ -142,6 +147,45 @@ impl CleanEngine {
 
     pub fn read_stats(&self) -> Result<CleanStats, CleanFailure> {
         Ok(self.engine.dispatch(ReadStats)?.into())
+    }
+
+    pub fn start_scan(&self, kinds: Vec<CleanScanKind>) -> Result<CleanScanStarted, CleanFailure> {
+        let kinds = kinds.into_iter().map(Into::into).collect();
+        Ok(self.engine.dispatch(StartScan { kinds })??.into())
+    }
+
+    pub fn next_scan_work(&self, scan_id: String, limit: u32) -> Result<CleanScanBatch, CleanFailure> {
+        Ok(self.engine.dispatch(NextScanWork { scan_id, limit })??.into())
+    }
+
+    pub fn submit_scan_input(
+        &self,
+        scan_id: String,
+        asset_id: String,
+        input: CleanScanInput,
+    ) -> Result<CleanScanProgress, CleanFailure> {
+        let command = SubmitScanInput {
+            scan_id,
+            asset_id,
+            input: input.into(),
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn cancel_scan(&self, scan_id: String) -> Result<CleanScanProgress, CleanFailure> {
+        Ok(self.engine.dispatch(CancelScan { scan_id })??.into())
+    }
+
+    pub fn list_groups(&self, kind: CleanGroupListKind) -> Result<CleanGroupList, CleanFailure> {
+        Ok(self.engine.dispatch(ListGroups { kind: kind.into() })??.into())
+    }
+
+    pub fn resolve_group(&self, group_id: String, keep: Vec<String>) -> Result<CleanGroupResolution, CleanFailure> {
+        Ok(self.engine.dispatch(ResolveGroup { group_id, keep })??.into())
+    }
+
+    pub fn dismiss_group(&self, group_id: String) -> Result<(), CleanFailure> {
+        Ok(self.engine.dispatch(DismissGroup { group_id })??)
     }
 
     #[frb(sync)]

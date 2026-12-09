@@ -1,6 +1,8 @@
 mod batch;
+mod groups;
 mod library;
 mod review;
+mod scan;
 mod stats;
 
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -10,6 +12,9 @@ use brick_engine::{CommandBus, CommandError, SharedStore};
 pub use batch::{
     BatchOutcome, BatchResult, ListPendingBatches, PendingBatch, PrepareBatch, PreparedBatch, SettleBatch,
 };
+pub use groups::{
+    DismissGroup, Group, GroupList, GroupListKind, GroupMember, GroupRefusal, GroupResolution, ListGroups, ResolveGroup,
+};
 pub use library::{
     AccessLevel, AssetMetadata, CompoundKind, LibraryRefusal, LibraryStatus, MAX_PAGE_ITEMS, MediaKind,
     ReadLibraryStatus, SyncCounts, SyncLibraryPage,
@@ -18,12 +23,18 @@ pub use review::{
     CloseSession, DecisionValue, ListTray, MediaFilter, QueueItem, QueueKind, RecordDecision, ResumeSession,
     ReviewRefusal, SessionSnapshot, StartSession, TraySummary, UndoDecision, UndoOutcome,
 };
+pub use scan::{
+    CancelScan, NextScanWork, PartChunk, ScanBatch, ScanInput, ScanKind, ScanProgress, ScanRefusal, ScanStarted,
+    ScanWork, StartScan, SubmitScanInput,
+};
 pub use stats::{ReadStats, SessionStats, Stats};
 
 pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), CommandError> {
     library::register(bus, store)?;
     review::register(bus, store)?;
     batch::register(bus, store)?;
+    scan::register(bus, store)?;
+    groups::register(bus, store)?;
     stats::register(bus, store)
 }
 

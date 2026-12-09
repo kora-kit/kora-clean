@@ -256,5 +256,74 @@
         "type": "String"
       }
     }
-  }
+  },
+  "queueScreenCaptures": "Screen captures",
+  "queueLargeVideos": "Large videos",
+  "queueIdentical": "Identical copies",
+  "easyWinsTitle": "Suggestions",
+  "easyWinsScreenCapturesDetail": "Screenshots, oldest first",
+  "easyWinsLargeVideosDetail": "Videos of 100 MB or more, largest first",
+  "identicalExplain": "Finds photos and videos whose files are exactly the same. Only items stored on this device are read, and nothing is removed until you confirm the tray.",
+  "identicalScan": "Find identical copies",
+  "identicalScanAgain": "Scan again",
+  "identicalScanning": "Comparing files",
+  "identicalProgress": "{finished} of {total}",
+  "@identicalProgress": {
+    "placeholders": {
+      "finished": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "identicalStop": "Stop",
+  "identicalNone": "No identical copies found",
+  "identicalNotScanned": "{count, plural, =1{1 item not scanned yet} other{{count} items not scanned yet}}",
+  "@identicalNotScanned": {
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "identicalGroupTitle": "{count} identical copies",
+  "@identicalGroupTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "identicalGroupDetail": "Same bytes. Frees {size}",
+  "@identicalGroupDetail": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "identicalKeep": "Keep",
+  "identicalRemove": "Remove",
+  "identicalMemberHint": "Tap to switch between keep and remove",
+  "identicalApply": "Apply",
+  "identicalHide": "Hide",
+  "identicalAdded": "Your choices were added to the tray",
+  "identicalOpenTray": "Open tray",
+  "easyWinsFailureScanRunning": "A scan is already running",
+  "easyWinsFailureScanNotRun": "No scan has run yet",
+  "easyWinsFailureCancelled": "The scan was stopped",
+  "easyWinsFailureGroupGone": "This group changed, so the list was refreshed",
+  "easyWinsFailureNeedsKeeper": "Keep at least one copy",
+  "unlockHeadline": "Suggestions are part of the lifetime unlock",
+  "unlockBenefitLists": "Identical copies, screen captures and large videos",
+  "unlockBenefitOnce": "One purchase that keeps working offline",
+  "unlockBuy": "Unlock",
+  "unlockRestore": "Restore purchase",
+  "unlockFailedCancelled": "The purchase was cancelled",
+  "unlockFailedStore": "The store is not available right now",
+  "unlockFailedNotFound": "The unlock is not available in this build",
+  "unlockFailedUnknown": "The purchase did not complete"
 }

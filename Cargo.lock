@@ -141,6 +141,7 @@ version = "0.1.0"
 dependencies = [
  "brick-engine",
  "flutter_rust_bridge",
+ "sha2",
  "tempfile",
  "uuid",
 ]

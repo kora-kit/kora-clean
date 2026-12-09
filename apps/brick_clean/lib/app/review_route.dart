@@ -2,6 +2,9 @@ import 'package:brick_clean/features/review/domain/review_queue.dart';
 
 abstract final class ReviewRoute {
   static const _month = 'month-';
+  static const _screenCaptures = 'screen-captures';
+  static const _largeVideos = 'large-videos';
+  static const _identical = 'identical';
 
   static String encode(ReviewTarget target) {
     final queue = switch (target.queue) {
@@ -9,6 +12,9 @@ abstract final class ReviewRoute {
       OldestQueue() => 'oldest',
       LargestQueue() => 'largest',
       MonthQueue(:final year, :final month) => '$_month$year-$month',
+      ScreenCaptureQueue() => _screenCaptures,
+      LargeVideoQueue() => _largeVideos,
+      IdenticalQueue() => _identical,
     };
     return '/review/$queue/${target.filter.name}';
   }
@@ -19,6 +25,9 @@ abstract final class ReviewRoute {
       'newest' => const ReviewQueue.newest(),
       'oldest' => const ReviewQueue.oldest(),
       'largest' => const ReviewQueue.largest(),
+      _screenCaptures => const ReviewQueue.screenCaptures(),
+      _largeVideos => const ReviewQueue.largeVideos(),
+      _identical => const ReviewQueue.identical(),
       final String text when text.startsWith(_month) => _monthOf(
         text.substring(_month.length),
       ),

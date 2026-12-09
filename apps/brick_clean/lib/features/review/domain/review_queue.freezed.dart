@@ -56,14 +56,17 @@ extension ReviewQueuePatterns on ReviewQueue {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NewestQueue value)?  newest,TResult Function( OldestQueue value)?  oldest,TResult Function( LargestQueue value)?  largest,TResult Function( MonthQueue value)?  month,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NewestQueue value)?  newest,TResult Function( OldestQueue value)?  oldest,TResult Function( LargestQueue value)?  largest,TResult Function( MonthQueue value)?  month,TResult Function( ScreenCaptureQueue value)?  screenCaptures,TResult Function( LargeVideoQueue value)?  largeVideos,TResult Function( IdenticalQueue value)?  identical,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
 return newest(_that);case OldestQueue() when oldest != null:
 return oldest(_that);case LargestQueue() when largest != null:
 return largest(_that);case MonthQueue() when month != null:
-return month(_that);case _:
+return month(_that);case ScreenCaptureQueue() when screenCaptures != null:
+return screenCaptures(_that);case LargeVideoQueue() when largeVideos != null:
+return largeVideos(_that);case IdenticalQueue() when identical != null:
+return identical(_that);case _:
   return orElse();
 
 }
@@ -81,14 +84,17 @@ return month(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NewestQueue value)  newest,required TResult Function( OldestQueue value)  oldest,required TResult Function( LargestQueue value)  largest,required TResult Function( MonthQueue value)  month,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NewestQueue value)  newest,required TResult Function( OldestQueue value)  oldest,required TResult Function( LargestQueue value)  largest,required TResult Function( MonthQueue value)  month,required TResult Function( ScreenCaptureQueue value)  screenCaptures,required TResult Function( LargeVideoQueue value)  largeVideos,required TResult Function( IdenticalQueue value)  identical,}){
 final _that = this;
 switch (_that) {
 case NewestQueue():
 return newest(_that);case OldestQueue():
 return oldest(_that);case LargestQueue():
 return largest(_that);case MonthQueue():
-return month(_that);}
+return month(_that);case ScreenCaptureQueue():
+return screenCaptures(_that);case LargeVideoQueue():
+return largeVideos(_that);case IdenticalQueue():
+return identical(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -102,14 +108,17 @@ return month(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NewestQueue value)?  newest,TResult? Function( OldestQueue value)?  oldest,TResult? Function( LargestQueue value)?  largest,TResult? Function( MonthQueue value)?  month,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NewestQueue value)?  newest,TResult? Function( OldestQueue value)?  oldest,TResult? Function( LargestQueue value)?  largest,TResult? Function( MonthQueue value)?  month,TResult? Function( ScreenCaptureQueue value)?  screenCaptures,TResult? Function( LargeVideoQueue value)?  largeVideos,TResult? Function( IdenticalQueue value)?  identical,}){
 final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
 return newest(_that);case OldestQueue() when oldest != null:
 return oldest(_that);case LargestQueue() when largest != null:
 return largest(_that);case MonthQueue() when month != null:
-return month(_that);case _:
+return month(_that);case ScreenCaptureQueue() when screenCaptures != null:
+return screenCaptures(_that);case LargeVideoQueue() when largeVideos != null:
+return largeVideos(_that);case IdenticalQueue() when identical != null:
+return identical(_that);case _:
   return null;
 
 }
@@ -126,13 +135,16 @@ return month(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( int year,  int month)?  month,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( int year,  int month)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
 return newest();case OldestQueue() when oldest != null:
 return oldest();case LargestQueue() when largest != null:
 return largest();case MonthQueue() when month != null:
-return month(_that.year,_that.month);case _:
+return month(_that.year,_that.month);case ScreenCaptureQueue() when screenCaptures != null:
+return screenCaptures();case LargeVideoQueue() when largeVideos != null:
+return largeVideos();case IdenticalQueue() when identical != null:
+return identical();case _:
   return orElse();
 
 }
@@ -150,13 +162,16 @@ return month(_that.year,_that.month);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( int year,  int month)  month,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( int year,  int month)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,}) {final _that = this;
 switch (_that) {
 case NewestQueue():
 return newest();case OldestQueue():
 return oldest();case LargestQueue():
 return largest();case MonthQueue():
-return month(_that.year,_that.month);}
+return month(_that.year,_that.month);case ScreenCaptureQueue():
+return screenCaptures();case LargeVideoQueue():
+return largeVideos();case IdenticalQueue():
+return identical();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -170,13 +185,16 @@ return month(_that.year,_that.month);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( int year,  int month)?  month,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( int year,  int month)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,}) {final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
 return newest();case OldestQueue() when oldest != null:
 return oldest();case LargestQueue() when largest != null:
 return largest();case MonthQueue() when month != null:
-return month(_that.year,_that.month);case _:
+return month(_that.year,_that.month);case ScreenCaptureQueue() when screenCaptures != null:
+return screenCaptures();case LargeVideoQueue() when largeVideos != null:
+return largeVideos();case IdenticalQueue() when identical != null:
+return identical();case _:
   return null;
 
 }
@@ -349,6 +367,102 @@ as int,
 
 
 }
+
+/// @nodoc
+
+
+class ScreenCaptureQueue implements ReviewQueue {
+  const ScreenCaptureQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ScreenCaptureQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.screenCaptures()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class LargeVideoQueue implements ReviewQueue {
+  const LargeVideoQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LargeVideoQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.largeVideos()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class IdenticalQueue implements ReviewQueue {
+  const IdenticalQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is IdenticalQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.identical()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 mixin _$ReviewTarget {

@@ -420,4 +420,139 @@ class AppLocalizationsEn extends AppLocalizations {
   String reviewFailureUnexpected(String code) {
     return 'Something went wrong ($code).';
   }
+
+  @override
+  String get queueScreenCaptures => 'Screen captures';
+
+  @override
+  String get queueLargeVideos => 'Large videos';
+
+  @override
+  String get queueIdentical => 'Identical copies';
+
+  @override
+  String get easyWinsTitle => 'Suggestions';
+
+  @override
+  String get easyWinsScreenCapturesDetail => 'Screenshots, oldest first';
+
+  @override
+  String get easyWinsLargeVideosDetail =>
+      'Videos of 100 MB or more, largest first';
+
+  @override
+  String get identicalExplain =>
+      'Finds photos and videos whose files are exactly the same. Only items stored on this device are read, and nothing is removed until you confirm the tray.';
+
+  @override
+  String get identicalScan => 'Find identical copies';
+
+  @override
+  String get identicalScanAgain => 'Scan again';
+
+  @override
+  String get identicalScanning => 'Comparing files';
+
+  @override
+  String identicalProgress(int finished, int total) {
+    return '$finished of $total';
+  }
+
+  @override
+  String get identicalStop => 'Stop';
+
+  @override
+  String get identicalNone => 'No identical copies found';
+
+  @override
+  String identicalNotScanned(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString items not scanned yet',
+      one: '1 item not scanned yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String identicalGroupTitle(int count) {
+    return '$count identical copies';
+  }
+
+  @override
+  String identicalGroupDetail(String size) {
+    return 'Same bytes. Frees $size';
+  }
+
+  @override
+  String get identicalKeep => 'Keep';
+
+  @override
+  String get identicalRemove => 'Remove';
+
+  @override
+  String get identicalMemberHint => 'Tap to switch between keep and remove';
+
+  @override
+  String get identicalApply => 'Apply';
+
+  @override
+  String get identicalHide => 'Hide';
+
+  @override
+  String get identicalAdded => 'Your choices were added to the tray';
+
+  @override
+  String get identicalOpenTray => 'Open tray';
+
+  @override
+  String get easyWinsFailureScanRunning => 'A scan is already running';
+
+  @override
+  String get easyWinsFailureScanNotRun => 'No scan has run yet';
+
+  @override
+  String get easyWinsFailureCancelled => 'The scan was stopped';
+
+  @override
+  String get easyWinsFailureGroupGone =>
+      'This group changed, so the list was refreshed';
+
+  @override
+  String get easyWinsFailureNeedsKeeper => 'Keep at least one copy';
+
+  @override
+  String get unlockHeadline => 'Suggestions are part of the lifetime unlock';
+
+  @override
+  String get unlockBenefitLists =>
+      'Identical copies, screen captures and large videos';
+
+  @override
+  String get unlockBenefitOnce => 'One purchase that keeps working offline';
+
+  @override
+  String get unlockBuy => 'Unlock';
+
+  @override
+  String get unlockRestore => 'Restore purchase';
+
+  @override
+  String get unlockFailedCancelled => 'The purchase was cancelled';
+
+  @override
+  String get unlockFailedStore => 'The store is not available right now';
+
+  @override
+  String get unlockFailedNotFound =>
+      'The unlock is not available in this build';
+
+  @override
+  String get unlockFailedUnknown => 'The purchase did not complete';
 }

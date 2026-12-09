@@ -3,6 +3,7 @@
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
+import 'api/easy_wins.dart';
 import 'api/engine.dart';
 import 'api/library.dart';
 import 'api/review.dart';
@@ -69,7 +70,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1968106623;
+  int get rustContentHash => 150542577;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -81,6 +82,11 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 }
 
 abstract class RustLibApi extends BaseApi {
+  Future<CleanScanProgress> crateApiEngineCleanEngineCancelScan({
+    required CleanEngine that,
+    required String scanId,
+  });
+
   Future<void> crateApiEngineCleanEngineCloseSession({
     required CleanEngine that,
     required String sessionId,
@@ -90,12 +96,28 @@ abstract class RustLibApi extends BaseApi {
     required CleanEngine that,
   });
 
+  Future<void> crateApiEngineCleanEngineDismissGroup({
+    required CleanEngine that,
+    required String groupId,
+  });
+
   Future<CleanEngineInfo> crateApiEngineCleanEngineEngineInfo({
     required CleanEngine that,
   });
 
   Future<CleanLibraryStatus> crateApiEngineCleanEngineLibraryStatus({
     required CleanEngine that,
+  });
+
+  Future<CleanGroupList> crateApiEngineCleanEngineListGroups({
+    required CleanEngine that,
+    required CleanGroupListKind kind,
+  });
+
+  Future<CleanScanBatch> crateApiEngineCleanEngineNextScanWork({
+    required CleanEngine that,
+    required String scanId,
+    required int limit,
   });
 
   Future<CleanEngine> crateApiEngineCleanEngineOpen({
@@ -124,6 +146,12 @@ abstract class RustLibApi extends BaseApi {
     required CleanDecision decision,
   });
 
+  Future<CleanGroupResolution> crateApiEngineCleanEngineResolveGroup({
+    required CleanEngine that,
+    required String groupId,
+    required List<String> keep,
+  });
+
   Future<CleanSessionSnapshot> crateApiEngineCleanEngineResumeSession({
     required CleanEngine that,
     required String sessionId,
@@ -136,10 +164,22 @@ abstract class RustLibApi extends BaseApi {
     required bool failed,
   });
 
+  Future<CleanScanStarted> crateApiEngineCleanEngineStartScan({
+    required CleanEngine that,
+    required List<CleanScanKind> kinds,
+  });
+
   Future<CleanSessionSnapshot> crateApiEngineCleanEngineStartSession({
     required CleanEngine that,
     required CleanQueue queue,
     required CleanMediaFilter filter,
+  });
+
+  Future<CleanScanProgress> crateApiEngineCleanEngineSubmitScanInput({
+    required CleanEngine that,
+    required String scanId,
+    required String assetId,
+    required CleanScanInput input,
   });
 
   Future<CleanSyncCounts> crateApiEngineCleanEngineSyncLibraryPage({
@@ -175,6 +215,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   });
 
   @override
+  Future<CleanScanProgress> crateApiEngineCleanEngineCancelScan({
+    required CleanEngine that,
+    required String scanId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(scanId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 1,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_scan_progress,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineCancelScanConstMeta,
+        argValues: [that, scanId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineCancelScanConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_cancel_scan",
+        argNames: ["that", "scanId"],
+      );
+
+  @override
   Future<void> crateApiEngineCleanEngineCloseSession({
     required CleanEngine that,
     required String sessionId,
@@ -191,7 +269,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 1,
+            funcId: 2,
             port: port_,
           );
         },
@@ -224,7 +302,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             that,
             serializer,
           );
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_list_String,
@@ -244,6 +322,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<void> crateApiEngineCleanEngineDismissGroup({
+    required CleanEngine that,
+    required String groupId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(groupId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 4,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineDismissGroupConstMeta,
+        argValues: [that, groupId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineDismissGroupConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_dismiss_group",
+        argNames: ["that", "groupId"],
+      );
+
+  @override
   Future<CleanEngineInfo> crateApiEngineCleanEngineEngineInfo({
     required CleanEngine that,
   }) {
@@ -258,7 +374,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 3,
+            funcId: 5,
             port: port_,
           );
         },
@@ -294,7 +410,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 4,
+            funcId: 6,
             port: port_,
           );
         },
@@ -316,6 +432,84 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<CleanGroupList> crateApiEngineCleanEngineListGroups({
+    required CleanEngine that,
+    required CleanGroupListKind kind,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_clean_group_list_kind(kind, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 7,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_group_list,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineListGroupsConstMeta,
+        argValues: [that, kind],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineListGroupsConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_list_groups",
+        argNames: ["that", "kind"],
+      );
+
+  @override
+  Future<CleanScanBatch> crateApiEngineCleanEngineNextScanWork({
+    required CleanEngine that,
+    required String scanId,
+    required int limit,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(scanId, serializer);
+          sse_encode_u_32(limit, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 8,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_scan_batch,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineNextScanWorkConstMeta,
+        argValues: [that, scanId, limit],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineNextScanWorkConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_next_scan_work",
+        argNames: ["that", "scanId", "limit"],
+      );
+
+  @override
   Future<CleanEngine> crateApiEngineCleanEngineOpen({
     required String databasePath,
     required List<int> key,
@@ -329,7 +523,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 5,
+            funcId: 9,
             port: port_,
           );
         },
@@ -366,7 +560,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 6,
+            funcId: 10,
             port: port_,
           );
         },
@@ -406,7 +600,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 7,
+            funcId: 11,
             port: port_,
           );
         },
@@ -442,7 +636,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 8,
+            funcId: 12,
             port: port_,
           );
         },
@@ -484,7 +678,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 13,
             port: port_,
           );
         },
@@ -506,6 +700,46 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<CleanGroupResolution> crateApiEngineCleanEngineResolveGroup({
+    required CleanEngine that,
+    required String groupId,
+    required List<String> keep,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(groupId, serializer);
+          sse_encode_list_String(keep, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 14,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_group_resolution,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineResolveGroupConstMeta,
+        argValues: [that, groupId, keep],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineResolveGroupConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_resolve_group",
+        argNames: ["that", "groupId", "keep"],
+      );
+
+  @override
   Future<CleanSessionSnapshot> crateApiEngineCleanEngineResumeSession({
     required CleanEngine that,
     required String sessionId,
@@ -522,7 +756,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 10,
+            funcId: 15,
             port: port_,
           );
         },
@@ -564,7 +798,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 11,
+            funcId: 16,
             port: port_,
           );
         },
@@ -586,6 +820,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<CleanScanStarted> crateApiEngineCleanEngineStartScan({
+    required CleanEngine that,
+    required List<CleanScanKind> kinds,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_list_clean_scan_kind(kinds, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 17,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_scan_started,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineStartScanConstMeta,
+        argValues: [that, kinds],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineStartScanConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_start_scan",
+        argNames: ["that", "kinds"],
+      );
+
+  @override
   Future<CleanSessionSnapshot> crateApiEngineCleanEngineStartSession({
     required CleanEngine that,
     required CleanQueue queue,
@@ -604,7 +876,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 12,
+            funcId: 18,
             port: port_,
           );
         },
@@ -626,6 +898,48 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<CleanScanProgress> crateApiEngineCleanEngineSubmitScanInput({
+    required CleanEngine that,
+    required String scanId,
+    required String assetId,
+    required CleanScanInput input,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCleanEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(scanId, serializer);
+          sse_encode_String(assetId, serializer);
+          sse_encode_box_autoadd_clean_scan_input(input, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 19,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_clean_scan_progress,
+          decodeErrorData: sse_decode_clean_failure,
+        ),
+        constMeta: kCrateApiEngineCleanEngineSubmitScanInputConstMeta,
+        argValues: [that, scanId, assetId, input],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineCleanEngineSubmitScanInputConstMeta =>
+      const TaskConstMeta(
+        debugName: "CleanEngine_submit_scan_input",
+        argNames: ["that", "scanId", "assetId", "input"],
+      );
+
+  @override
   Future<CleanSyncCounts> crateApiEngineCleanEngineSyncLibraryPage({
     required CleanEngine that,
     required CleanSyncPage page,
@@ -642,7 +956,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 13,
+            funcId: 20,
             port: port_,
           );
         },
@@ -680,7 +994,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 14,
+            funcId: 21,
             port: port_,
           );
         },
@@ -718,7 +1032,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 15,
+            funcId: 22,
             port: port_,
           );
         },
@@ -787,9 +1101,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanDecision dco_decode_box_autoadd_clean_decision(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_clean_decision(raw);
+  }
+
+  @protected
+  CleanPartChunk dco_decode_box_autoadd_clean_part_chunk(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_clean_part_chunk(raw);
+  }
+
+  @protected
   CleanQueue dco_decode_box_autoadd_clean_queue(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_clean_queue(raw);
+  }
+
+  @protected
+  CleanScanInput dco_decode_box_autoadd_clean_scan_input(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_clean_scan_input(raw);
   }
 
   @protected
@@ -903,6 +1235,63 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanGroup dco_decode_clean_group(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return CleanGroup(
+      groupId: dco_decode_String(arr[0]),
+      members: dco_decode_list_clean_group_member(arr[1]),
+      reclaimableBytes: dco_decode_i_64(arr[2]),
+    );
+  }
+
+  @protected
+  CleanGroupList dco_decode_clean_group_list(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return CleanGroupList(
+      groups: dco_decode_list_clean_group(arr[0]),
+      notScanned: dco_decode_u_32(arr[1]),
+    );
+  }
+
+  @protected
+  CleanGroupListKind dco_decode_clean_group_list_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return CleanGroupListKind.values[raw as int];
+  }
+
+  @protected
+  CleanGroupMember dco_decode_clean_group_member(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return CleanGroupMember(
+      item: dco_decode_clean_queue_item(arr[0]),
+      suggested: dco_decode_clean_decision(arr[1]),
+      current: dco_decode_opt_box_autoadd_clean_decision(arr[2]),
+    );
+  }
+
+  @protected
+  CleanGroupResolution dco_decode_clean_group_resolution(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return CleanGroupResolution(
+      sessionId: dco_decode_String(arr[0]),
+      kept: dco_decode_u_32(arr[1]),
+      removed: dco_decode_u_32(arr[2]),
+    );
+  }
+
+  @protected
   CleanLibraryStatus dco_decode_clean_library_status(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -926,6 +1315,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   CleanMediaKind dco_decode_clean_media_kind(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return CleanMediaKind.values[raw as int];
+  }
+
+  @protected
+  CleanPartChunk dco_decode_clean_part_chunk(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return CleanPartChunk(
+      part_: dco_decode_u_32(arr[0]),
+      offset: dco_decode_u_64(arr[1]),
+      partSize: dco_decode_u_64(arr[2]),
+      last: dco_decode_bool(arr[3]),
+    );
   }
 
   @protected
@@ -972,6 +1375,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           startMs: dco_decode_i_64(raw[1]),
           endMs: dco_decode_i_64(raw[2]),
         );
+      case 4:
+        return CleanQueue_ScreenCaptures();
+      case 5:
+        return CleanQueue_LargeVideos();
+      case 6:
+        return CleanQueue_Identical();
       default:
         throw Exception("unreachable");
     }
@@ -997,6 +1406,96 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       onDevice: dco_decode_bool(arr[10]),
       screenCapture: dco_decode_bool(arr[11]),
     );
+  }
+
+  @protected
+  CleanScanBatch dco_decode_clean_scan_batch(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return CleanScanBatch(
+      work: dco_decode_list_clean_scan_work(arr[0]),
+      finished: dco_decode_bool(arr[1]),
+      progress: dco_decode_clean_scan_progress(arr[2]),
+    );
+  }
+
+  @protected
+  CleanScanInput dco_decode_clean_scan_input(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    switch (raw[0]) {
+      case 0:
+        return CleanScanInput_Chunk(
+          at: dco_decode_box_autoadd_clean_part_chunk(raw[1]),
+          bytes: dco_decode_list_prim_u_8_strict(raw[2]),
+        );
+      case 1:
+        return CleanScanInput_CompareChunk(
+          at: dco_decode_box_autoadd_clean_part_chunk(raw[1]),
+          bytes: dco_decode_list_prim_u_8_strict(raw[2]),
+          referenceBytes: dco_decode_list_prim_u_8_strict(raw[3]),
+        );
+      case 2:
+        return CleanScanInput_Unreadable();
+      case 3:
+        return CleanScanInput_Changed();
+      default:
+        throw Exception("unreachable");
+    }
+  }
+
+  @protected
+  CleanScanKind dco_decode_clean_scan_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return CleanScanKind.values[raw as int];
+  }
+
+  @protected
+  CleanScanProgress dco_decode_clean_scan_progress(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return CleanScanProgress(
+      finished: dco_decode_u_32(arr[0]),
+      total: dco_decode_u_32(arr[1]),
+    );
+  }
+
+  @protected
+  CleanScanStarted dco_decode_clean_scan_started(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return CleanScanStarted(
+      scanId: dco_decode_String(arr[0]),
+      progress: dco_decode_clean_scan_progress(arr[1]),
+    );
+  }
+
+  @protected
+  CleanScanWork dco_decode_clean_scan_work(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    switch (raw[0]) {
+      case 0:
+        return CleanScanWork_Hash(
+          assetId: dco_decode_String(raw[1]),
+          platformId: dco_decode_String(raw[2]),
+          partCount: dco_decode_u_32(raw[3]),
+        );
+      case 1:
+        return CleanScanWork_Compare(
+          assetId: dco_decode_String(raw[1]),
+          platformId: dco_decode_String(raw[2]),
+          referenceId: dco_decode_String(raw[3]),
+          referencePlatformId: dco_decode_String(raw[4]),
+          partCount: dco_decode_u_32(raw[5]),
+        );
+      default:
+        throw Exception("unreachable");
+    }
   }
 
   @protected
@@ -1138,6 +1637,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<CleanGroup> dco_decode_list_clean_group(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_clean_group).toList();
+  }
+
+  @protected
+  List<CleanGroupMember> dco_decode_list_clean_group_member(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_clean_group_member).toList();
+  }
+
+  @protected
   List<CleanPendingBatch> dco_decode_list_clean_pending_batch(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_clean_pending_batch).toList();
@@ -1147,6 +1658,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<CleanQueueItem> dco_decode_list_clean_queue_item(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_clean_queue_item).toList();
+  }
+
+  @protected
+  List<CleanScanKind> dco_decode_list_clean_scan_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_clean_scan_kind).toList();
+  }
+
+  @protected
+  List<CleanScanWork> dco_decode_list_clean_scan_work(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_clean_scan_work).toList();
   }
 
   @protected
@@ -1174,6 +1697,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanDecision? dco_decode_opt_box_autoadd_clean_decision(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_clean_decision(raw);
+  }
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
@@ -1195,6 +1724,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   int dco_decode_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
+  }
+
+  @protected
+  BigInt dco_decode_u_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeU64(raw);
   }
 
   @protected
@@ -1265,9 +1800,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanDecision sse_decode_box_autoadd_clean_decision(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_clean_decision(deserializer));
+  }
+
+  @protected
+  CleanPartChunk sse_decode_box_autoadd_clean_part_chunk(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_clean_part_chunk(deserializer));
+  }
+
+  @protected
   CleanQueue sse_decode_box_autoadd_clean_queue(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_clean_queue(deserializer));
+  }
+
+  @protected
+  CleanScanInput sse_decode_box_autoadd_clean_scan_input(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_clean_scan_input(deserializer));
   }
 
   @protected
@@ -1400,6 +1959,64 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanGroup sse_decode_clean_group(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_groupId = sse_decode_String(deserializer);
+    var var_members = sse_decode_list_clean_group_member(deserializer);
+    var var_reclaimableBytes = sse_decode_i_64(deserializer);
+    return CleanGroup(
+      groupId: var_groupId,
+      members: var_members,
+      reclaimableBytes: var_reclaimableBytes,
+    );
+  }
+
+  @protected
+  CleanGroupList sse_decode_clean_group_list(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_groups = sse_decode_list_clean_group(deserializer);
+    var var_notScanned = sse_decode_u_32(deserializer);
+    return CleanGroupList(groups: var_groups, notScanned: var_notScanned);
+  }
+
+  @protected
+  CleanGroupListKind sse_decode_clean_group_list_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return CleanGroupListKind.values[inner];
+  }
+
+  @protected
+  CleanGroupMember sse_decode_clean_group_member(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_item = sse_decode_clean_queue_item(deserializer);
+    var var_suggested = sse_decode_clean_decision(deserializer);
+    var var_current = sse_decode_opt_box_autoadd_clean_decision(deserializer);
+    return CleanGroupMember(
+      item: var_item,
+      suggested: var_suggested,
+      current: var_current,
+    );
+  }
+
+  @protected
+  CleanGroupResolution sse_decode_clean_group_resolution(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_sessionId = sse_decode_String(deserializer);
+    var var_kept = sse_decode_u_32(deserializer);
+    var var_removed = sse_decode_u_32(deserializer);
+    return CleanGroupResolution(
+      sessionId: var_sessionId,
+      kept: var_kept,
+      removed: var_removed,
+    );
+  }
+
+  @protected
   CleanLibraryStatus sse_decode_clean_library_status(
     SseDeserializer deserializer,
   ) {
@@ -1428,6 +2045,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return CleanMediaKind.values[inner];
+  }
+
+  @protected
+  CleanPartChunk sse_decode_clean_part_chunk(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_part_ = sse_decode_u_32(deserializer);
+    var var_offset = sse_decode_u_64(deserializer);
+    var var_partSize = sse_decode_u_64(deserializer);
+    var var_last = sse_decode_bool(deserializer);
+    return CleanPartChunk(
+      part_: var_part_,
+      offset: var_offset,
+      partSize: var_partSize,
+      last: var_last,
+    );
   }
 
   @protected
@@ -1482,6 +2114,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         var var_startMs = sse_decode_i_64(deserializer);
         var var_endMs = sse_decode_i_64(deserializer);
         return CleanQueue_Month(startMs: var_startMs, endMs: var_endMs);
+      case 4:
+        return CleanQueue_ScreenCaptures();
+      case 5:
+        return CleanQueue_LargeVideos();
+      case 6:
+        return CleanQueue_Identical();
       default:
         throw UnimplementedError('');
     }
@@ -1516,6 +2154,105 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       onDevice: var_onDevice,
       screenCapture: var_screenCapture,
     );
+  }
+
+  @protected
+  CleanScanBatch sse_decode_clean_scan_batch(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_work = sse_decode_list_clean_scan_work(deserializer);
+    var var_finished = sse_decode_bool(deserializer);
+    var var_progress = sse_decode_clean_scan_progress(deserializer);
+    return CleanScanBatch(
+      work: var_work,
+      finished: var_finished,
+      progress: var_progress,
+    );
+  }
+
+  @protected
+  CleanScanInput sse_decode_clean_scan_input(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var tag_ = sse_decode_i_32(deserializer);
+    switch (tag_) {
+      case 0:
+        var var_at = sse_decode_box_autoadd_clean_part_chunk(deserializer);
+        var var_bytes = sse_decode_list_prim_u_8_strict(deserializer);
+        return CleanScanInput_Chunk(at: var_at, bytes: var_bytes);
+      case 1:
+        var var_at = sse_decode_box_autoadd_clean_part_chunk(deserializer);
+        var var_bytes = sse_decode_list_prim_u_8_strict(deserializer);
+        var var_referenceBytes = sse_decode_list_prim_u_8_strict(deserializer);
+        return CleanScanInput_CompareChunk(
+          at: var_at,
+          bytes: var_bytes,
+          referenceBytes: var_referenceBytes,
+        );
+      case 2:
+        return CleanScanInput_Unreadable();
+      case 3:
+        return CleanScanInput_Changed();
+      default:
+        throw UnimplementedError('');
+    }
+  }
+
+  @protected
+  CleanScanKind sse_decode_clean_scan_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return CleanScanKind.values[inner];
+  }
+
+  @protected
+  CleanScanProgress sse_decode_clean_scan_progress(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_finished = sse_decode_u_32(deserializer);
+    var var_total = sse_decode_u_32(deserializer);
+    return CleanScanProgress(finished: var_finished, total: var_total);
+  }
+
+  @protected
+  CleanScanStarted sse_decode_clean_scan_started(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_scanId = sse_decode_String(deserializer);
+    var var_progress = sse_decode_clean_scan_progress(deserializer);
+    return CleanScanStarted(scanId: var_scanId, progress: var_progress);
+  }
+
+  @protected
+  CleanScanWork sse_decode_clean_scan_work(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var tag_ = sse_decode_i_32(deserializer);
+    switch (tag_) {
+      case 0:
+        var var_assetId = sse_decode_String(deserializer);
+        var var_platformId = sse_decode_String(deserializer);
+        var var_partCount = sse_decode_u_32(deserializer);
+        return CleanScanWork_Hash(
+          assetId: var_assetId,
+          platformId: var_platformId,
+          partCount: var_partCount,
+        );
+      case 1:
+        var var_assetId = sse_decode_String(deserializer);
+        var var_platformId = sse_decode_String(deserializer);
+        var var_referenceId = sse_decode_String(deserializer);
+        var var_referencePlatformId = sse_decode_String(deserializer);
+        var var_partCount = sse_decode_u_32(deserializer);
+        return CleanScanWork_Compare(
+          assetId: var_assetId,
+          platformId: var_platformId,
+          referenceId: var_referenceId,
+          referencePlatformId: var_referencePlatformId,
+          partCount: var_partCount,
+        );
+      default:
+        throw UnimplementedError('');
+    }
   }
 
   @protected
@@ -1692,6 +2429,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<CleanGroup> sse_decode_list_clean_group(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <CleanGroup>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_clean_group(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<CleanGroupMember> sse_decode_list_clean_group_member(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <CleanGroupMember>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_clean_group_member(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<CleanPendingBatch> sse_decode_list_clean_pending_batch(
     SseDeserializer deserializer,
   ) {
@@ -1715,6 +2478,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <CleanQueueItem>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_clean_queue_item(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<CleanScanKind> sse_decode_list_clean_scan_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <CleanScanKind>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_clean_scan_kind(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<CleanScanWork> sse_decode_list_clean_scan_work(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <CleanScanWork>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_clean_scan_work(deserializer));
     }
     return ans_;
   }
@@ -1759,6 +2550,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanDecision? sse_decode_opt_box_autoadd_clean_decision(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_clean_decision(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -1795,6 +2599,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   int sse_decode_u_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getUint32();
+  }
+
+  @protected
+  BigInt sse_decode_u_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getBigUint64();
   }
 
   @protected
@@ -1866,12 +2676,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_clean_decision(
+    CleanDecision self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_clean_decision(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_clean_part_chunk(
+    CleanPartChunk self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_clean_part_chunk(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_clean_queue(
     CleanQueue self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_clean_queue(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_clean_scan_input(
+    CleanScanInput self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_clean_scan_input(self, serializer);
   }
 
   @protected
@@ -1989,6 +2826,55 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_clean_group(CleanGroup self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.groupId, serializer);
+    sse_encode_list_clean_group_member(self.members, serializer);
+    sse_encode_i_64(self.reclaimableBytes, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_group_list(
+    CleanGroupList self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_clean_group(self.groups, serializer);
+    sse_encode_u_32(self.notScanned, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_group_list_kind(
+    CleanGroupListKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_group_member(
+    CleanGroupMember self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_clean_queue_item(self.item, serializer);
+    sse_encode_clean_decision(self.suggested, serializer);
+    sse_encode_opt_box_autoadd_clean_decision(self.current, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_group_resolution(
+    CleanGroupResolution self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.sessionId, serializer);
+    sse_encode_u_32(self.kept, serializer);
+    sse_encode_u_32(self.removed, serializer);
+  }
+
+  @protected
   void sse_encode_clean_library_status(
     CleanLibraryStatus self,
     SseSerializer serializer,
@@ -2016,6 +2902,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_part_chunk(
+    CleanPartChunk self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.part_, serializer);
+    sse_encode_u_64(self.offset, serializer);
+    sse_encode_u_64(self.partSize, serializer);
+    sse_encode_bool(self.last, serializer);
   }
 
   @protected
@@ -2057,6 +2955,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_encode_i_32(3, serializer);
         sse_encode_i_64(startMs, serializer);
         sse_encode_i_64(endMs, serializer);
+      case CleanQueue_ScreenCaptures():
+        sse_encode_i_32(4, serializer);
+      case CleanQueue_LargeVideos():
+        sse_encode_i_32(5, serializer);
+      case CleanQueue_Identical():
+        sse_encode_i_32(6, serializer);
     }
   }
 
@@ -2078,6 +2982,105 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_box_autoadd_i_64(self.byteSize, serializer);
     sse_encode_bool(self.onDevice, serializer);
     sse_encode_bool(self.screenCapture, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_scan_batch(
+    CleanScanBatch self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_clean_scan_work(self.work, serializer);
+    sse_encode_bool(self.finished, serializer);
+    sse_encode_clean_scan_progress(self.progress, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_scan_input(
+    CleanScanInput self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    switch (self) {
+      case CleanScanInput_Chunk(at: final at, bytes: final bytes):
+        sse_encode_i_32(0, serializer);
+        sse_encode_box_autoadd_clean_part_chunk(at, serializer);
+        sse_encode_list_prim_u_8_strict(bytes, serializer);
+      case CleanScanInput_CompareChunk(
+        at: final at,
+        bytes: final bytes,
+        referenceBytes: final referenceBytes,
+      ):
+        sse_encode_i_32(1, serializer);
+        sse_encode_box_autoadd_clean_part_chunk(at, serializer);
+        sse_encode_list_prim_u_8_strict(bytes, serializer);
+        sse_encode_list_prim_u_8_strict(referenceBytes, serializer);
+      case CleanScanInput_Unreadable():
+        sse_encode_i_32(2, serializer);
+      case CleanScanInput_Changed():
+        sse_encode_i_32(3, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_clean_scan_kind(
+    CleanScanKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_scan_progress(
+    CleanScanProgress self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.finished, serializer);
+    sse_encode_u_32(self.total, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_scan_started(
+    CleanScanStarted self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.scanId, serializer);
+    sse_encode_clean_scan_progress(self.progress, serializer);
+  }
+
+  @protected
+  void sse_encode_clean_scan_work(
+    CleanScanWork self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    switch (self) {
+      case CleanScanWork_Hash(
+        assetId: final assetId,
+        platformId: final platformId,
+        partCount: final partCount,
+      ):
+        sse_encode_i_32(0, serializer);
+        sse_encode_String(assetId, serializer);
+        sse_encode_String(platformId, serializer);
+        sse_encode_u_32(partCount, serializer);
+      case CleanScanWork_Compare(
+        assetId: final assetId,
+        platformId: final platformId,
+        referenceId: final referenceId,
+        referencePlatformId: final referencePlatformId,
+        partCount: final partCount,
+      ):
+        sse_encode_i_32(1, serializer);
+        sse_encode_String(assetId, serializer);
+        sse_encode_String(platformId, serializer);
+        sse_encode_String(referenceId, serializer);
+        sse_encode_String(referencePlatformId, serializer);
+        sse_encode_u_32(partCount, serializer);
+    }
   }
 
   @protected
@@ -2211,6 +3214,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_clean_group(
+    List<CleanGroup> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_clean_group(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_clean_group_member(
+    List<CleanGroupMember> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_clean_group_member(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_clean_pending_batch(
     List<CleanPendingBatch> self,
     SseSerializer serializer,
@@ -2231,6 +3258,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_clean_queue_item(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_clean_scan_kind(
+    List<CleanScanKind> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_clean_scan_kind(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_clean_scan_work(
+    List<CleanScanWork> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_clean_scan_work(item, serializer);
     }
   }
 
@@ -2279,6 +3330,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_clean_decision(
+    CleanDecision? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_clean_decision(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -2318,6 +3382,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_u_64(BigInt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putBigUint64(self);
+  }
+
+  @protected
   void sse_encode_u_8(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint8(self);
@@ -2354,17 +3424,40 @@ class CleanEngineImpl extends RustOpaque implements CleanEngine {
         RustLib.instance.api.rust_arc_decrement_strong_count_CleanEnginePtr,
   );
 
+  Future<CleanScanProgress> cancelScan({required String scanId}) => RustLib
+      .instance
+      .api
+      .crateApiEngineCleanEngineCancelScan(that: this, scanId: scanId);
+
   Future<void> closeSession({required String sessionId}) => RustLib.instance.api
       .crateApiEngineCleanEngineCloseSession(that: this, sessionId: sessionId);
 
   List<String> commandNames() =>
       RustLib.instance.api.crateApiEngineCleanEngineCommandNames(that: this);
 
+  Future<void> dismissGroup({required String groupId}) => RustLib.instance.api
+      .crateApiEngineCleanEngineDismissGroup(that: this, groupId: groupId);
+
   Future<CleanEngineInfo> engineInfo() =>
       RustLib.instance.api.crateApiEngineCleanEngineEngineInfo(that: this);
 
   Future<CleanLibraryStatus> libraryStatus() =>
       RustLib.instance.api.crateApiEngineCleanEngineLibraryStatus(that: this);
+
+  Future<CleanGroupList> listGroups({required CleanGroupListKind kind}) =>
+      RustLib.instance.api.crateApiEngineCleanEngineListGroups(
+        that: this,
+        kind: kind,
+      );
+
+  Future<CleanScanBatch> nextScanWork({
+    required String scanId,
+    required int limit,
+  }) => RustLib.instance.api.crateApiEngineCleanEngineNextScanWork(
+    that: this,
+    scanId: scanId,
+    limit: limit,
+  );
 
   Future<List<CleanPendingBatch>> pendingBatches() =>
       RustLib.instance.api.crateApiEngineCleanEnginePendingBatches(that: this);
@@ -2392,6 +3485,15 @@ class CleanEngineImpl extends RustOpaque implements CleanEngine {
     decision: decision,
   );
 
+  Future<CleanGroupResolution> resolveGroup({
+    required String groupId,
+    required List<String> keep,
+  }) => RustLib.instance.api.crateApiEngineCleanEngineResolveGroup(
+    that: this,
+    groupId: groupId,
+    keep: keep,
+  );
+
   Future<CleanSessionSnapshot> resumeSession({required String sessionId}) =>
       RustLib.instance.api.crateApiEngineCleanEngineResumeSession(
         that: this,
@@ -2409,6 +3511,12 @@ class CleanEngineImpl extends RustOpaque implements CleanEngine {
     failed: failed,
   );
 
+  Future<CleanScanStarted> startScan({required List<CleanScanKind> kinds}) =>
+      RustLib.instance.api.crateApiEngineCleanEngineStartScan(
+        that: this,
+        kinds: kinds,
+      );
+
   Future<CleanSessionSnapshot> startSession({
     required CleanQueue queue,
     required CleanMediaFilter filter,
@@ -2416,6 +3524,17 @@ class CleanEngineImpl extends RustOpaque implements CleanEngine {
     that: this,
     queue: queue,
     filter: filter,
+  );
+
+  Future<CleanScanProgress> submitScanInput({
+    required String scanId,
+    required String assetId,
+    required CleanScanInput input,
+  }) => RustLib.instance.api.crateApiEngineCleanEngineSubmitScanInput(
+    that: this,
+    scanId: scanId,
+    assetId: assetId,
+    input: input,
   );
 
   Future<CleanSyncCounts> syncLibraryPage({required CleanSyncPage page}) =>

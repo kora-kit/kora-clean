@@ -25,6 +25,9 @@ extension ReviewText on AppLocalizations {
     OldestQueue() => queueOldest,
     LargestQueue() => queueLargest,
     MonthQueue(:final year, :final month) => queueMonth(DateTime(year, month)),
+    ScreenCaptureQueue() => queueScreenCaptures,
+    LargeVideoQueue() => queueLargeVideos,
+    IdenticalQueue() => queueIdentical,
   };
 
   String filterTitle(MediaFilter filter) => switch (filter) {

@@ -56,14 +56,17 @@ extension CleanQueuePatterns on CleanQueue {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CleanQueue_Newest value)?  newest,TResult Function( CleanQueue_Oldest value)?  oldest,TResult Function( CleanQueue_Largest value)?  largest,TResult Function( CleanQueue_Month value)?  month,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CleanQueue_Newest value)?  newest,TResult Function( CleanQueue_Oldest value)?  oldest,TResult Function( CleanQueue_Largest value)?  largest,TResult Function( CleanQueue_Month value)?  month,TResult Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult Function( CleanQueue_LargeVideos value)?  largeVideos,TResult Function( CleanQueue_Identical value)?  identical,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
 return newest(_that);case CleanQueue_Oldest() when oldest != null:
 return oldest(_that);case CleanQueue_Largest() when largest != null:
 return largest(_that);case CleanQueue_Month() when month != null:
-return month(_that);case _:
+return month(_that);case CleanQueue_ScreenCaptures() when screenCaptures != null:
+return screenCaptures(_that);case CleanQueue_LargeVideos() when largeVideos != null:
+return largeVideos(_that);case CleanQueue_Identical() when identical != null:
+return identical(_that);case _:
   return orElse();
 
 }
@@ -81,14 +84,17 @@ return month(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CleanQueue_Newest value)  newest,required TResult Function( CleanQueue_Oldest value)  oldest,required TResult Function( CleanQueue_Largest value)  largest,required TResult Function( CleanQueue_Month value)  month,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CleanQueue_Newest value)  newest,required TResult Function( CleanQueue_Oldest value)  oldest,required TResult Function( CleanQueue_Largest value)  largest,required TResult Function( CleanQueue_Month value)  month,required TResult Function( CleanQueue_ScreenCaptures value)  screenCaptures,required TResult Function( CleanQueue_LargeVideos value)  largeVideos,required TResult Function( CleanQueue_Identical value)  identical,}){
 final _that = this;
 switch (_that) {
 case CleanQueue_Newest():
 return newest(_that);case CleanQueue_Oldest():
 return oldest(_that);case CleanQueue_Largest():
 return largest(_that);case CleanQueue_Month():
-return month(_that);}
+return month(_that);case CleanQueue_ScreenCaptures():
+return screenCaptures(_that);case CleanQueue_LargeVideos():
+return largeVideos(_that);case CleanQueue_Identical():
+return identical(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -102,14 +108,17 @@ return month(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CleanQueue_Newest value)?  newest,TResult? Function( CleanQueue_Oldest value)?  oldest,TResult? Function( CleanQueue_Largest value)?  largest,TResult? Function( CleanQueue_Month value)?  month,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CleanQueue_Newest value)?  newest,TResult? Function( CleanQueue_Oldest value)?  oldest,TResult? Function( CleanQueue_Largest value)?  largest,TResult? Function( CleanQueue_Month value)?  month,TResult? Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult? Function( CleanQueue_LargeVideos value)?  largeVideos,TResult? Function( CleanQueue_Identical value)?  identical,}){
 final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
 return newest(_that);case CleanQueue_Oldest() when oldest != null:
 return oldest(_that);case CleanQueue_Largest() when largest != null:
 return largest(_that);case CleanQueue_Month() when month != null:
-return month(_that);case _:
+return month(_that);case CleanQueue_ScreenCaptures() when screenCaptures != null:
+return screenCaptures(_that);case CleanQueue_LargeVideos() when largeVideos != null:
+return largeVideos(_that);case CleanQueue_Identical() when identical != null:
+return identical(_that);case _:
   return null;
 
 }
@@ -126,13 +135,16 @@ return month(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
 return newest();case CleanQueue_Oldest() when oldest != null:
 return oldest();case CleanQueue_Largest() when largest != null:
 return largest();case CleanQueue_Month() when month != null:
-return month(_that.startMs,_that.endMs);case _:
+return month(_that.startMs,_that.endMs);case CleanQueue_ScreenCaptures() when screenCaptures != null:
+return screenCaptures();case CleanQueue_LargeVideos() when largeVideos != null:
+return largeVideos();case CleanQueue_Identical() when identical != null:
+return identical();case _:
   return orElse();
 
 }
@@ -150,13 +162,16 @@ return month(_that.startMs,_that.endMs);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)  month,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,}) {final _that = this;
 switch (_that) {
 case CleanQueue_Newest():
 return newest();case CleanQueue_Oldest():
 return oldest();case CleanQueue_Largest():
 return largest();case CleanQueue_Month():
-return month(_that.startMs,_that.endMs);}
+return month(_that.startMs,_that.endMs);case CleanQueue_ScreenCaptures():
+return screenCaptures();case CleanQueue_LargeVideos():
+return largeVideos();case CleanQueue_Identical():
+return identical();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -170,13 +185,16 @@ return month(_that.startMs,_that.endMs);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,}) {final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
 return newest();case CleanQueue_Oldest() when oldest != null:
 return oldest();case CleanQueue_Largest() when largest != null:
 return largest();case CleanQueue_Month() when month != null:
-return month(_that.startMs,_that.endMs);case _:
+return month(_that.startMs,_that.endMs);case CleanQueue_ScreenCaptures() when screenCaptures != null:
+return screenCaptures();case CleanQueue_LargeVideos() when largeVideos != null:
+return largeVideos();case CleanQueue_Identical() when identical != null:
+return identical();case _:
   return null;
 
 }
@@ -349,5 +367,101 @@ as PlatformInt64,
 
 
 }
+
+/// @nodoc
+
+
+class CleanQueue_ScreenCaptures extends CleanQueue {
+  const CleanQueue_ScreenCaptures(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_ScreenCaptures);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanQueue.screenCaptures()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CleanQueue_LargeVideos extends CleanQueue {
+  const CleanQueue_LargeVideos(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_LargeVideos);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanQueue.largeVideos()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CleanQueue_Identical extends CleanQueue {
+  const CleanQueue_Identical(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_Identical);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanQueue.identical()';
+}
+
+
+}
+
+
+
 
 // dart format on

@@ -40,7 +40,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1968106623;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 150542577;
 
 // Section: executor
 
@@ -48,6 +48,49 @@ flutter_rust_bridge::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
+fn wire__crate__api__engine__CleanEngine_cancel_scan_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CleanEngine_cancel_scan",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that =
+                <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CleanEngine>>>::sse_decode(
+                    &mut deserializer,
+                );
+            let api_scan_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::engine::CleanFailure>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false),
+                    ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::CleanEngine::cancel_scan(&*api_that_guard, api_scan_id)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__engine__CleanEngine_close_session_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -130,6 +173,49 @@ fn wire__crate__api__engine__CleanEngine_command_names_impl(
         },
     )
 }
+fn wire__crate__api__engine__CleanEngine_dismiss_group_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CleanEngine_dismiss_group",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that =
+                <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CleanEngine>>>::sse_decode(
+                    &mut deserializer,
+                );
+            let api_group_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::engine::CleanFailure>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false),
+                    ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::CleanEngine::dismiss_group(&*api_that_guard, api_group_id)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__engine__CleanEngine_engine_info_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -208,6 +294,94 @@ fn wire__crate__api__engine__CleanEngine_library_status_impl(
                     }
                     let api_that_guard = api_that_guard.unwrap();
                     let output_ok = crate::api::engine::CleanEngine::library_status(&*api_that_guard)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__CleanEngine_list_groups_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CleanEngine_list_groups",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that =
+                <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CleanEngine>>>::sse_decode(
+                    &mut deserializer,
+                );
+            let api_kind = <crate::api::easy_wins::CleanGroupListKind>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::engine::CleanFailure>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false),
+                    ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::CleanEngine::list_groups(&*api_that_guard, api_kind)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__CleanEngine_next_scan_work_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CleanEngine_next_scan_work",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that =
+                <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CleanEngine>>>::sse_decode(
+                    &mut deserializer,
+                );
+            let api_scan_id = <String>::sse_decode(&mut deserializer);
+            let api_limit = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::engine::CleanFailure>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false),
+                    ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        crate::api::engine::CleanEngine::next_scan_work(&*api_that_guard, api_scan_id, api_limit)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -425,6 +599,51 @@ fn wire__crate__api__engine__CleanEngine_record_decision_impl(
         },
     )
 }
+fn wire__crate__api__engine__CleanEngine_resolve_group_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CleanEngine_resolve_group",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that =
+                <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CleanEngine>>>::sse_decode(
+                    &mut deserializer,
+                );
+            let api_group_id = <String>::sse_decode(&mut deserializer);
+            let api_keep = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::engine::CleanFailure>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false),
+                    ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        crate::api::engine::CleanEngine::resolve_group(&*api_that_guard, api_group_id, api_keep)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__engine__CleanEngine_resume_session_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -518,6 +737,49 @@ fn wire__crate__api__engine__CleanEngine_settle_batch_impl(
         },
     )
 }
+fn wire__crate__api__engine__CleanEngine_start_scan_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CleanEngine_start_scan",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that =
+                <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CleanEngine>>>::sse_decode(
+                    &mut deserializer,
+                );
+            let api_kinds = <Vec<crate::api::easy_wins::CleanScanKind>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::engine::CleanFailure>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false),
+                    ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::CleanEngine::start_scan(&*api_that_guard, api_kinds)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__engine__CleanEngine_start_session_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -557,6 +819,56 @@ fn wire__crate__api__engine__CleanEngine_start_session_impl(
                     let api_that_guard = api_that_guard.unwrap();
                     let output_ok =
                         crate::api::engine::CleanEngine::start_session(&*api_that_guard, api_queue, api_filter)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__CleanEngine_submit_scan_input_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "CleanEngine_submit_scan_input",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_)
+            };
+            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that =
+                <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CleanEngine>>>::sse_decode(
+                    &mut deserializer,
+                );
+            let api_scan_id = <String>::sse_decode(&mut deserializer);
+            let api_asset_id = <String>::sse_decode(&mut deserializer);
+            let api_input = <crate::api::easy_wins::CleanScanInput>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::engine::CleanFailure>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false),
+                    ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::CleanEngine::submit_scan_input(
+                        &*api_that_guard,
+                        api_scan_id,
+                        api_asset_id,
+                        api_input,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -869,6 +1181,71 @@ impl SseDecode for crate::api::engine::CleanFailure {
     }
 }
 
+impl SseDecode for crate::api::easy_wins::CleanGroup {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_groupId = <String>::sse_decode(deserializer);
+        let mut var_members = <Vec<crate::api::easy_wins::CleanGroupMember>>::sse_decode(deserializer);
+        let mut var_reclaimableBytes = <i64>::sse_decode(deserializer);
+        return crate::api::easy_wins::CleanGroup {
+            group_id: var_groupId,
+            members: var_members,
+            reclaimable_bytes: var_reclaimableBytes,
+        };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanGroupList {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_groups = <Vec<crate::api::easy_wins::CleanGroup>>::sse_decode(deserializer);
+        let mut var_notScanned = <u32>::sse_decode(deserializer);
+        return crate::api::easy_wins::CleanGroupList {
+            groups: var_groups,
+            not_scanned: var_notScanned,
+        };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanGroupListKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::easy_wins::CleanGroupListKind::Identical,
+            _ => unreachable!("Invalid variant for CleanGroupListKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanGroupMember {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_item = <crate::api::review::CleanQueueItem>::sse_decode(deserializer);
+        let mut var_suggested = <crate::api::review::CleanDecision>::sse_decode(deserializer);
+        let mut var_current = <Option<crate::api::review::CleanDecision>>::sse_decode(deserializer);
+        return crate::api::easy_wins::CleanGroupMember {
+            item: var_item,
+            suggested: var_suggested,
+            current: var_current,
+        };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanGroupResolution {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_sessionId = <String>::sse_decode(deserializer);
+        let mut var_kept = <u32>::sse_decode(deserializer);
+        let mut var_removed = <u32>::sse_decode(deserializer);
+        return crate::api::easy_wins::CleanGroupResolution {
+            session_id: var_sessionId,
+            kept: var_kept,
+            removed: var_removed,
+        };
+    }
+}
+
 impl SseDecode for crate::api::library::CleanLibraryStatus {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -906,6 +1283,22 @@ impl SseDecode for crate::api::library::CleanMediaKind {
             0 => crate::api::library::CleanMediaKind::Photo,
             1 => crate::api::library::CleanMediaKind::Video,
             _ => unreachable!("Invalid variant for CleanMediaKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanPartChunk {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_part_ = <u32>::sse_decode(deserializer);
+        let mut var_offset = <u64>::sse_decode(deserializer);
+        let mut var_partSize = <u64>::sse_decode(deserializer);
+        let mut var_last = <bool>::sse_decode(deserializer);
+        return crate::api::easy_wins::CleanPartChunk {
+            part: var_part_,
+            offset: var_offset,
+            part_size: var_partSize,
+            last: var_last,
         };
     }
 }
@@ -966,6 +1359,15 @@ impl SseDecode for crate::api::review::CleanQueue {
                     end_ms: var_endMs,
                 };
             }
+            4 => {
+                return crate::api::review::CleanQueue::ScreenCaptures;
+            }
+            5 => {
+                return crate::api::review::CleanQueue::LargeVideos;
+            }
+            6 => {
+                return crate::api::review::CleanQueue::Identical;
+            }
             _ => {
                 unimplemented!("");
             }
@@ -1002,6 +1404,127 @@ impl SseDecode for crate::api::review::CleanQueueItem {
             on_device: var_onDevice,
             screen_capture: var_screenCapture,
         };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanScanBatch {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_work = <Vec<crate::api::easy_wins::CleanScanWork>>::sse_decode(deserializer);
+        let mut var_finished = <bool>::sse_decode(deserializer);
+        let mut var_progress = <crate::api::easy_wins::CleanScanProgress>::sse_decode(deserializer);
+        return crate::api::easy_wins::CleanScanBatch {
+            work: var_work,
+            finished: var_finished,
+            progress: var_progress,
+        };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanScanInput {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                let mut var_at = <crate::api::easy_wins::CleanPartChunk>::sse_decode(deserializer);
+                let mut var_bytes = <Vec<u8>>::sse_decode(deserializer);
+                return crate::api::easy_wins::CleanScanInput::Chunk {
+                    at: var_at,
+                    bytes: var_bytes,
+                };
+            }
+            1 => {
+                let mut var_at = <crate::api::easy_wins::CleanPartChunk>::sse_decode(deserializer);
+                let mut var_bytes = <Vec<u8>>::sse_decode(deserializer);
+                let mut var_referenceBytes = <Vec<u8>>::sse_decode(deserializer);
+                return crate::api::easy_wins::CleanScanInput::CompareChunk {
+                    at: var_at,
+                    bytes: var_bytes,
+                    reference_bytes: var_referenceBytes,
+                };
+            }
+            2 => {
+                return crate::api::easy_wins::CleanScanInput::Unreadable;
+            }
+            3 => {
+                return crate::api::easy_wins::CleanScanInput::Changed;
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanScanKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::easy_wins::CleanScanKind::Identical,
+            _ => unreachable!("Invalid variant for CleanScanKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanScanProgress {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_finished = <u32>::sse_decode(deserializer);
+        let mut var_total = <u32>::sse_decode(deserializer);
+        return crate::api::easy_wins::CleanScanProgress {
+            finished: var_finished,
+            total: var_total,
+        };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanScanStarted {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_scanId = <String>::sse_decode(deserializer);
+        let mut var_progress = <crate::api::easy_wins::CleanScanProgress>::sse_decode(deserializer);
+        return crate::api::easy_wins::CleanScanStarted {
+            scan_id: var_scanId,
+            progress: var_progress,
+        };
+    }
+}
+
+impl SseDecode for crate::api::easy_wins::CleanScanWork {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                let mut var_assetId = <String>::sse_decode(deserializer);
+                let mut var_platformId = <String>::sse_decode(deserializer);
+                let mut var_partCount = <u32>::sse_decode(deserializer);
+                return crate::api::easy_wins::CleanScanWork::Hash {
+                    asset_id: var_assetId,
+                    platform_id: var_platformId,
+                    part_count: var_partCount,
+                };
+            }
+            1 => {
+                let mut var_assetId = <String>::sse_decode(deserializer);
+                let mut var_platformId = <String>::sse_decode(deserializer);
+                let mut var_referenceId = <String>::sse_decode(deserializer);
+                let mut var_referencePlatformId = <String>::sse_decode(deserializer);
+                let mut var_partCount = <u32>::sse_decode(deserializer);
+                return crate::api::easy_wins::CleanScanWork::Compare {
+                    asset_id: var_assetId,
+                    platform_id: var_platformId,
+                    reference_id: var_referenceId,
+                    reference_platform_id: var_referencePlatformId,
+                    part_count: var_partCount,
+                };
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
     }
 }
 
@@ -1182,6 +1705,30 @@ impl SseDecode for Vec<crate::api::library::CleanAssetMetadata> {
     }
 }
 
+impl SseDecode for Vec<crate::api::easy_wins::CleanGroup> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::easy_wins::CleanGroup>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::easy_wins::CleanGroupMember> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::easy_wins::CleanGroupMember>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::review::CleanPendingBatch> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1201,6 +1748,30 @@ impl SseDecode for Vec<crate::api::review::CleanQueueItem> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::review::CleanQueueItem>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::easy_wins::CleanScanKind> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::easy_wins::CleanScanKind>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::easy_wins::CleanScanWork> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::easy_wins::CleanScanWork>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -1235,6 +1806,17 @@ impl SseDecode for Option<String> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<String>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::review::CleanDecision> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::review::CleanDecision>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -1281,6 +1863,13 @@ impl SseDecode for u32 {
     }
 }
 
+impl SseDecode for u64 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_u64::<NativeEndian>().unwrap()
+    }
+}
+
 impl SseDecode for u8 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1309,20 +1898,27 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        1 => wire__crate__api__engine__CleanEngine_close_session_impl(port, ptr, rust_vec_len, data_len),
-        3 => wire__crate__api__engine__CleanEngine_engine_info_impl(port, ptr, rust_vec_len, data_len),
-        4 => wire__crate__api__engine__CleanEngine_library_status_impl(port, ptr, rust_vec_len, data_len),
-        5 => wire__crate__api__engine__CleanEngine_open_impl(port, ptr, rust_vec_len, data_len),
-        6 => wire__crate__api__engine__CleanEngine_pending_batches_impl(port, ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__engine__CleanEngine_prepare_batch_impl(port, ptr, rust_vec_len, data_len),
-        8 => wire__crate__api__engine__CleanEngine_read_stats_impl(port, ptr, rust_vec_len, data_len),
-        9 => wire__crate__api__engine__CleanEngine_record_decision_impl(port, ptr, rust_vec_len, data_len),
-        10 => wire__crate__api__engine__CleanEngine_resume_session_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__engine__CleanEngine_settle_batch_impl(port, ptr, rust_vec_len, data_len),
-        12 => wire__crate__api__engine__CleanEngine_start_session_impl(port, ptr, rust_vec_len, data_len),
-        13 => wire__crate__api__engine__CleanEngine_sync_library_page_impl(port, ptr, rust_vec_len, data_len),
-        14 => wire__crate__api__engine__CleanEngine_tray_items_impl(port, ptr, rust_vec_len, data_len),
-        15 => wire__crate__api__engine__CleanEngine_undo_decision_impl(port, ptr, rust_vec_len, data_len),
+        1 => wire__crate__api__engine__CleanEngine_cancel_scan_impl(port, ptr, rust_vec_len, data_len),
+        2 => wire__crate__api__engine__CleanEngine_close_session_impl(port, ptr, rust_vec_len, data_len),
+        4 => wire__crate__api__engine__CleanEngine_dismiss_group_impl(port, ptr, rust_vec_len, data_len),
+        5 => wire__crate__api__engine__CleanEngine_engine_info_impl(port, ptr, rust_vec_len, data_len),
+        6 => wire__crate__api__engine__CleanEngine_library_status_impl(port, ptr, rust_vec_len, data_len),
+        7 => wire__crate__api__engine__CleanEngine_list_groups_impl(port, ptr, rust_vec_len, data_len),
+        8 => wire__crate__api__engine__CleanEngine_next_scan_work_impl(port, ptr, rust_vec_len, data_len),
+        9 => wire__crate__api__engine__CleanEngine_open_impl(port, ptr, rust_vec_len, data_len),
+        10 => wire__crate__api__engine__CleanEngine_pending_batches_impl(port, ptr, rust_vec_len, data_len),
+        11 => wire__crate__api__engine__CleanEngine_prepare_batch_impl(port, ptr, rust_vec_len, data_len),
+        12 => wire__crate__api__engine__CleanEngine_read_stats_impl(port, ptr, rust_vec_len, data_len),
+        13 => wire__crate__api__engine__CleanEngine_record_decision_impl(port, ptr, rust_vec_len, data_len),
+        14 => wire__crate__api__engine__CleanEngine_resolve_group_impl(port, ptr, rust_vec_len, data_len),
+        15 => wire__crate__api__engine__CleanEngine_resume_session_impl(port, ptr, rust_vec_len, data_len),
+        16 => wire__crate__api__engine__CleanEngine_settle_batch_impl(port, ptr, rust_vec_len, data_len),
+        17 => wire__crate__api__engine__CleanEngine_start_scan_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__engine__CleanEngine_start_session_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__crate__api__engine__CleanEngine_submit_scan_input_impl(port, ptr, rust_vec_len, data_len),
+        20 => wire__crate__api__engine__CleanEngine_sync_library_page_impl(port, ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__engine__CleanEngine_tray_items_impl(port, ptr, rust_vec_len, data_len),
+        22 => wire__crate__api__engine__CleanEngine_undo_decision_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -1335,7 +1931,7 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        2 => wire__crate__api__engine__CleanEngine_command_names_impl(ptr, rust_vec_len, data_len),
+        3 => wire__crate__api__engine__CleanEngine_command_names_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -1517,6 +2113,96 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::engine::CleanFailure> for cra
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanGroup {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.group_id.into_into_dart().into_dart(),
+            self.members.into_into_dart().into_dart(),
+            self.reclaimable_bytes.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanGroup {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanGroup> for crate::api::easy_wins::CleanGroup {
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanGroup {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanGroupList {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.groups.into_into_dart().into_dart(),
+            self.not_scanned.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanGroupList {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanGroupList>
+    for crate::api::easy_wins::CleanGroupList
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanGroupList {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanGroupListKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Identical => 0.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanGroupListKind {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanGroupListKind>
+    for crate::api::easy_wins::CleanGroupListKind
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanGroupListKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanGroupMember {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.item.into_into_dart().into_dart(),
+            self.suggested.into_into_dart().into_dart(),
+            self.current.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanGroupMember {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanGroupMember>
+    for crate::api::easy_wins::CleanGroupMember
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanGroupMember {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanGroupResolution {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.session_id.into_into_dart().into_dart(),
+            self.kept.into_into_dart().into_dart(),
+            self.removed.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanGroupResolution {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanGroupResolution>
+    for crate::api::easy_wins::CleanGroupResolution
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanGroupResolution {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::library::CleanLibraryStatus {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -1566,6 +2252,26 @@ impl flutter_rust_bridge::IntoDart for crate::api::library::CleanMediaKind {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::library::CleanMediaKind {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::library::CleanMediaKind> for crate::api::library::CleanMediaKind {
     fn into_into_dart(self) -> crate::api::library::CleanMediaKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanPartChunk {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.part.into_into_dart().into_dart(),
+            self.offset.into_into_dart().into_dart(),
+            self.part_size.into_into_dart().into_dart(),
+            self.last.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanPartChunk {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanPartChunk>
+    for crate::api::easy_wins::CleanPartChunk
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanPartChunk {
         self
     }
 }
@@ -1623,6 +2329,9 @@ impl flutter_rust_bridge::IntoDart for crate::api::review::CleanQueue {
                 end_ms.into_into_dart().into_dart(),
             ]
             .into_dart(),
+            crate::api::review::CleanQueue::ScreenCaptures => [4.into_dart()].into_dart(),
+            crate::api::review::CleanQueue::LargeVideos => [5.into_dart()].into_dart(),
+            crate::api::review::CleanQueue::Identical => [6.into_dart()].into_dart(),
             _ => {
                 unimplemented!("");
             }
@@ -1658,6 +2367,155 @@ impl flutter_rust_bridge::IntoDart for crate::api::review::CleanQueueItem {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::review::CleanQueueItem {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::review::CleanQueueItem> for crate::api::review::CleanQueueItem {
     fn into_into_dart(self) -> crate::api::review::CleanQueueItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanScanBatch {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.work.into_into_dart().into_dart(),
+            self.finished.into_into_dart().into_dart(),
+            self.progress.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanScanBatch {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanScanBatch>
+    for crate::api::easy_wins::CleanScanBatch
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanScanBatch {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanScanInput {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            crate::api::easy_wins::CleanScanInput::Chunk { at, bytes } => [
+                0.into_dart(),
+                at.into_into_dart().into_dart(),
+                bytes.into_into_dart().into_dart(),
+            ]
+            .into_dart(),
+            crate::api::easy_wins::CleanScanInput::CompareChunk {
+                at,
+                bytes,
+                reference_bytes,
+            } => [
+                1.into_dart(),
+                at.into_into_dart().into_dart(),
+                bytes.into_into_dart().into_dart(),
+                reference_bytes.into_into_dart().into_dart(),
+            ]
+            .into_dart(),
+            crate::api::easy_wins::CleanScanInput::Unreadable => [2.into_dart()].into_dart(),
+            crate::api::easy_wins::CleanScanInput::Changed => [3.into_dart()].into_dart(),
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanScanInput {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanScanInput>
+    for crate::api::easy_wins::CleanScanInput
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanScanInput {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanScanKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Identical => 0.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanScanKind {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanScanKind> for crate::api::easy_wins::CleanScanKind {
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanScanKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanScanProgress {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.finished.into_into_dart().into_dart(),
+            self.total.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanScanProgress {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanScanProgress>
+    for crate::api::easy_wins::CleanScanProgress
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanScanProgress {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanScanStarted {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.scan_id.into_into_dart().into_dart(),
+            self.progress.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanScanStarted {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanScanStarted>
+    for crate::api::easy_wins::CleanScanStarted
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanScanStarted {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanScanWork {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            crate::api::easy_wins::CleanScanWork::Hash {
+                asset_id,
+                platform_id,
+                part_count,
+            } => [
+                0.into_dart(),
+                asset_id.into_into_dart().into_dart(),
+                platform_id.into_into_dart().into_dart(),
+                part_count.into_into_dart().into_dart(),
+            ]
+            .into_dart(),
+            crate::api::easy_wins::CleanScanWork::Compare {
+                asset_id,
+                platform_id,
+                reference_id,
+                reference_platform_id,
+                part_count,
+            } => [
+                1.into_dart(),
+                asset_id.into_into_dart().into_dart(),
+                platform_id.into_into_dart().into_dart(),
+                reference_id.into_into_dart().into_dart(),
+                reference_platform_id.into_into_dart().into_dart(),
+                part_count.into_into_dart().into_dart(),
+            ]
+            .into_dart(),
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanScanWork {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanScanWork> for crate::api::easy_wins::CleanScanWork {
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanScanWork {
         self
     }
 }
@@ -1955,6 +2813,56 @@ impl SseEncode for crate::api::engine::CleanFailure {
     }
 }
 
+impl SseEncode for crate::api::easy_wins::CleanGroup {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.group_id, serializer);
+        <Vec<crate::api::easy_wins::CleanGroupMember>>::sse_encode(self.members, serializer);
+        <i64>::sse_encode(self.reclaimable_bytes, serializer);
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanGroupList {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::easy_wins::CleanGroup>>::sse_encode(self.groups, serializer);
+        <u32>::sse_encode(self.not_scanned, serializer);
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanGroupListKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::easy_wins::CleanGroupListKind::Identical => 0,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanGroupMember {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::review::CleanQueueItem>::sse_encode(self.item, serializer);
+        <crate::api::review::CleanDecision>::sse_encode(self.suggested, serializer);
+        <Option<crate::api::review::CleanDecision>>::sse_encode(self.current, serializer);
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanGroupResolution {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.session_id, serializer);
+        <u32>::sse_encode(self.kept, serializer);
+        <u32>::sse_encode(self.removed, serializer);
+    }
+}
+
 impl SseEncode for crate::api::library::CleanLibraryStatus {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1998,6 +2906,16 @@ impl SseEncode for crate::api::library::CleanMediaKind {
     }
 }
 
+impl SseEncode for crate::api::easy_wins::CleanPartChunk {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.part, serializer);
+        <u64>::sse_encode(self.offset, serializer);
+        <u64>::sse_encode(self.part_size, serializer);
+        <bool>::sse_encode(self.last, serializer);
+    }
+}
+
 impl SseEncode for crate::api::review::CleanPendingBatch {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -2037,6 +2955,15 @@ impl SseEncode for crate::api::review::CleanQueue {
                 <i64>::sse_encode(start_ms, serializer);
                 <i64>::sse_encode(end_ms, serializer);
             }
+            crate::api::review::CleanQueue::ScreenCaptures => {
+                <i32>::sse_encode(4, serializer);
+            }
+            crate::api::review::CleanQueue::LargeVideos => {
+                <i32>::sse_encode(5, serializer);
+            }
+            crate::api::review::CleanQueue::Identical => {
+                <i32>::sse_encode(6, serializer);
+            }
             _ => {
                 unimplemented!("");
             }
@@ -2059,6 +2986,113 @@ impl SseEncode for crate::api::review::CleanQueueItem {
         <Option<i64>>::sse_encode(self.byte_size, serializer);
         <bool>::sse_encode(self.on_device, serializer);
         <bool>::sse_encode(self.screen_capture, serializer);
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanScanBatch {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::easy_wins::CleanScanWork>>::sse_encode(self.work, serializer);
+        <bool>::sse_encode(self.finished, serializer);
+        <crate::api::easy_wins::CleanScanProgress>::sse_encode(self.progress, serializer);
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanScanInput {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        match self {
+            crate::api::easy_wins::CleanScanInput::Chunk { at, bytes } => {
+                <i32>::sse_encode(0, serializer);
+                <crate::api::easy_wins::CleanPartChunk>::sse_encode(at, serializer);
+                <Vec<u8>>::sse_encode(bytes, serializer);
+            }
+            crate::api::easy_wins::CleanScanInput::CompareChunk {
+                at,
+                bytes,
+                reference_bytes,
+            } => {
+                <i32>::sse_encode(1, serializer);
+                <crate::api::easy_wins::CleanPartChunk>::sse_encode(at, serializer);
+                <Vec<u8>>::sse_encode(bytes, serializer);
+                <Vec<u8>>::sse_encode(reference_bytes, serializer);
+            }
+            crate::api::easy_wins::CleanScanInput::Unreadable => {
+                <i32>::sse_encode(2, serializer);
+            }
+            crate::api::easy_wins::CleanScanInput::Changed => {
+                <i32>::sse_encode(3, serializer);
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanScanKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::easy_wins::CleanScanKind::Identical => 0,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanScanProgress {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.finished, serializer);
+        <u32>::sse_encode(self.total, serializer);
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanScanStarted {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.scan_id, serializer);
+        <crate::api::easy_wins::CleanScanProgress>::sse_encode(self.progress, serializer);
+    }
+}
+
+impl SseEncode for crate::api::easy_wins::CleanScanWork {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        match self {
+            crate::api::easy_wins::CleanScanWork::Hash {
+                asset_id,
+                platform_id,
+                part_count,
+            } => {
+                <i32>::sse_encode(0, serializer);
+                <String>::sse_encode(asset_id, serializer);
+                <String>::sse_encode(platform_id, serializer);
+                <u32>::sse_encode(part_count, serializer);
+            }
+            crate::api::easy_wins::CleanScanWork::Compare {
+                asset_id,
+                platform_id,
+                reference_id,
+                reference_platform_id,
+                part_count,
+            } => {
+                <i32>::sse_encode(1, serializer);
+                <String>::sse_encode(asset_id, serializer);
+                <String>::sse_encode(platform_id, serializer);
+                <String>::sse_encode(reference_id, serializer);
+                <String>::sse_encode(reference_platform_id, serializer);
+                <u32>::sse_encode(part_count, serializer);
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
     }
 }
 
@@ -2183,6 +3217,26 @@ impl SseEncode for Vec<crate::api::library::CleanAssetMetadata> {
     }
 }
 
+impl SseEncode for Vec<crate::api::easy_wins::CleanGroup> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::easy_wins::CleanGroup>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::easy_wins::CleanGroupMember> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::easy_wins::CleanGroupMember>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::review::CleanPendingBatch> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -2199,6 +3253,26 @@ impl SseEncode for Vec<crate::api::review::CleanQueueItem> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::review::CleanQueueItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::easy_wins::CleanScanKind> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::easy_wins::CleanScanKind>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::easy_wins::CleanScanWork> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::easy_wins::CleanScanWork>::sse_encode(item, serializer);
         }
     }
 }
@@ -2229,6 +3303,16 @@ impl SseEncode for Option<String> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <String>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::review::CleanDecision> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::review::CleanDecision>::sse_encode(value, serializer);
         }
     }
 }
@@ -2267,6 +3351,13 @@ impl SseEncode for u32 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         serializer.cursor.write_u32::<NativeEndian>(self).unwrap();
+    }
+}
+
+impl SseEncode for u64 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer.cursor.write_u64::<NativeEndian>(self).unwrap();
     }
 }
 

@@ -1,4 +1,5 @@
 import 'package:brick_clean/app/review_route.dart';
+import 'package:brick_clean/features/easy_wins/presentation/easy_wins_screen.dart';
 import 'package:brick_clean/features/library_access/presentation/library_screen.dart';
 import 'package:brick_clean/features/review/presentation/review_screen.dart';
 import 'package:brick_clean/features/review/presentation/tray_screen.dart';
@@ -11,6 +12,7 @@ abstract final class AppRoutes {
   static const home = '/';
   static const review = '/review/:queue/:filter';
   static const tray = '/tray/:session';
+  static const suggestions = '/suggestions';
 }
 
 @Riverpod(keepAlive: true)
@@ -36,6 +38,10 @@ GoRouter appRouter(Ref ref) => GoRouter(
           state.pathParameters['filter'],
         )!,
       ),
+    ),
+    GoRoute(
+      path: AppRoutes.suggestions,
+      builder: (context, state) => const EasyWinsScreen(),
     ),
     GoRoute(
       path: AppRoutes.tray,

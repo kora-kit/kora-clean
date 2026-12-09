@@ -55,7 +55,7 @@ class BridgeReviewRepository implements ReviewRepository {
   ReviewResult<UndoResult> undo(String sessionId) => _guard(() async {
     final outcome = await (await _engine()).undoDecision(sessionId: sessionId);
     return UndoResult(
-      item: _item(outcome.item),
+      item: itemOf(outcome.item),
       restored: switch (outcome.restored) {
         rust.CleanDecision.keep => Decision.keep,
         rust.CleanDecision.remove => Decision.remove,
@@ -70,7 +70,7 @@ class BridgeReviewRepository implements ReviewRepository {
   ReviewResult<List<ReviewItem>> trayItems(String sessionId) => _guard(
     () async =>
         (await (await _engine()).trayItems(sessionId: sessionId))
-            .map(_item)
+            .map(itemOf)
             .toList(growable: false),
   );
 
@@ -146,6 +146,9 @@ class BridgeReviewRepository implements ReviewRepository {
       startMs: DateTime(year, month).millisecondsSinceEpoch,
       endMs: DateTime(year, month + 1).millisecondsSinceEpoch,
     ),
+    ScreenCaptureQueue() => const rust.CleanQueue.screenCaptures(),
+    LargeVideoQueue() => const rust.CleanQueue.largeVideos(),
+    IdenticalQueue() => const rust.CleanQueue.identical(),
   };
 
   static ReviewQueue _fromQueue(rust.CleanQueue queue) => switch (queue) {
@@ -155,6 +158,9 @@ class BridgeReviewRepository implements ReviewRepository {
     rust.CleanQueue_Month(:final startMs) => _month(
       DateTime.fromMillisecondsSinceEpoch(startMs),
     ),
+    rust.CleanQueue_ScreenCaptures() => const ReviewQueue.screenCaptures(),
+    rust.CleanQueue_LargeVideos() => const ReviewQueue.largeVideos(),
+    rust.CleanQueue_Identical() => const ReviewQueue.identical(),
   };
 
   static ReviewQueue _month(DateTime start) =>
@@ -181,7 +187,7 @@ class BridgeReviewRepository implements ReviewRepository {
           filter: _fromFilter(snapshot.filter),
         ),
         position: snapshot.position,
-        next: snapshot.next.map(_item).toList(growable: false),
+        next: snapshot.next.map(itemOf).toList(growable: false),
         remaining: snapshot.remaining,
         tray: TraySummary(
           count: snapshot.tray.count,
@@ -193,7 +199,7 @@ class BridgeReviewRepository implements ReviewRepository {
         pendingBatchId: snapshot.pendingBatch,
       );
 
-  static ReviewItem _item(rust.CleanQueueItem item) => ReviewItem(
+  static ReviewItem itemOf(rust.CleanQueueItem item) => ReviewItem(
     assetId: item.assetId,
     platformId: item.platformId,
     kind: switch (item.mediaKind) {

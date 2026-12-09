@@ -10,6 +10,9 @@ sealed class ReviewQueue with _$ReviewQueue {
   const factory oldest() = OldestQueue;
   const factory largest() = LargestQueue;
   const factory month({required int year, required int month}) = MonthQueue;
+  const factory screenCaptures() = ScreenCaptureQueue;
+  const factory largeVideos() = LargeVideoQueue;
+  const factory identical() = IdenticalQueue;
 }
 
 @freezed

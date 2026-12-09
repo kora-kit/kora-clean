@@ -60,6 +60,9 @@ class ReviewQueueList extends ConsumerWidget {
               OldestQueue() => Icons.arrow_upward,
               LargestQueue() => Icons.sd_storage_outlined,
               MonthQueue() => Icons.calendar_month_outlined,
+              ScreenCaptureQueue() => Icons.screenshot_outlined,
+              LargeVideoQueue() => Icons.video_file_outlined,
+              IdenticalQueue() => Icons.file_copy_outlined,
             },
             title: queue is MonthQueue
                 ? l10n.queueThisMonth

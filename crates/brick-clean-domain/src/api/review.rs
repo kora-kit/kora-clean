@@ -12,6 +12,9 @@ pub enum CleanQueue {
     Oldest,
     Largest,
     Month { start_ms: i64, end_ms: i64 },
+    ScreenCaptures,
+    LargeVideos,
+    Identical,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -138,6 +141,9 @@ impl From<CleanQueue> for QueueKind {
             CleanQueue::Oldest => Self::Oldest,
             CleanQueue::Largest => Self::Largest,
             CleanQueue::Month { start_ms, end_ms } => Self::Month { start_ms, end_ms },
+            CleanQueue::ScreenCaptures => Self::ScreenCaptures,
+            CleanQueue::LargeVideos => Self::LargeVideos,
+            CleanQueue::Identical => Self::Identical,
         }
     }
 }
@@ -149,6 +155,9 @@ impl From<QueueKind> for CleanQueue {
             QueueKind::Oldest => Self::Oldest,
             QueueKind::Largest => Self::Largest,
             QueueKind::Month { start_ms, end_ms } => Self::Month { start_ms, end_ms },
+            QueueKind::ScreenCaptures => Self::ScreenCaptures,
+            QueueKind::LargeVideos => Self::LargeVideos,
+            QueueKind::Identical => Self::Identical,
         }
     }
 }

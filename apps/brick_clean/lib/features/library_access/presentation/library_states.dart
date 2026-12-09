@@ -1,9 +1,11 @@
+import 'package:brick_clean/app/router.dart';
 import 'package:brick_clean/features/library_access/domain/library_status.dart';
 import 'package:brick_clean/features/library_access/presentation/library_controller.dart';
 import 'package:brick_clean/features/review/presentation/review_queue_list.dart';
 import 'package:brick_clean/l10n/app_localizations.dart';
 import 'package:brick_ui/brick_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AccessExplainer extends ConsumerWidget {
@@ -108,6 +110,12 @@ class LibrarySummary extends StatelessWidget {
           title: l10n.libraryVideos(status.availableVideos),
         ),
         const ReviewQueueList(),
+        BrickListItem(
+          icon: Icons.auto_awesome_outlined,
+          title: l10n.easyWinsTitle,
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(AppRoutes.suggestions),
+        ),
       ],
     );
   }

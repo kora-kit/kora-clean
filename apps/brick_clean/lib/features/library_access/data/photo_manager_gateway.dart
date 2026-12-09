@@ -100,11 +100,21 @@ class PhotoManagerGateway implements PhotoLibraryGateway {
       onDevice: await entity.isLocallyAvailable(),
       compound: live ? CompoundKind.livePair : CompoundKind.single,
       partCount: live ? _livePhotoParts : 1,
+      byteSize: live ? null : await _fileSize(entity),
       duration: kind == MediaKind.video
           ? Duration(seconds: entity.duration)
           : null,
       screenCapture: kind == MediaKind.photo && _isScreenCapture(entity),
     );
+  }
+
+  static Future<int?> _fileSize(AssetEntity entity) async {
+    try {
+      final size = await entity.fileSize;
+      return size > 0 ? size : null;
+    } on Exception {
+      return null;
+    }
   }
 
   static bool _isScreenCapture(AssetEntity entity) {

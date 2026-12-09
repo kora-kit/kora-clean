@@ -4,6 +4,7 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
+import 'easy_wins.dart';
 import 'library.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
@@ -14,13 +15,24 @@ import 'review.dart';
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CleanEngine>>
 abstract class CleanEngine implements RustOpaqueInterface {
+  Future<CleanScanProgress> cancelScan({required String scanId});
+
   Future<void> closeSession({required String sessionId});
 
   List<String> commandNames();
 
+  Future<void> dismissGroup({required String groupId});
+
   Future<CleanEngineInfo> engineInfo();
 
   Future<CleanLibraryStatus> libraryStatus();
+
+  Future<CleanGroupList> listGroups({required CleanGroupListKind kind});
+
+  Future<CleanScanBatch> nextScanWork({
+    required String scanId,
+    required int limit,
+  });
 
   static Future<CleanEngine> open({
     required String databasePath,
@@ -45,6 +57,11 @@ abstract class CleanEngine implements RustOpaqueInterface {
     required CleanDecision decision,
   });
 
+  Future<CleanGroupResolution> resolveGroup({
+    required String groupId,
+    required List<String> keep,
+  });
+
   Future<CleanSessionSnapshot> resumeSession({required String sessionId});
 
   Future<CleanBatchResult> settleBatch({
@@ -53,9 +70,17 @@ abstract class CleanEngine implements RustOpaqueInterface {
     required bool failed,
   });
 
+  Future<CleanScanStarted> startScan({required List<CleanScanKind> kinds});
+
   Future<CleanSessionSnapshot> startSession({
     required CleanQueue queue,
     required CleanMediaFilter filter,
+  });
+
+  Future<CleanScanProgress> submitScanInput({
+    required String scanId,
+    required String assetId,
+    required CleanScanInput input,
   });
 
   Future<CleanSyncCounts> syncLibraryPage({required CleanSyncPage page});
