@@ -35,7 +35,7 @@ class AccessDenied extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final controller = ref.read(libraryControllerProvider.notifier);
     return BrickEmptyState(
-      icon: Icons.no_photography_outlined,
+      icon: Icons.hide_image_outlined,
       title: l10n.accessDeniedTitle,
       message: l10n.accessDeniedMessage,
       action: Wrap(
@@ -65,7 +65,7 @@ class AccessRestricted extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return BrickEmptyState(
-      icon: Icons.no_photography_outlined,
+      icon: Icons.hide_image_outlined,
       title: l10n.accessRestrictedTitle,
       message: l10n.accessRestrictedMessage,
     );

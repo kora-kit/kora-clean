@@ -6,6 +6,7 @@ import 'package:brick_clean/features/library_access/data/memory_library_reposito
 import 'package:brick_clean/features/library_access/data/memory_photo_library_gateway.dart';
 import 'package:brick_clean/features/library_access/domain/library_access.dart';
 import 'package:brick_clean/features/library_access/domain/library_failure.dart';
+import 'package:brick_clean/features/library_access/domain/photo_library_gateway.dart';
 import 'package:brick_clean/features/library_access/presentation/library_screen.dart';
 import 'package:brick_clean/features/review/data/memory_review_repository.dart';
 import 'package:brick_clean/features/review/domain/removal_batch.dart';
@@ -25,6 +26,18 @@ final _l10n = AppLocalizationsEn();
 class _PendingGateway extends MemoryPhotoLibraryGateway {
   @override
   Future<LibraryAccess> currentAccess() => Completer<LibraryAccess>().future;
+}
+
+class _SlowGateway extends MemoryPhotoLibraryGateway {
+  new({super.access, super.items});
+
+  Completer<void>? gate;
+
+  @override
+  Future<LibraryPage> readPage({required int index, required int size}) async {
+    await gate?.future;
+    return await super.readPage(index: index, size: size);
+  }
 }
 
 Future<void> _pump(
@@ -136,6 +149,28 @@ void main() {
     await tester.tap(find.text(_l10n.accessOpenSettings));
     expect(gateway.settingsOpened, 1);
     await tester.tap(find.text(_l10n.accessAskAgain));
+    await tester.pumpAndSettle();
+    expect(find.text(_l10n.libraryPhotos(3)), findsOneWidget);
+  });
+
+  testWidgets('access allowed in Settings shows progress, not the denied '
+      'message, while a large library is still being read', (tester) async {
+    final gateway = _SlowGateway(
+      access: LibraryAccess.denied,
+      items: mixedLibrary(),
+    );
+    await _pump(tester, gateway);
+    expect(find.text(_l10n.accessDeniedTitle), findsOneWidget);
+    final gate = Completer<void>();
+    gateway
+      ..access = LibraryAccess.full
+      ..gate = gate;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(_l10n.accessDeniedTitle), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    gate.complete();
     await tester.pumpAndSettle();
     expect(find.text(_l10n.libraryPhotos(3)), findsOneWidget);
   });

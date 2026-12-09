@@ -114,6 +114,9 @@ BrickLoadState<LibraryView> _loadState(
   AsyncValue<Result<LibraryView, LibraryFailure>> library,
 ) {
   return switch (library) {
+    AsyncValue(isLoading: true, value: Ok(:final value)?)
+        when !value.access.seesLibrary =>
+      const BrickLoading(),
     AsyncData(value: Ok(:final value)) => BrickLoaded(value),
     AsyncData(value: Err(:final failure)) => BrickLoadFailed(failure),
     AsyncError() => const BrickLoadFailed(LibraryUnexpected('app.unexpected')),
