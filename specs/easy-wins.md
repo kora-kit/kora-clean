@@ -104,7 +104,13 @@ A compound item is one thing in the user's eyes but several resources in the lib
 3. A burst is shown by its representative preview with a count of frames. In the deck, the tray and suggestion lists it is one decision, and removing it removes every frame (R9).
 4. A still with an embedded video is a single file; it is labelled as such and its size is its file size.
 5. For identical copies, a compound item matches another only when both have the same parts and each part's bytes are equal.
-6. Burst picker: from a burst the user MAY open the picker, which shows the burst's frames as one group. The suggestion keeps the sharpest frame by the B6 score, labelled as the suggested best shot; ties keep the representative. Accepting records a decision per frame; frames decided remove join the tray as their own items and are removed in the usual batch, and the burst's remaining frames stay one item. The picker keeps at least one frame (R6). Frame ids are read from the platform when the picker opens and are opaque like any asset id.
+6. Burst picker (M7, iOS only): from a burst the user MAY open the picker, which shows the burst's frames as one group.
+   - Frames are read by a native iOS adapter that fetches every asset sharing the burst's identifier, with the fetch option that includes all burst assets, and reads each frame's burst selection type. Frame ids are opaque like any asset id. Android has no platform burst grouping, so the picker is not offered there.
+   - The representative frame is the burst item itself: its platform id is the burst's id. It is always kept and is never offered for removal, so R9 holds and the burst remains one item in the deck, the tray and lists. To change the representative, the user uses the system's own photo app.
+   - The suggestion keeps the representative, every frame the system marks as picked by the user, and the sharpest frame by the B6 score, labelled as the suggested best shot. Other frames are suggested remove. The picker always keeps at least the representative (R6).
+   - Accepting records a decision per non-representative frame. Frames decided remove join the tray as their own items and go through the usual batch. Frame records are kept apart from asset records (they never share the asset id column), keyed by burst and frame id.
+   - The picker is offered only when the burst has no current remove decision. If the user later decides remove for the whole burst, its frame decisions leave the tray with a notice, because removing the burst already removes every frame.
+   - Until the native adapter exists, the picker is not shown; it is never shown with placeholder or partial frames (rule 23).
 
 ### B8. Scans
 
@@ -139,6 +145,8 @@ A compound item is one thing in the user's eyes but several resources in the lib
 2. Sample frames are system-decoded previews of at most 256 pixels from videos on the device. Videos not on the device are excluded and listed as "not yet scanned"; no original is fetched (R8).
 3. Suggestion: keep the member with the most pixels, then the longest, then the earliest. Others are suggested remove. As with photo series, nothing is pre-marked (R10).
 4. Compound items whose parts include a video (paired still and video, still with embedded video) are not in this list; they are photos for B4.
+5. Every member is compared on all three sample frames. A platform adapter that cannot produce the three frames MUST leave those videos out of this list, listed as "not yet scanned", rather than compare them on fewer frames, because a single frame cannot tell apart two different videos that share one scene.
+6. On Android the adapter reads the frame at each of the three times with the platform's media metadata reader. On iOS the adapter asks the photo library for the video as a local media asset with network access off, then uses the platform's image generator to read the frame at each time. Until the iOS adapter exists, iOS videos stay "not yet scanned" for this list (B11.5); this is acceptable for M5 and is done in M7.
 
 ## 5. Commands
 
@@ -148,12 +156,12 @@ A compound item is one thing in the user's eyes but several resources in the lib
 | `clean.scan.submit` | scan, item, and either preview pixels (grey or colour, at most 256 px, with the sample position for a video frame) or the next chunk of one part of an original (at most 1 MiB, with its offset and whether it is the last) | accepted | unknown scan, scan cancelled, undecodable (recorded, not fatal), too large |
 | `clean.scan.cancel` | scan | stopped, finished count | unknown scan |
 | `clean.group.list` | list kind | groups with members, suggestion and best-shot label, or single items in list order, and the count not yet scanned | scan not run |
-| `clean.burst.open` | session, burst item, and the frame ids read from the platform; frame previews follow through `clean.scan.submit` as for any photo | a group of frames with its suggestion | not a burst, item unavailable |
+| `clean.burst.open` | session, burst item, and the non-representative frame ids and their burst selection types read from the platform; frame previews follow through `clean.scan.submit` as for any photo | a group of frames with its suggestion, the representative always keep | not a burst, item unavailable, burst decided remove, too many frames (more than 1,000) |
 | `clean.protect.set` | items, protected or not | count changed | unknown item |
 
 ## 6. Data (proposal, human-locked)
 
-Fingerprint, group, group member and scan, as listed in `brick-clean-mvp.md` section 7, and the protect mark and favourite flag added there. Fingerprints are keyed by asset, kind and version, so a restart or cancel never loses or duplicates work; look-alike videos add one fingerprint kind per sample position. Burst frames chosen in the picker are recorded as asset records of their own, with the burst key, so they can be decided and batched (proposal, human-locked). No preview pixels are stored.
+Fingerprint, group, group member and scan, as listed in `brick-clean-mvp.md` section 7, and the protect mark and favourite flag added there. Fingerprints are keyed by asset, kind and version, so a restart or cancel never loses or duplicates work; look-alike videos add one fingerprint kind per sample position. Burst frames opened in the picker are recorded as burst-frame records, apart from asset records and keyed by burst and frame id, so they can be decided and batched without clashing with the burst's own id (proposal, human-locked). No preview pixels are stored.
 
 ## 7. Acceptance checks
 
@@ -172,8 +180,9 @@ Run on generated fixture images and a fake library adapter, never on photos from
 11. R16: with no purchase recorded, every list kind and the burst picker return results, and no command returns "locked".
 12. Look-alike screen captures: generated screen-like images re-encoded within 24 hours fall in one group whose suggested keep is the most recent; the same images more than 24 hours apart do not.
 13. Look-alike videos: a generated video and its re-encoding at lower quality fall in one series; two generated videos with different content or durations differing by more than 10% do not.
-14. Burst picker: for a fixture burst of five frames of increasing blur, the picker suggests keeping the sharpest; accepting puts exactly the other four in the tray as separate items, and the burst still shows as one item with one frame.
+14. Burst picker: for a fixture burst of a representative and four frames of increasing blur, the picker suggests keeping the representative and the sharpest frame; accepting puts exactly the other three in the tray as separate items; the representative is never offered for removal and the burst still shows as one item.
 15. Best shot: in every look-alike photo series, the member labelled best shot is the one suggested keep.
+16. Look-alike videos: a fake adapter that supplies only one frame for some videos leaves them "not yet scanned" and never in a series.
 
 ## 8. Decisions
 
@@ -193,6 +202,8 @@ The owner approved the feature-audit additions on 2026-12-09:
 9. A best-shot label on the kept member, and a burst picker; the burst remains one decision everywhere else (B4.4, B7.3, B7.6).
 10. Screen recordings get a list only where a platform documents their mark (B5.4).
 11. Every list and the burst picker are free; the paid tier is deferred (owner, 2026-12-09; `brick-clean-mvp.md` Decision 18).
+12. Burst picker moves to M7 and iOS only, through a native adapter; the representative is always kept and frames are stored apart from assets (B7.6). Decided by the observer from Apple's PhotoKit reference when the cross-platform photo plugin turned out to have no burst support.
+13. Look-alike videos compare all three sample frames, never a single poster frame; iOS needs a native adapter and its videos stay "not yet scanned" until M7 (B11.5, B11.6).
 
 ## 9. Sources
 
@@ -206,6 +217,12 @@ The owner approved the feature-audit additions on 2026-12-09:
 | Android: MediaStore.MediaColumns reference, IS_FAVORITE | https://developer.android.com/reference/android/provider/MediaStore.MediaColumns | 2026-12-09 |
 | Apple: PHAsset reference, isFavorite | https://developer.apple.com/documentation/photos/phasset | 2026-12-09 |
 | Apple: PHAssetMediaSubtype, no screen-recording subtype listed | https://developer.apple.com/documentation/photos/phassetmediasubtype | 2026-12-09 |
+| Apple: PHAsset fetchAssets(withBurstIdentifier:options:) | https://developer.apple.com/documentation/photos/phasset/fetchassets(withburstidentifier:options:) | 2026-12-09 |
+| Apple: PHAsset burstSelectionTypes | https://developer.apple.com/documentation/photos/phasset/burstselectiontypes | 2026-12-09 |
+| Apple: PHFetchOptions, includeAllBurstAssets | https://developer.apple.com/documentation/photos/phfetchoptions | 2026-12-09 |
+| Apple: PHImageManager, requesting video objects | https://developer.apple.com/documentation/photos/phimagemanager | 2026-12-09 |
+| Apple: AVAssetImageGenerator | https://developer.apple.com/documentation/avfoundation/avassetimagegenerator | 2026-12-09 |
+| Android: MediaMetadataRetriever, getFrameAtTime | https://developer.android.com/reference/android/media/MediaMetadataRetriever | 2026-12-09 |
 | Owner-approved feature audit (public store listings, help pages and published reviews; app names withheld) | owner document | 2026-12-09 |
 | Android: Access media files from shared storage | https://developer.android.com/training/data-storage/shared/media | 2026-12-08 |
 | Venkatesan, Koon, Jakubowski, Moulin, "Robust image hashing", Proc. ICIP 2000 | https://doi.org/10.1109/ICIP.2000.899541 | 2026-12-08 |

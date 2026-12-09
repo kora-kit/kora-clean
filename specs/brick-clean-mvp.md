@@ -197,7 +197,7 @@ Only the owner writes schema. This is a proposal at the level of entities, for t
   - Session: album platform id (opaque, only for album queues; never the album name), and the this-day month and day for this-day queues.
   - Decision: action id (UUIDv7, optional), shared by every decision of one bulk action so one undo reverses them together.
   - Batch: requested batch size, optional.
-  - Burst frames opened in the burst picker: an asset record per frame, with the burst key and compound kind "burst frame", so frames can be decided and batched on their own (`easy-wins.md` B7.6).
+  - Burst frame: burst asset, frame platform id (opaque), size, availability. Kept apart from asset records so the representative frame, whose id is the burst's own, never clashes with it; decisions and batch items on frames refer to these records (`easy-wins.md` B7.6).
   - Conversion: id, kind (video compression, paired still to still), original asset, new asset (once written), original size, new size, estimated size, state (planned, written, failed, settled), failure code, created and settled times.
 - Streaks and the widget figures are derived from decision times and are not stored.
 
@@ -266,9 +266,9 @@ Relations stay numbered as above. The additions land in these milestones. M2 to 
 | M2 | Access and sync | Favourite flag in sync; protect label and favourites excluded from every suggestion (R12) |
 | M3 | Review, undo, tray, commit | This-day, album and set-aside queues (month exists); grid selection with one-step undo (R13); batch size before commit (R14) |
 | M4 | Identical copies, screen captures, large videos | No list locked (R16); a screen-recordings list only where the platform marks recordings (`easy-wins.md` B5, Open questions) |
-| M5 | Look-alike series, soft shots | Labelled best shot in each series; look-alike screen captures; look-alike videos from a few frames each; burst picker |
+| M5 | Look-alike series, soft shots | Labelled best shot in each series; look-alike screen captures; look-alike videos from three frames each (Android; iOS videos stay "not yet scanned") |
 | M6 | Statistics, export; the unlock store is deferred (Decision 18) | Streaks; home-screen widget |
-| M7 (new) | None | Video compression and paired still-and-video to still (iOS), each writing a new item and sending the original through the same system confirmation (R15) |
+| M7 (new) | None | Video compression and paired still-and-video to still (iOS), each writing a new item and sending the original through the same system confirmation (R15); native iOS adapters for the burst picker and for look-alike video frames (`easy-wins.md` B7.6, B11.6) |
 
 ## 11. Open questions
 
