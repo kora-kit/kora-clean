@@ -13,7 +13,7 @@ Out of scope: any library other than the system one, cloud services, creating or
 ## 2. Principles
 
 1. Access is asked for at the moment of use, after a plain explanation, never at launch before the user has seen why.
-2. Every access state leads to a usable screen. Statistics, export, settings and the unlock screen are always reachable.
+2. Every access state leads to a usable screen. Statistics, export and settings are always reachable.
 3. Partial access is a first-class mode, not an error. Everything the app does works on the items the user selected.
 4. The app reads metadata and small previews. It never downloads an original from a cloud service (R8).
 5. The platform asset identifier is opaque. The app never derives meaning from it, never shows it, and never logs it.
@@ -37,7 +37,7 @@ Out of scope: any library other than the system one, cloud services, creating or
 
 1. The screen states that the app cannot see the library and why that matters, without blame.
 2. If the platform allows asking again, the app offers to ask. Otherwise it offers to open the app's page in system settings.
-3. Statistics, export, settings and the unlock screen stay usable. Past decisions and statistics are kept.
+3. Statistics, export and settings stay usable. Past decisions and statistics are kept.
 
 ### W4. Access changes while the app is open or in the background
 

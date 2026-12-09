@@ -17,7 +17,7 @@ Out of scope: recognising faces, people, objects, text or scenes; judging aesthe
 3. A group suggestion always keeps at least one member (R6).
 4. Work happens on the device, in the app's own process, while the app is open. Scans can be cancelled and resume without redoing finished items (R11).
 5. Inputs are system-decoded previews of at most 256 pixels on the longer side (for videos, previews of single frames) and, for identical copies only, the bytes of originals that are on the device. Full originals are never decoded by the app.
-6. Identical copies, screen captures and large videos are free. Look-alike series, look-alike screen captures, look-alike videos, the burst picker and soft shots need the unlock. Without it, `clean.scan.start` and `clean.group.list` return "locked" for the locked kinds only, and the free kinds work in full (R16).
+6. Every list and the burst picker are free. `clean.scan.start` and `clean.group.list` never return "locked" (R16, `brick-clean-mvp.md` B2).
 7. What the user protects, and what the system marks favourite, is never suggested remove (R12, B10).
 
 ## 3. Workflows
@@ -104,7 +104,7 @@ A compound item is one thing in the user's eyes but several resources in the lib
 3. A burst is shown by its representative preview with a count of frames. In the deck, the tray and suggestion lists it is one decision, and removing it removes every frame (R9).
 4. A still with an embedded video is a single file; it is labelled as such and its size is its file size.
 5. For identical copies, a compound item matches another only when both have the same parts and each part's bytes are equal.
-6. Burst picker (unlock): from a burst the user MAY open the picker, which shows the burst's frames as one group. The suggestion keeps the sharpest frame by the B6 score, labelled as the suggested best shot; ties keep the representative. Accepting records a decision per frame; frames decided remove join the tray as their own items and are removed in the usual batch, and the burst's remaining frames stay one item. The picker keeps at least one frame (R6). Frame ids are read from the platform when the picker opens and are opaque like any asset id.
+6. Burst picker: from a burst the user MAY open the picker, which shows the burst's frames as one group. The suggestion keeps the sharpest frame by the B6 score, labelled as the suggested best shot; ties keep the representative. Accepting records a decision per frame; frames decided remove join the tray as their own items and are removed in the usual batch, and the burst's remaining frames stay one item. The picker keeps at least one frame (R6). Frame ids are read from the platform when the picker opens and are opaque like any asset id.
 
 ### B8. Scans
 
@@ -144,11 +144,11 @@ A compound item is one thing in the user's eyes but several resources in the lib
 
 | Command | Input | Output | Failures |
 | --- | --- | --- | --- |
-| `clean.scan.start` | kinds (identical copies, look-alike photos, look-alike screen captures, look-alike videos, soft shots) | scan id, candidate count, progress stream of finished and total counts per kind | locked (locked kinds only), no access, scan already running |
+| `clean.scan.start` | kinds (identical copies, look-alike photos, look-alike screen captures, look-alike videos, soft shots) | scan id, candidate count, progress stream of finished and total counts per kind | no access, scan already running |
 | `clean.scan.submit` | scan, item, and either preview pixels (grey or colour, at most 256 px, with the sample position for a video frame) or the next chunk of one part of an original (at most 1 MiB, with its offset and whether it is the last) | accepted | unknown scan, scan cancelled, undecodable (recorded, not fatal), too large |
 | `clean.scan.cancel` | scan | stopped, finished count | unknown scan |
-| `clean.group.list` | list kind | groups with members, suggestion and best-shot label, or single items in list order, and the count not yet scanned | locked (locked kinds only), scan not run |
-| `clean.burst.open` | session, burst item, and the frame ids read from the platform; frame previews follow through `clean.scan.submit` as for any photo | a group of frames with its suggestion | locked, not a burst, item unavailable |
+| `clean.group.list` | list kind | groups with members, suggestion and best-shot label, or single items in list order, and the count not yet scanned | scan not run |
+| `clean.burst.open` | session, burst item, and the frame ids read from the platform; frame previews follow through `clean.scan.submit` as for any photo | a group of frames with its suggestion | not a burst, item unavailable |
 | `clean.protect.set` | items, protected or not | count changed | unknown item |
 
 ## 6. Data (proposal, human-locked)
@@ -169,7 +169,7 @@ Run on generated fixture images and a fake library adapter, never on photos from
 8. R11: cancelling a scan halfway and starting it again submits only the unfinished half; the final groups equal those of an uninterrupted scan; the same after an engine restart.
 9. Bounded work: during a scan of 50,000 fixture items, the number of items in flight never exceeds the configured bound.
 10. R12: with random protect marks and favourite flags on fixture libraries, no protected item is in any list or group, no favourite is in a single-item list, and every favourite group member is suggested keep.
-11. R16: with the unlock absent, identical copies, screen captures and large videos return results, and every locked kind returns "locked".
+11. R16: with no purchase recorded, every list kind and the burst picker return results, and no command returns "locked".
 12. Look-alike screen captures: generated screen-like images re-encoded within 24 hours fall in one group whose suggested keep is the most recent; the same images more than 24 hours apart do not.
 13. Look-alike videos: a generated video and its re-encoding at lower quality fall in one series; two generated videos with different content or durations differing by more than 10% do not.
 14. Burst picker: for a fixture burst of five frames of increasing blur, the picker suggests keeping the sharpest; accepting puts exactly the other four in the tray as separate items, and the burst still shows as one item with one frame.
@@ -186,12 +186,13 @@ The owner accepted the recommended answers on 2026-12-09.
 
 The owner approved the feature-audit additions on 2026-12-09:
 
-5. Identical copies, screen captures and large videos are free; the other lists need the unlock (principle 6). This replaces "the lists need the unlock".
+5. Identical copies, screen captures and large videos are free; the other lists need the unlock. Superseded by Decision 11.
 6. Protected and favourite items are never suggested remove (B10).
 7. Look-alike screen captures with a 24-hour window, keeping the most recent (B4.7). The window is our own default and MAY be tuned on fixture results.
 8. Look-alike videos from three sample frames (B11), replacing the MVP's "videos are not grouped".
 9. A best-shot label on the kept member, and a burst picker; the burst remains one decision everywhere else (B4.4, B7.3, B7.6).
 10. Screen recordings get a list only where a platform documents their mark (B5.4).
+11. Every list and the burst picker are free; the paid tier is deferred (owner, 2026-12-09; `brick-clean-mvp.md` Decision 18).
 
 ## 9. Sources
 

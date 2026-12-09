@@ -147,7 +147,7 @@ After the system returns, the platform adapter reports which of the batch's ids 
 4. When the snapshot is older than the current month, the widget shows a neutral "open the app to update" state rather than stale figures.
 5. The widget is free and works under every access state; under none, denied or restricted it shows the neutral state.
 
-### B12. Conversions (M7, unlock)
+### B12. Conversions (M7)
 
 Two conversions write a new item and send the original to the system trash. Both use only the platform's own encoder and library APIs; the engine decides, records and settles, and the platform adapter does the media work.
 
@@ -156,7 +156,7 @@ Two conversions write a new item and send the original to the system trash. Both
 | Video compression | iOS, Android | a video on the device | the same video re-encoded by the system encoder at a smaller size, keeping its duration, orientation, audio and capture time |
 | Paired still to still | iOS | a paired still-and-video item on the device | a still photo made from the item's still part only, keeping its capture time |
 
-1. Planning: `clean.conversion.plan` checks the unlock, that the item is available and on the device, and that it is convertible, then returns an estimated size after conversion. Videos whose estimate is not at least 20% smaller are refused as "not convertible: little to gain". Items not on the device are refused; no original is fetched (R8).
+1. Planning: `clean.conversion.plan` checks that the item is available and on the device, and that it is convertible, then returns an estimated size after conversion. Videos whose estimate is not at least 20% smaller are refused as "not convertible: little to gain". Items not on the device are refused; no original is fetched (R8).
 2. The screen states the estimate and that the original will go to the system trash through the usual confirmation. The user confirms or cancels; cancelling records nothing.
 3. Writing: the adapter encodes and adds the new item to the library with the platform's own APIs, then reports the new item's platform id and size, or a failure code. Encoding runs off the UI thread, reports progress and can be cancelled; a cancelled or failed conversion leaves no new item (the adapter removes any partial output from the app's private storage) and changes no decision.
 4. Recording: `clean.conversion.record` confirms through a fresh library read that the new item exists and is smaller than the original. Only then is the original marked remove in the current session, joining the tray (R15). If the new item is missing or not smaller, the conversion is recorded as failed and the original is untouched.
@@ -181,7 +181,7 @@ Two conversions write a new item and send the original to the system trash. Both
 | `clean.session.start` (queues) | queue kind (adds this day, album with its member ids, set aside), filter | as above | empty queue, no access, album not found |
 | `clean.decision.record_many` | session, items (at most 1,000), keep or remove or skip | action id, tray count, tray known size, tray unknown-size count | session closed, unknown items, items locked in a pending batch, too many items |
 | `clean.widget.snapshot` | none | month, left to review this month, reviewed this month, current streak | none |
-| `clean.conversion.plan` | item, kind | plan id, estimated size after | locked, unknown item, item unavailable, not on device, not convertible (with reason), not enough space |
+| `clean.conversion.plan` | item, kind | plan id, estimated size after | unknown item, item unavailable, not on device, not convertible (with reason), not enough space |
 | `clean.conversion.record` | plan, new item's platform id and size, or failure code | conversion state, original's decision when written | unknown plan, new item not found, new item not smaller, already recorded |
 
 ## 6. Data (proposal, human-locked)
@@ -224,7 +224,7 @@ The owner approved the feature-audit additions on 2026-12-09:
 6. Batch size chosen before commit (B5.7).
 7. Streaks without notifications or pressure (B10).
 8. A home-screen widget fed by a counts-only snapshot (B11); where the snapshot is kept is `brick-clean-mvp.md` Open questions 1.
-9. Video compression and paired still to still in M7, behind the unlock, using only the system encoder, through the same confirmation (B12). The 20% minimum gain in B12.1 is our own default and MAY be tuned.
+9. Video compression and paired still to still in M7, free (`brick-clean-mvp.md` Decision 18), using only the system encoder, through the same confirmation (B12). The 20% minimum gain in B12.1 is our own default and MAY be tuned.
 
 ## 9. Sources
 

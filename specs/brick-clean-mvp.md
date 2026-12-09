@@ -14,7 +14,7 @@ This is the umbrella spec. Detailed behaviour lives in companion specs, which wi
 
 ## 1. Scope
 
-In scope: reviewing the device photo and video library one item at a time with keep, remove and skip; queues by month, by this day in earlier years, by one album, and of items set aside for later; selecting many items in a grid; undoing any decision before removal; a removal tray that the user commits explicitly, all at once or in a batch size they choose; removal only through the operating system's own confirmation into the system trash; suggestion lists that gather likely clutter (identical copies, look-alike series including look-alike screen captures and look-alike videos, screen captures, large videos, soft shots); a protect label and the system favourite mark, both keeping items out of every suggestion; statistics of space returned and review streaks; a home-screen widget; a versioned JSON export; full and partial library access; a one-time lifetime unlock; and, from milestone M7, two conversions that write a new item and send the original to the system trash through the same confirmation: compressing a video with the system encoder, and turning a paired still-and-video item into a still photo (iOS only).
+In scope: reviewing the device photo and video library one item at a time with keep, remove and skip; queues by month, by this day in earlier years, by one album, and of items set aside for later; selecting many items in a grid; undoing any decision before removal; a removal tray that the user commits explicitly, all at once or in a batch size they choose; removal only through the operating system's own confirmation into the system trash; suggestion lists that gather likely clutter (identical copies, look-alike series including look-alike screen captures and look-alike videos, screen captures, large videos, soft shots); a protect label and the system favourite mark, both keeping items out of every suggestion; statistics of space returned and review streaks; a home-screen widget; a versioned JSON export; full and partial library access; every feature free, with any paid tier deferred (B2); and, from milestone M7, two conversions that write a new item and send the original to the system trash through the same confirmation: compressing a video with the system encoder, and turning a paired still-and-video item into a still photo (iOS only).
 
 Out of scope: cloud libraries and any network use, editing media other than the two M7 conversions (no trimming, speed change, enhancement or filters), creating, renaming or changing albums, contacts, app caches or other storage, background or scheduled scans, face, person, topic or content recognition, maps of photo places, a private vault, removal of any item without the user reviewing it, and emptying the system trash.
 
@@ -27,7 +27,7 @@ Out of scope: cloud libraries and any network use, editing media other than the 
 5. Figures shown to the user count only what the system confirmed (relation R5). The app MUST NOT claim space it has not been told was freed.
 6. Every operation is a command on the Command Bus, so it can be automated and tested without the UI.
 7. Every screen is usable with a screen reader, by switch and keyboard, at double text size, right to left, and in light and dark themes. Every gesture has a visible button with the same effect.
-8. One-time lifetime unlock, with no daily limits, waiting periods, advertisements or account. Reviewing, every queue, undoing, committing, statistics, streaks, the widget, the protect label and export are never locked. The identical-copies, screen-captures and large-videos lists are free. The look-alike series (photos, screen captures and videos), soft shots and the M7 conversions need the unlock (B2).
+8. Everything is free: no purchase, daily limit, waiting period, advertisement or account. A paid tier may come much later; until the owner specifies one, nothing is locked (B2).
 
 ## 3. Jobs
 
@@ -72,7 +72,7 @@ Out of scope: cloud libraries and any network use, editing media other than the 
 
 ### W5. Find easy wins
 
-1. The user opens the suggestion lists and starts a scan for one or more kinds. Identical copies, screen captures and large videos are free. Without the unlock, the locked lists show what they are and how to unlock; the free lists and the rest of the app are unaffected.
+1. The user opens the suggestion lists and starts a scan for one or more kinds. Every list is free.
 2. The scan reports progress and can be cancelled. A cancelled or interrupted scan resumes later without redoing finished items.
 3. Each list shows its groups or items with a suggestion. The user resolves a group by accepting the suggestion, changing it, or dismissing the group. Accepting records ordinary remove and keep decisions; nothing is removed until W4.
 
@@ -88,17 +88,16 @@ Out of scope: cloud libraries and any network use, editing media other than the 
 2. Protected items and items the system marks favourite are never suggested for removal (R12). Protected items leave every queue; favourites stay in ordinary queues, where the user can still decide on them.
 3. Settings list the protected items, so the user can remove the mark.
 
-### W9. Convert to save space (M7, unlock)
+### W9. Convert to save space (M7)
 
 1. From a large video, or from a paired still-and-video item on iOS, the user chooses to compress the video or keep only the still.
 2. The app states the estimated size after conversion, then writes the new item into the library with the system's own tools.
 3. When the new item is confirmed present, the original is marked for removal and joins the tray; it leaves the library only through W4. Detailed in `review-and-commit.md` B12.
 
-### W7. Unlock and restore
+### W7. Unlock and restore (deferred)
 
-1. The unlock screen explains what the unlock adds, its one-time price, and that nothing already free becomes paid.
-2. Restoring a previous purchase is always reachable from the unlock screen and from settings.
-3. Once granted, the unlock works offline.
+1. While everything is free, the app ships no unlock screen, purchase or restore flow, and no screen mentions a price or a paid tier.
+2. If the owner later adds a paid tier, this workflow and what the tier covers are specified then, as a spec change the owner approves.
 
 ## 5. Behaviours
 
@@ -121,7 +120,7 @@ Detailed behaviour is in the companion specs. The relations below are the contra
 | R13 | One undo reverses one bulk action exactly, for every item it touched. | `review-and-commit.md` B3, B9 |
 | R14 | A batch prepared with a size of n holds at most n items, and the tray items left out are unchanged. | `review-and-commit.md` B5 |
 | R15 | A converted item's original enters the tray only after the new item is confirmed present in the library, and leaves the library only through the system confirmation. | `review-and-commit.md` B12 |
-| R16 | The free lists and every never-locked feature work without the unlock; a locked list shows no counts or results. | B2, `easy-wins.md` B1 |
+| R16 | Every feature works without any purchase, and no command returns "locked". | B2 |
 | R17 | The widget and the export never contain an asset identifier, a preview or a file name. | B3, `review-and-commit.md` B11 |
 
 ### B1. Platform floor
@@ -130,22 +129,14 @@ Detailed behaviour is in the companion specs. The relations below are the contra
 2. Removal requires a system trash request with its own confirmation. The minimum Android version is Android 11, the first that offers it. The app MUST NOT fall back to a permanent delete.
 3. The app MUST NOT request the Android permission that lets an app skip the system confirmation for media changes.
 
-### B2. Unlock
+### B2. Free, paid tier deferred
 
-| Feature | Tier |
-| --- | --- |
-| Review in every queue, grid selection, undo, tray, batch size, commit | Free |
-| Protect label, favourites kept out of suggestions | Free |
-| Identical copies, screen captures, large videos | Free |
-| Statistics, streaks, home-screen widget, export | Free |
-| Look-alike series of photos, look-alike screen captures, look-alike videos, suggested best shot, burst picker | Unlock |
-| Soft shots | Unlock |
-| Video compression, paired still-and-video to still (M7) | Unlock |
+The owner decided on 2026-12-09 that every feature is free, and that a paid tier may come much later (Decision 18).
 
-1. Locked features fail closed: without the unlock a locked list shows a locked state, never partial or placeholder results, and a conversion is refused with "locked" before any work starts (R16).
-2. The user's own data never fails closed: decisions, the tray, commit, statistics and export work without the unlock and after a failed purchase check.
-3. The app MUST NOT impose daily limits, waiting periods, advertisements or an account on any feature, free or unlocked.
-4. Losing the unlock (for example a refunded purchase) locks the locked lists and conversions again; decisions already recorded from them, and new items already written by a conversion, are kept.
+1. Every feature in this spec and its companions is free: every queue and list, the burst picker, soft shots, conversions, statistics, streaks, the widget and export. No feature checks a purchase or entitlement, and no command returns "locked" (R16).
+2. The app MUST NOT impose daily limits, waiting periods, advertisements or an account on any feature.
+3. The shared purchase abstraction MAY stay in the code, but no screen or command depends on it, and the app makes no store request.
+4. A later paid tier is a spec change the owner approves first. Whatever it covers, the user's own data never fails closed: decisions, the tray, commit, statistics and export keep working without a purchase.
 
 ### B3. Export
 
@@ -172,20 +163,20 @@ Names follow `clean.<noun>.<verb>`. Inputs and outputs are described, not typed.
 | `clean.decision.undo` | session | the restored item, its previous decision and position | nothing to undo |
 | `clean.batch.prepare` | session | batch id, item ids to hand to the system, item count and known size | empty tray, batch already pending |
 | `clean.batch.settle` | batch, ids the system reports removed or the ids the library still holds, outcome kind | items removed, space freed, items dropped with reasons, updated statistics | unknown batch, already settled |
-| `clean.scan.start` | kinds of list | scan id and a progress stream | locked, no access, scan already running |
+| `clean.scan.start` | kinds of list | scan id and a progress stream | no access, scan already running |
 | `clean.scan.submit` | scan, item, and either preview pixels or the next chunk of one part of an original with its offset and whether it is the last | accepted | unknown scan, scan cancelled, undecodable (recorded against the item, not fatal), too large |
 | `clean.scan.cancel` | scan | stopped, with the count of finished items | unknown scan |
-| `clean.group.list` | list kind | groups or items, each with its suggestion | locked, scan not run |
+| `clean.group.list` | list kind | groups or items, each with its suggestion | scan not run |
 | `clean.stats.read` | none | totals and per-session figures | none |
 | `clean.data.export` | target location | file written, with its size | storage full, location not writable |
 | `clean.protect.set` | items (at most 1,000) and protected or not | count changed | unknown item |
 | `clean.protect.list` | page | protected items | none |
 | `clean.decision.record_many` | session, items (at most 1,000), keep or remove or skip | action id, tray count and size | as `clean.decision.record`, checked for every item before any is recorded |
 | `clean.widget.snapshot` | none | month, items left to review this month, items reviewed this month, current streak | none |
-| `clean.conversion.plan` | item, conversion kind | estimated size after, or not convertible with a reason | locked, unknown item, item unavailable, not on device, not convertible |
+| `clean.conversion.plan` | item, conversion kind | estimated size after, or not convertible with a reason | unknown item, item unavailable, not on device, not convertible |
 | `clean.conversion.record` | plan, new item's platform id and size, or failure code | conversion settled as written, original marked remove in the session | unknown plan, new item not found, new item not smaller, already recorded |
 
-Changed in place: `clean.session.start` takes the new queue kinds (this day, album with the album's member ids, set aside for later); `clean.batch.prepare` takes an optional batch size; `clean.library.sync` pages carry the favourite flag; `clean.stats.read` adds streaks and conversion savings; `clean.scan.start` and `clean.group.list` return "locked" only for the locked kinds. Details are in the companion specs.
+Changed in place: `clean.session.start` takes the new queue kinds (this day, album with the album's member ids, set aside for later); `clean.batch.prepare` takes an optional batch size; `clean.library.sync` pages carry the favourite flag; `clean.stats.read` adds streaks and conversion savings; `clean.scan.start` and `clean.group.list` no longer return "locked". Details are in the companion specs.
 
 ## 7. Data (proposal, human-locked)
 
@@ -234,7 +225,7 @@ Each is a relation, checked through a fake library adapter on generated fixture 
 | R13 | For any bulk action over k items followed by one undo, every one of the k items has exactly its previous decision, and items outside the action are unchanged. |
 | R14 | For a tray of t items and every n from 1 to t, the prepared batch holds min(n, t) items in tray order and the other items keep their decisions and stay unlocked. |
 | R15 | With the fake library, a conversion whose new item is never confirmed leaves the original's decision unchanged; a confirmed one puts the original in the tray and nothing in the library changes until the batch is accepted. |
-| R16 | With the unlock absent, every free list returns results and every locked list and conversion returns "locked" with no counts. |
+| R16 | With no purchase recorded and the store unreachable, every list, the burst picker and both conversions return results, and no command returns "locked". |
 | R17 | Export files and widget snapshots of fixture libraries contain none of the fixture asset ids, file names or album names. |
 | Scale | A synthetic sync of 50,000 items in pages completes; peak memory during it is within 25% of peak memory during a 5,000-item sync with the same page size, and peak memory above idle stays below 64 MB on the reference device. |
 
@@ -247,7 +238,7 @@ The owner accepted the recommended answer to each open question on 2026-12-09.
 3. iOS hashing: the adapter streams the locally available bytes of each part the same way. If the platform cannot stream a part, the adapter MAY write it to the app's private temporary storage, stream it from there, and MUST delete the copy as soon as hashing ends or fails, including on cancel and on the next launch after a crash.
 4. Memory ceiling for the 50,000-item sync: 64 MB above idle on the reference device.
 5. Byte sizes the platform does not report are "unknown" until a scan has read the item. Space figures that include such items are shown as "at least" the known sum.
-6. Suggestion lists without the unlock show what each list is and how to unlock, and no counts or results (B2.1).
+6. Superseded by Decision 18: no list is locked.
 7. A burst is one decision in the MVP (R9).
 8. Screen recordings are not in the screen-capture list; large ones appear in the large-videos list.
 9. Tolerance defaults are as proposed in `easy-wins.md`: look-alike window 120 seconds, distance at most 10 of 64 bits, series limit 50, large video 100 MB or more, soft shots as defined in `easy-wins.md` B6.
@@ -255,13 +246,14 @@ The owner accepted the recommended answer to each open question on 2026-12-09.
 
 The owner approved the feature audit's recommendations on 2026-12-09. They add:
 
-11. Tier split: identical copies, screen captures and large videos are free; look-alikes, soft shots, look-alike videos and conversions need the unlock (B2). This replaces the earlier rule that all five lists need the unlock; Decision 6 now applies to the locked lists only.
+11. Tier split: identical copies, screen captures and large videos are free; look-alikes, soft shots, look-alike videos and conversions need the unlock. Superseded by Decision 18.
 12. No daily limits, waits, advertisements or account (B2.3).
 13. The protect label and favourites are kept out of every suggestion (R12).
 14. Month, this-day, album and set-aside queues; grid selection; batch size before commit (`review-and-commit.md` B1, B5, B9).
 15. Look-alike screen captures, look-alike videos, a labelled best shot and a burst picker (`easy-wins.md` B4, B11, B7).
 16. Streaks and a home-screen widget (`review-and-commit.md` B10, B11).
-17. A new milestone M7 for video compression and paired still-and-video to still, behind the unlock, using only the system encoder, through the same confirmation (`review-and-commit.md` B12). This narrows the earlier "editing or compressing media" exclusion to these two conversions.
+17. A new milestone M7 for video compression and paired still-and-video to still, using only the system encoder, through the same confirmation (`review-and-commit.md` B12). This narrows the earlier "editing or compressing media" exclusion to these two conversions.
+18. Everything is free (owner, 2026-12-09: a paid tier possibly much later; for now everything that exists is free). No feature is locked, no purchase flow ships, and a future paid tier needs its own approved spec change (B2, W7).
 
 ## 10. Milestones
 
@@ -273,9 +265,9 @@ Relations stay numbered as above. The additions land in these milestones. M2 to 
 | M1 | Scaffold and primitives | None |
 | M2 | Access and sync | Favourite flag in sync; protect label and favourites excluded from every suggestion (R12) |
 | M3 | Review, undo, tray, commit | This-day, album and set-aside queues (month exists); grid selection with one-step undo (R13); batch size before commit (R14) |
-| M4 | Identical copies, screen captures, large videos | Those three lists made free (R16); a screen-recordings list only where the platform marks recordings (`easy-wins.md` B5, Open questions) |
+| M4 | Identical copies, screen captures, large videos | No list locked (R16); a screen-recordings list only where the platform marks recordings (`easy-wins.md` B5, Open questions) |
 | M5 | Look-alike series, soft shots | Labelled best shot in each series; look-alike screen captures; look-alike videos from a few frames each; burst picker |
-| M6 | Statistics, export, unlock store | Streaks; home-screen widget |
+| M6 | Statistics, export; the unlock store is deferred (Decision 18) | Streaks; home-screen widget |
 | M7 (new) | None | Video compression and paired still-and-video to still (iOS), each writing a new item and sending the original through the same system confirmation (R15) |
 
 ## 11. Open questions
