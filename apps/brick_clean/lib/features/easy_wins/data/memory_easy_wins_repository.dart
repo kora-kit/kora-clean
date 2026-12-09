@@ -8,17 +8,24 @@ class MemoryEasyWinsRepository implements EasyWinsRepository {
   new({
     List<ScanWork> work = const [],
     List<DuplicateGroup> groups = const [],
-    this.scanned = false,
+    Map<SuggestionKind, List<DuplicateGroup>> lists = const {},
+    bool scanned = false,
   }) : _work = [...work],
-       _groups = [...groups];
+       _lists = {
+         SuggestionKind.identical: [...groups],
+         for (final entry in lists.entries) entry.key: [...entry.value],
+       },
+       scannedKinds = scanned ? {...SuggestionKind.values} : {};
 
   final List<ScanWork> _work;
-  final List<DuplicateGroup> _groups;
+  final Map<SuggestionKind, List<DuplicateGroup>> _lists;
+  final Set<SuggestionKind> scannedKinds;
+  Set<SuggestionKind> _scanning = const {};
+  final List<Set<SuggestionKind>> scans = [];
   final Map<String, Set<String>> resolved = {};
   final List<(String, ScanInput)> submitted = [];
   final Set<String> _done = {};
   final Set<String> _issued = {};
-  bool scanned;
   int notScanned = 0;
   EasyWinsFailure? failure;
   String? _running;
@@ -26,10 +33,14 @@ class MemoryEasyWinsRepository implements EasyWinsRepository {
   int _scans = 0;
 
   @override
-  EasyWinsResult<({String scanId, ScanProgress progress})> startScan() async {
+  EasyWinsResult<({String scanId, ScanProgress progress})> startScan(
+    Set<SuggestionKind> kinds,
+  ) async {
     final failure = this.failure;
     if (failure != null) return Err(failure);
     if (_running != null) return const Err(ScanAlreadyRunning());
+    _scanning = kinds;
+    scans.add(kinds);
     final scanId = 'scan-${_scans++}';
     _running = scanId;
     cancelled = false;
@@ -48,7 +59,7 @@ class MemoryEasyWinsRepository implements EasyWinsRepository {
     final finished = _done.length == _work.length;
     if (finished) {
       _running = null;
-      scanned = true;
+      scannedKinds.addAll(_scanning);
     }
     return Ok(ScanBatch(work: batch, finished: finished, progress: _progress));
   }
@@ -63,7 +74,7 @@ class MemoryEasyWinsRepository implements EasyWinsRepository {
     submitted.add((assetId, input));
     final complete = switch (input) {
       ChunkInput(:final chunk) || CompareInput(:final chunk) => chunk.last,
-      UnreadableInput() || ChangedInput() => true,
+      PreviewInput() || UnreadableInput() || ChangedInput() => true,
     };
     if (complete) {
       _done.add(assetId);
@@ -82,11 +93,13 @@ class MemoryEasyWinsRepository implements EasyWinsRepository {
   }
 
   @override
-  EasyWinsResult<DuplicateList> identicalGroups() async {
+  EasyWinsResult<DuplicateList> groups(SuggestionKind kind) async {
     final failure = this.failure;
     if (failure != null) return Err(failure);
-    if (!scanned) return const Err(ScanNotRun());
-    return Ok(DuplicateList(groups: [..._groups], notScanned: notScanned));
+    if (!scannedKinds.contains(kind)) return const Err(ScanNotRun());
+    return Ok(
+      DuplicateList(groups: [...?_lists[kind]], notScanned: notScanned),
+    );
   }
 
   @override
@@ -94,10 +107,11 @@ class MemoryEasyWinsRepository implements EasyWinsRepository {
     String groupId,
     Set<String> keep,
   ) async {
-    final index = _groups.indexWhere((g) => g.groupId == groupId);
-    if (index < 0) return const Err(GroupGone());
+    final list = _listOf(groupId);
+    if (list == null) return const Err(GroupGone());
     if (keep.isEmpty) return const Err(GroupNeedsKeeper());
-    final group = _groups.removeAt(index);
+    final group = list.firstWhere((g) => g.groupId == groupId);
+    list.remove(group);
     resolved[groupId] = keep;
     return Ok(
       GroupResolution(
@@ -110,10 +124,17 @@ class MemoryEasyWinsRepository implements EasyWinsRepository {
 
   @override
   EasyWinsResult<void> dismiss(String groupId) async {
-    final before = _groups.length;
-    _groups.removeWhere((g) => g.groupId == groupId);
-    if (_groups.length == before) return const Err(GroupGone());
+    final list = _listOf(groupId);
+    if (list == null) return const Err(GroupGone());
+    list.removeWhere((g) => g.groupId == groupId);
     return const Ok(null);
+  }
+
+  List<DuplicateGroup>? _listOf(String groupId) {
+    for (final list in _lists.values) {
+      if (list.any((g) => g.groupId == groupId)) return list;
+    }
+    return null;
   }
 
   ScanProgress get _progress =>

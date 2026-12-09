@@ -21,6 +21,10 @@ sealed class ReviewQueue with _$ReviewQueue {
   }) = ThisDayQueue;
   const factory album({required String albumId}) = AlbumQueue;
   const factory setAside() = SetAsideQueue;
+  const factory lookAlike() = LookAlikeQueue;
+  const factory screenLookAlike() = ScreenLookAlikeQueue;
+  const factory videoLookAlike() = VideoLookAlikeQueue;
+  const factory softShots() = SoftShotQueue;
 }
 
 @freezed

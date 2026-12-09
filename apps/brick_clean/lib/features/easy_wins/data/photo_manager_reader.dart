@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:brick_clean/features/easy_wins/domain/media_reader.dart';
 import 'package:brick_clean/features/easy_wins/domain/scan.dart';
@@ -10,6 +11,7 @@ class PhotoManagerReader implements MediaReader {
   const new();
 
   static const int _chunkBytes = 1 << 20;
+  static const int _previewSide = 256;
   static const _unreadable = MediaReadException(MediaReadProblem.unreadable);
   static const _changed = MediaReadException(MediaReadProblem.changed);
 
@@ -23,6 +25,54 @@ class PhotoManagerReader implements MediaReader {
       throw _unreadable;
     } finally {
       await _discardCopy(file);
+    }
+  }
+
+  @override
+  Future<PreviewPixels> preview(String platformId, {required int frame}) async {
+    try {
+      final entity = await AssetEntity.fromId(platformId);
+      if (entity == null || !await entity.isLocallyAvailable()) {
+        throw _unreadable;
+      }
+      final video = entity.type == AssetType.video;
+      if (video && !Platform.isAndroid) throw _unreadable;
+      final bytes = await entity.thumbnailDataWithOption(
+        ThumbnailOption(
+          size: const ThumbnailSize.square(_previewSide),
+          frame: video ? entity.videoDuration.inMicroseconds * frame ~/ 100 : 0,
+        ),
+      );
+      if (bytes == null) throw _unreadable;
+      return await _decode(bytes);
+    } on Exception catch (error) {
+      if (error is MediaReadException) rethrow;
+      throw _unreadable;
+    }
+  }
+
+  static Future<PreviewPixels> _decode(Uint8List bytes) async {
+    final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+    final descriptor = await ui.ImageDescriptor.encoded(buffer);
+    final scale = max(descriptor.width, descriptor.height) / _previewSide;
+    final codec = await descriptor.instantiateCodec(
+      targetWidth: scale > 1 ? max(1, descriptor.width ~/ scale) : null,
+      targetHeight: scale > 1 ? max(1, descriptor.height ~/ scale) : null,
+    );
+    final image = (await codec.getNextFrame()).image;
+    try {
+      final data = await image.toByteData();
+      if (data == null) throw _unreadable;
+      return PreviewPixels(
+        width: image.width,
+        height: image.height,
+        rgba: data.buffer.asUint8List(),
+      );
+    } finally {
+      image.dispose();
+      codec.dispose();
+      descriptor.dispose();
+      buffer.dispose();
     }
   }
 

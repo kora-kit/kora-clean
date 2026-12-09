@@ -1,5 +1,6 @@
 import 'package:brick_clean/app/review_route.dart';
-import 'package:brick_clean/features/easy_wins/presentation/identical_section.dart';
+import 'package:brick_clean/features/easy_wins/domain/scan.dart';
+import 'package:brick_clean/features/easy_wins/presentation/suggestion_section.dart';
 import 'package:brick_clean/features/review/domain/review_queue.dart';
 import 'package:brick_clean/features/review/presentation/review_text.dart';
 import 'package:brick_clean/l10n/app_localizations.dart';
@@ -38,7 +39,26 @@ class _EasyWinsLists extends StatelessWidget {
           icon: Icons.video_file_outlined,
           detail: l10n.easyWinsLargeVideosDetail,
         ),
-        const IdenticalSection(),
+        const SuggestionSection(
+          kind: SuggestionKind.identical,
+          icon: Icons.file_copy_outlined,
+        ),
+        const SuggestionSection(
+          kind: SuggestionKind.lookAlike,
+          icon: Icons.burst_mode_outlined,
+        ),
+        const SuggestionSection(
+          kind: SuggestionKind.screenLookAlike,
+          icon: Icons.screenshot_monitor_outlined,
+        ),
+        const SuggestionSection(
+          kind: SuggestionKind.videoLookAlike,
+          icon: Icons.video_library_outlined,
+        ),
+        const SuggestionSection(
+          kind: SuggestionKind.softShots,
+          icon: Icons.blur_on,
+        ),
       ],
     );
   }

@@ -305,6 +305,38 @@
       }
     }
   },
+  "queueLookAlike": "Look-alike photos",
+  "queueScreenLookAlike": "Look-alike screenshots",
+  "queueVideoLookAlike": "Look-alike videos",
+  "queueSoftShots": "May be blurry",
+  "lookAlikeExplain": "Photos taken within two minutes of each other that look nearly the same. The sharpest is suggested to keep. Nothing is marked until you apply a suggestion.",
+  "screenLookAlikeExplain": "Screenshots of the same screen taken within a day. The newest is suggested to keep.",
+  "videoLookAlikeExplain": "Videos of about the same length whose frames look nearly the same. The one with the largest picture is suggested to keep.",
+  "softShotsExplain": "Photos that look much less sharp than the rest of your photos. They may be blurry; you decide one by one.",
+  "lookAlikeScan": "Find look-alike photos",
+  "screenLookAlikeScan": "Find look-alike screenshots",
+  "videoLookAlikeScan": "Find look-alike videos",
+  "softShotsScan": "Find photos that may be blurry",
+  "previewScanning": "Comparing previews",
+  "suggestionNone": "Nothing found",
+  "softShotsOpen": "Review photos that may be blurry",
+  "lookAlikeGroupTitle": "{count} look-alike items",
+  "@lookAlikeGroupTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lookAlikeGroupDetail": "May show the same thing. Frees {size}",
+  "@lookAlikeGroupDetail": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "bestShotLabel": "Best shot, by sharpness only",
   "identicalKeep": "Keep",
   "identicalRemove": "Remove",
   "identicalMemberHint": "Tap to switch between keep and remove",

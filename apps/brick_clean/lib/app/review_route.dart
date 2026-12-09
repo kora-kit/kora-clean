@@ -8,6 +8,10 @@ abstract final class ReviewRoute {
   static const _largeVideos = 'large-videos';
   static const _identical = 'identical';
   static const _setAside = 'set-aside';
+  static const _lookAlike = 'look-alike';
+  static const _screenLookAlike = 'screen-look-alike';
+  static const _videoLookAlike = 'video-look-alike';
+  static const _softShots = 'soft-shots';
   static const _thisDay = 'this-day_';
   static const _album = 'album_';
 
@@ -21,6 +25,10 @@ abstract final class ReviewRoute {
       LargeVideoQueue() => _largeVideos,
       IdenticalQueue() => _identical,
       SetAsideQueue() => _setAside,
+      LookAlikeQueue() => _lookAlike,
+      ScreenLookAlikeQueue() => _screenLookAlike,
+      VideoLookAlikeQueue() => _videoLookAlike,
+      SoftShotQueue() => _softShots,
       ThisDayQueue(
         :final year,
         :final month,
@@ -44,6 +52,10 @@ abstract final class ReviewRoute {
       _largeVideos => const ReviewQueue.largeVideos(),
       _identical => const ReviewQueue.identical(),
       _setAside => const ReviewQueue.setAside(),
+      _lookAlike => const ReviewQueue.lookAlike(),
+      _screenLookAlike => const ReviewQueue.screenLookAlike(),
+      _videoLookAlike => const ReviewQueue.videoLookAlike(),
+      _softShots => const ReviewQueue.softShots(),
       final String text when text.startsWith(_month) => _monthOf(
         text.substring(_month.length),
       ),

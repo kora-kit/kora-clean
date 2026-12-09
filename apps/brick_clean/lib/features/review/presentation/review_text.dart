@@ -34,6 +34,10 @@ extension ReviewText on AppLocalizations {
     ThisDayQueue() => queueThisDay,
     AlbumQueue() => queueAlbum,
     SetAsideQueue() => queueSetAside,
+    LookAlikeQueue() => queueLookAlike,
+    ScreenLookAlikeQueue() => queueScreenLookAlike,
+    VideoLookAlikeQueue() => queueVideoLookAlike,
+    SoftShotQueue() => queueSoftShots,
   };
 
   String filterTitle(MediaFilter filter) => switch (filter) {

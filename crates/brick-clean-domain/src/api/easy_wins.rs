@@ -1,6 +1,6 @@
 use crate::commands::{
-    Group, GroupList, GroupListKind, GroupMember, GroupRefusal, GroupResolution, PartChunk, ScanBatch, ScanInput,
-    ScanKind, ScanProgress, ScanRefusal, ScanStarted, ScanWork,
+    Group, GroupList, GroupListKind, GroupMember, GroupRefusal, GroupResolution, PartChunk, PixelLayout, Preview,
+    ScanBatch, ScanInput, ScanKind, ScanProgress, ScanRefusal, ScanStarted, ScanWork,
 };
 
 use super::engine::CleanFailure;
@@ -9,6 +9,17 @@ use super::review::{CleanDecision, CleanQueueItem};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CleanScanKind {
     Identical,
+    LookAlike,
+    ScreenLookAlike,
+    VideoLookAlike,
+    SoftShots,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CleanPixelLayout {
+    Grey,
+    Rgb,
+    Rgba,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -36,6 +47,11 @@ pub enum CleanScanWork {
         reference_id: String,
         reference_platform_id: String,
         part_count: u32,
+    },
+    Preview {
+        asset_id: String,
+        platform_id: String,
+        frames: Vec<u32>,
     },
 }
 
@@ -65,6 +81,13 @@ pub enum CleanScanInput {
         bytes: Vec<u8>,
         reference_bytes: Vec<u8>,
     },
+    Preview {
+        frame: u32,
+        width: u32,
+        height: u32,
+        layout: CleanPixelLayout,
+        pixels: Vec<u8>,
+    },
     Unreadable,
     Changed,
 }
@@ -72,6 +95,10 @@ pub enum CleanScanInput {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CleanGroupListKind {
     Identical,
+    LookAlike,
+    ScreenLookAlike,
+    VideoLookAlike,
+    SoftShots,
 }
 
 #[derive(Debug, Clone)]
@@ -86,6 +113,7 @@ pub struct CleanGroup {
     pub group_id: String,
     pub members: Vec<CleanGroupMember>,
     pub reclaimable_bytes: i64,
+    pub best_shot: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -105,6 +133,10 @@ impl From<CleanScanKind> for ScanKind {
     fn from(kind: CleanScanKind) -> Self {
         match kind {
             CleanScanKind::Identical => Self::Identical,
+            CleanScanKind::LookAlike => Self::LookAlike,
+            CleanScanKind::ScreenLookAlike => Self::ScreenLookAlike,
+            CleanScanKind::VideoLookAlike => Self::VideoLookAlike,
+            CleanScanKind::SoftShots => Self::SoftShots,
         }
     }
 }
@@ -113,6 +145,10 @@ impl From<CleanGroupListKind> for GroupListKind {
     fn from(kind: CleanGroupListKind) -> Self {
         match kind {
             CleanGroupListKind::Identical => Self::Identical,
+            CleanGroupListKind::LookAlike => Self::LookAlike,
+            CleanGroupListKind::ScreenLookAlike => Self::ScreenLookAlike,
+            CleanGroupListKind::VideoLookAlike => Self::VideoLookAlike,
+            CleanGroupListKind::SoftShots => Self::SoftShots,
         }
     }
 }
@@ -160,6 +196,15 @@ impl From<ScanWork> for CleanScanWork {
                 reference_platform_id,
                 part_count,
             },
+            ScanWork::Preview {
+                asset_id,
+                platform_id,
+                frames,
+            } => Self::Preview {
+                asset_id,
+                platform_id,
+                frames,
+            },
         }
     }
 }
@@ -198,6 +243,25 @@ impl From<CleanScanInput> for ScanInput {
                 bytes,
                 reference_bytes,
             },
+            CleanScanInput::Preview {
+                frame,
+                width,
+                height,
+                layout,
+                pixels,
+            } => Self::Preview {
+                frame,
+                preview: Preview {
+                    width,
+                    height,
+                    layout: match layout {
+                        CleanPixelLayout::Grey => PixelLayout::Grey,
+                        CleanPixelLayout::Rgb => PixelLayout::Rgb,
+                        CleanPixelLayout::Rgba => PixelLayout::Rgba,
+                    },
+                    pixels,
+                },
+            },
             CleanScanInput::Unreadable => Self::Unreadable,
             CleanScanInput::Changed => Self::Changed,
         }
@@ -220,6 +284,7 @@ impl From<Group> for CleanGroup {
             group_id: group.group_id,
             members: group.members.into_iter().map(CleanGroupMember::from).collect(),
             reclaimable_bytes: group.reclaimable_bytes,
+            best_shot: group.best_shot,
         }
     }
 }

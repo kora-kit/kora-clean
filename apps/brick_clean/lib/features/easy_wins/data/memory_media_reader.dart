@@ -11,6 +11,18 @@ class MemoryMediaReader implements MediaReader {
   final Map<String, MediaReadProblem> problems = {};
   final int chunkBytes;
   final List<String> reads = [];
+  final Map<String, PreviewPixels> previews = {};
+  final List<(String, int)> previewReads = [];
+
+  @override
+  Future<PreviewPixels> preview(String platformId, {required int frame}) async {
+    previewReads.add((platformId, frame));
+    final pixels = previews[platformId];
+    if (pixels == null) {
+      throw const MediaReadException(MediaReadProblem.unreadable);
+    }
+    return pixels;
+  }
 
   @override
   Stream<MediaChunk> read(String platformId, {required int partCount}) async* {

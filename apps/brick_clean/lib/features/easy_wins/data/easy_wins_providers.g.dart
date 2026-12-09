@@ -98,48 +98,49 @@ final class MediaReaderProvider
 
 String _$mediaReaderHash() => r'b58fe22bd753616f15ad31b980fef942ef1d8b70';
 
-@ProviderFor(identicalScanner)
-final identicalScannerProvider = IdenticalScannerProvider._();
+@ProviderFor(suggestionScanner)
+final suggestionScannerProvider = SuggestionScannerProvider._();
 
-final class IdenticalScannerProvider
+final class SuggestionScannerProvider
     extends
         $FunctionalProvider<
-          IdenticalScanner,
-          IdenticalScanner,
-          IdenticalScanner
+          SuggestionScanner,
+          SuggestionScanner,
+          SuggestionScanner
         >
-    with $Provider<IdenticalScanner> {
-  IdenticalScannerProvider._()
+    with $Provider<SuggestionScanner> {
+  SuggestionScannerProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'identicalScannerProvider',
+        name: r'suggestionScannerProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$identicalScannerHash();
+  String debugGetCreateSourceHash() => _$suggestionScannerHash();
 
   @$internal
   @override
-  $ProviderElement<IdenticalScanner> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<SuggestionScanner> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
-  IdenticalScanner create(Ref ref) {
-    return identicalScanner(ref);
+  SuggestionScanner create(Ref ref) {
+    return suggestionScanner(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(IdenticalScanner value) {
+  Override overrideWithValue(SuggestionScanner value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<IdenticalScanner>(value),
+      providerOverride: $SyncValueProvider<SuggestionScanner>(value),
     );
   }
 }
 
-String _$identicalScannerHash() => r'4cdd88a7c46c1bb1b4c08e939a099b6f6c0a2cbd';
+String _$suggestionScannerHash() => r'd80665ed57b442bb20e0b8173d06d6629099d4d8';

@@ -1419,10 +1419,12 @@ impl SseDecode for crate::api::easy_wins::CleanGroup {
         let mut var_groupId = <String>::sse_decode(deserializer);
         let mut var_members = <Vec<crate::api::easy_wins::CleanGroupMember>>::sse_decode(deserializer);
         let mut var_reclaimableBytes = <i64>::sse_decode(deserializer);
+        let mut var_bestShot = <Option<String>>::sse_decode(deserializer);
         return crate::api::easy_wins::CleanGroup {
             group_id: var_groupId,
             members: var_members,
             reclaimable_bytes: var_reclaimableBytes,
+            best_shot: var_bestShot,
         };
     }
 }
@@ -1445,6 +1447,10 @@ impl SseDecode for crate::api::easy_wins::CleanGroupListKind {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
             0 => crate::api::easy_wins::CleanGroupListKind::Identical,
+            1 => crate::api::easy_wins::CleanGroupListKind::LookAlike,
+            2 => crate::api::easy_wins::CleanGroupListKind::ScreenLookAlike,
+            3 => crate::api::easy_wins::CleanGroupListKind::VideoLookAlike,
+            4 => crate::api::easy_wins::CleanGroupListKind::SoftShots,
             _ => unreachable!("Invalid variant for CleanGroupListKind: {}", inner),
         };
     }
@@ -1563,6 +1569,19 @@ impl SseDecode for crate::api::review::CleanPendingBatch {
     }
 }
 
+impl SseDecode for crate::api::easy_wins::CleanPixelLayout {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::easy_wins::CleanPixelLayout::Grey,
+            1 => crate::api::easy_wins::CleanPixelLayout::Rgb,
+            2 => crate::api::easy_wins::CleanPixelLayout::Rgba,
+            _ => unreachable!("Invalid variant for CleanPixelLayout: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::review::CleanPreparedBatch {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1649,6 +1668,18 @@ impl SseDecode for crate::api::review::CleanQueue {
             9 => {
                 return crate::api::review::CleanQueue::SetAside;
             }
+            10 => {
+                return crate::api::review::CleanQueue::LookAlike;
+            }
+            11 => {
+                return crate::api::review::CleanQueue::ScreenLookAlike;
+            }
+            12 => {
+                return crate::api::review::CleanQueue::VideoLookAlike;
+            }
+            13 => {
+                return crate::api::review::CleanQueue::SoftShots;
+            }
             _ => {
                 unimplemented!("");
             }
@@ -1730,9 +1761,23 @@ impl SseDecode for crate::api::easy_wins::CleanScanInput {
                 };
             }
             2 => {
-                return crate::api::easy_wins::CleanScanInput::Unreadable;
+                let mut var_frame = <u32>::sse_decode(deserializer);
+                let mut var_width = <u32>::sse_decode(deserializer);
+                let mut var_height = <u32>::sse_decode(deserializer);
+                let mut var_layout = <crate::api::easy_wins::CleanPixelLayout>::sse_decode(deserializer);
+                let mut var_pixels = <Vec<u8>>::sse_decode(deserializer);
+                return crate::api::easy_wins::CleanScanInput::Preview {
+                    frame: var_frame,
+                    width: var_width,
+                    height: var_height,
+                    layout: var_layout,
+                    pixels: var_pixels,
+                };
             }
             3 => {
+                return crate::api::easy_wins::CleanScanInput::Unreadable;
+            }
+            4 => {
                 return crate::api::easy_wins::CleanScanInput::Changed;
             }
             _ => {
@@ -1748,6 +1793,10 @@ impl SseDecode for crate::api::easy_wins::CleanScanKind {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
             0 => crate::api::easy_wins::CleanScanKind::Identical,
+            1 => crate::api::easy_wins::CleanScanKind::LookAlike,
+            2 => crate::api::easy_wins::CleanScanKind::ScreenLookAlike,
+            3 => crate::api::easy_wins::CleanScanKind::VideoLookAlike,
+            4 => crate::api::easy_wins::CleanScanKind::SoftShots,
             _ => unreachable!("Invalid variant for CleanScanKind: {}", inner),
         };
     }
@@ -1804,6 +1853,16 @@ impl SseDecode for crate::api::easy_wins::CleanScanWork {
                     reference_id: var_referenceId,
                     reference_platform_id: var_referencePlatformId,
                     part_count: var_partCount,
+                };
+            }
+            2 => {
+                let mut var_assetId = <String>::sse_decode(deserializer);
+                let mut var_platformId = <String>::sse_decode(deserializer);
+                let mut var_frames = <Vec<u32>>::sse_decode(deserializer);
+                return crate::api::easy_wins::CleanScanWork::Preview {
+                    asset_id: var_assetId,
+                    platform_id: var_platformId,
+                    frames: var_frames,
                 };
             }
             _ => {
@@ -2083,6 +2142,18 @@ impl SseDecode for Vec<crate::api::review::CleanSessionStats> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::review::CleanSessionStats>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<u32>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2462,6 +2533,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanGroup {
             self.group_id.into_into_dart().into_dart(),
             self.members.into_into_dart().into_dart(),
             self.reclaimable_bytes.into_into_dart().into_dart(),
+            self.best_shot.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -2495,6 +2567,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanGroupListKind
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
             Self::Identical => 0.into_dart(),
+            Self::LookAlike => 1.into_dart(),
+            Self::ScreenLookAlike => 2.into_dart(),
+            Self::VideoLookAlike => 3.into_dart(),
+            Self::SoftShots => 4.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -2655,6 +2731,25 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::review::CleanPendingBatch>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanPixelLayout {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Grey => 0.into_dart(),
+            Self::Rgb => 1.into_dart(),
+            Self::Rgba => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::easy_wins::CleanPixelLayout {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::easy_wins::CleanPixelLayout>
+    for crate::api::easy_wins::CleanPixelLayout
+{
+    fn into_into_dart(self) -> crate::api::easy_wins::CleanPixelLayout {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::review::CleanPreparedBatch {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2729,6 +2824,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::review::CleanQueue {
                 [8.into_dart(), album_id.into_into_dart().into_dart()].into_dart()
             }
             crate::api::review::CleanQueue::SetAside => [9.into_dart()].into_dart(),
+            crate::api::review::CleanQueue::LookAlike => [10.into_dart()].into_dart(),
+            crate::api::review::CleanQueue::ScreenLookAlike => [11.into_dart()].into_dart(),
+            crate::api::review::CleanQueue::VideoLookAlike => [12.into_dart()].into_dart(),
+            crate::api::review::CleanQueue::SoftShots => [13.into_dart()].into_dart(),
             _ => {
                 unimplemented!("");
             }
@@ -2809,8 +2908,23 @@ impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanScanInput {
                 reference_bytes.into_into_dart().into_dart(),
             ]
             .into_dart(),
-            crate::api::easy_wins::CleanScanInput::Unreadable => [2.into_dart()].into_dart(),
-            crate::api::easy_wins::CleanScanInput::Changed => [3.into_dart()].into_dart(),
+            crate::api::easy_wins::CleanScanInput::Preview {
+                frame,
+                width,
+                height,
+                layout,
+                pixels,
+            } => [
+                2.into_dart(),
+                frame.into_into_dart().into_dart(),
+                width.into_into_dart().into_dart(),
+                height.into_into_dart().into_dart(),
+                layout.into_into_dart().into_dart(),
+                pixels.into_into_dart().into_dart(),
+            ]
+            .into_dart(),
+            crate::api::easy_wins::CleanScanInput::Unreadable => [3.into_dart()].into_dart(),
+            crate::api::easy_wins::CleanScanInput::Changed => [4.into_dart()].into_dart(),
             _ => {
                 unimplemented!("");
             }
@@ -2830,6 +2944,10 @@ impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanScanKind {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
             Self::Identical => 0.into_dart(),
+            Self::LookAlike => 1.into_dart(),
+            Self::ScreenLookAlike => 2.into_dart(),
+            Self::VideoLookAlike => 3.into_dart(),
+            Self::SoftShots => 4.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -2904,6 +3022,17 @@ impl flutter_rust_bridge::IntoDart for crate::api::easy_wins::CleanScanWork {
                 reference_id.into_into_dart().into_dart(),
                 reference_platform_id.into_into_dart().into_dart(),
                 part_count.into_into_dart().into_dart(),
+            ]
+            .into_dart(),
+            crate::api::easy_wins::CleanScanWork::Preview {
+                asset_id,
+                platform_id,
+                frames,
+            } => [
+                2.into_dart(),
+                asset_id.into_into_dart().into_dart(),
+                platform_id.into_into_dart().into_dart(),
+                frames.into_into_dart().into_dart(),
             ]
             .into_dart(),
             _ => {
@@ -3251,6 +3380,7 @@ impl SseEncode for crate::api::easy_wins::CleanGroup {
         <String>::sse_encode(self.group_id, serializer);
         <Vec<crate::api::easy_wins::CleanGroupMember>>::sse_encode(self.members, serializer);
         <i64>::sse_encode(self.reclaimable_bytes, serializer);
+        <Option<String>>::sse_encode(self.best_shot, serializer);
     }
 }
 
@@ -3268,6 +3398,10 @@ impl SseEncode for crate::api::easy_wins::CleanGroupListKind {
         <i32>::sse_encode(
             match self {
                 crate::api::easy_wins::CleanGroupListKind::Identical => 0,
+                crate::api::easy_wins::CleanGroupListKind::LookAlike => 1,
+                crate::api::easy_wins::CleanGroupListKind::ScreenLookAlike => 2,
+                crate::api::easy_wins::CleanGroupListKind::VideoLookAlike => 3,
+                crate::api::easy_wins::CleanGroupListKind::SoftShots => 4,
                 _ => {
                     unimplemented!("");
                 }
@@ -3366,6 +3500,23 @@ impl SseEncode for crate::api::review::CleanPendingBatch {
     }
 }
 
+impl SseEncode for crate::api::easy_wins::CleanPixelLayout {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::easy_wins::CleanPixelLayout::Grey => 0,
+                crate::api::easy_wins::CleanPixelLayout::Rgb => 1,
+                crate::api::easy_wins::CleanPixelLayout::Rgba => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::review::CleanPreparedBatch {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3434,6 +3585,18 @@ impl SseEncode for crate::api::review::CleanQueue {
             crate::api::review::CleanQueue::SetAside => {
                 <i32>::sse_encode(9, serializer);
             }
+            crate::api::review::CleanQueue::LookAlike => {
+                <i32>::sse_encode(10, serializer);
+            }
+            crate::api::review::CleanQueue::ScreenLookAlike => {
+                <i32>::sse_encode(11, serializer);
+            }
+            crate::api::review::CleanQueue::VideoLookAlike => {
+                <i32>::sse_encode(12, serializer);
+            }
+            crate::api::review::CleanQueue::SoftShots => {
+                <i32>::sse_encode(13, serializer);
+            }
             _ => {
                 unimplemented!("");
             }
@@ -3489,11 +3652,25 @@ impl SseEncode for crate::api::easy_wins::CleanScanInput {
                 <Vec<u8>>::sse_encode(bytes, serializer);
                 <Vec<u8>>::sse_encode(reference_bytes, serializer);
             }
-            crate::api::easy_wins::CleanScanInput::Unreadable => {
+            crate::api::easy_wins::CleanScanInput::Preview {
+                frame,
+                width,
+                height,
+                layout,
+                pixels,
+            } => {
                 <i32>::sse_encode(2, serializer);
+                <u32>::sse_encode(frame, serializer);
+                <u32>::sse_encode(width, serializer);
+                <u32>::sse_encode(height, serializer);
+                <crate::api::easy_wins::CleanPixelLayout>::sse_encode(layout, serializer);
+                <Vec<u8>>::sse_encode(pixels, serializer);
+            }
+            crate::api::easy_wins::CleanScanInput::Unreadable => {
+                <i32>::sse_encode(3, serializer);
             }
             crate::api::easy_wins::CleanScanInput::Changed => {
-                <i32>::sse_encode(3, serializer);
+                <i32>::sse_encode(4, serializer);
             }
             _ => {
                 unimplemented!("");
@@ -3508,6 +3685,10 @@ impl SseEncode for crate::api::easy_wins::CleanScanKind {
         <i32>::sse_encode(
             match self {
                 crate::api::easy_wins::CleanScanKind::Identical => 0,
+                crate::api::easy_wins::CleanScanKind::LookAlike => 1,
+                crate::api::easy_wins::CleanScanKind::ScreenLookAlike => 2,
+                crate::api::easy_wins::CleanScanKind::VideoLookAlike => 3,
+                crate::api::easy_wins::CleanScanKind::SoftShots => 4,
                 _ => {
                     unimplemented!("");
                 }
@@ -3560,6 +3741,16 @@ impl SseEncode for crate::api::easy_wins::CleanScanWork {
                 <String>::sse_encode(reference_id, serializer);
                 <String>::sse_encode(reference_platform_id, serializer);
                 <u32>::sse_encode(part_count, serializer);
+            }
+            crate::api::easy_wins::CleanScanWork::Preview {
+                asset_id,
+                platform_id,
+                frames,
+            } => {
+                <i32>::sse_encode(2, serializer);
+                <String>::sse_encode(asset_id, serializer);
+                <String>::sse_encode(platform_id, serializer);
+                <Vec<u32>>::sse_encode(frames, serializer);
             }
             _ => {
                 unimplemented!("");
@@ -3766,6 +3957,16 @@ impl SseEncode for Vec<crate::api::review::CleanSessionStats> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::review::CleanSessionStats>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <u32>::sse_encode(item, serializer);
         }
     }
 }

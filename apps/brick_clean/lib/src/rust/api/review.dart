@@ -229,6 +229,10 @@ sealed class CleanQueue with _$CleanQueue {
   }) = CleanQueue_ThisDay;
   const factory CleanQueue.album({required String albumId}) = CleanQueue_Album;
   const factory CleanQueue.setAside() = CleanQueue_SetAside;
+  const factory CleanQueue.lookAlike() = CleanQueue_LookAlike;
+  const factory CleanQueue.screenLookAlike() = CleanQueue_ScreenLookAlike;
+  const factory CleanQueue.videoLookAlike() = CleanQueue_VideoLookAlike;
+  const factory CleanQueue.softShots() = CleanQueue_SoftShots;
 }
 
 class CleanQueueItem {

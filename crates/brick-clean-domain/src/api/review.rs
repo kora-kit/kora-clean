@@ -29,6 +29,10 @@ pub enum CleanQueue {
         album_id: String,
     },
     SetAside,
+    LookAlike,
+    ScreenLookAlike,
+    VideoLookAlike,
+    SoftShots,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -213,6 +217,10 @@ impl From<CleanQueue> for QueueKind {
             },
             CleanQueue::Album { album_id } => Self::Album { album_id },
             CleanQueue::SetAside => Self::SetAside,
+            CleanQueue::LookAlike => Self::LookAlike,
+            CleanQueue::ScreenLookAlike => Self::ScreenLookAlike,
+            CleanQueue::VideoLookAlike => Self::VideoLookAlike,
+            CleanQueue::SoftShots => Self::SoftShots,
         }
     }
 }
@@ -240,6 +248,10 @@ impl From<QueueKind> for CleanQueue {
             },
             QueueKind::Album { album_id } => Self::Album { album_id },
             QueueKind::SetAside => Self::SetAside,
+            QueueKind::LookAlike => Self::LookAlike,
+            QueueKind::ScreenLookAlike => Self::ScreenLookAlike,
+            QueueKind::VideoLookAlike => Self::VideoLookAlike,
+            QueueKind::SoftShots => Self::SoftShots,
         }
     }
 }

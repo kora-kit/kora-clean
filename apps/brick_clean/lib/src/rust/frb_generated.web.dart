@@ -145,6 +145,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CleanPendingBatch dco_decode_clean_pending_batch(dynamic raw);
 
   @protected
+  CleanPixelLayout dco_decode_clean_pixel_layout(dynamic raw);
+
+  @protected
   CleanPreparedBatch dco_decode_clean_prepared_batch(dynamic raw);
 
   @protected
@@ -233,6 +236,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<CleanSessionStats> dco_decode_list_clean_session_stats(dynamic raw);
+
+  @protected
+  Uint32List dco_decode_list_prim_u_32_strict(dynamic raw);
 
   @protected
   List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
@@ -409,6 +415,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  CleanPixelLayout sse_decode_clean_pixel_layout(SseDeserializer deserializer);
+
+  @protected
   CleanPreparedBatch sse_decode_clean_prepared_batch(
     SseDeserializer deserializer,
   );
@@ -523,6 +532,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<CleanSessionStats> sse_decode_list_clean_session_stats(
     SseDeserializer deserializer,
   );
+
+  @protected
+  Uint32List sse_decode_list_prim_u_32_strict(SseDeserializer deserializer);
 
   @protected
   List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
@@ -755,6 +767,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_clean_pixel_layout(
+    CleanPixelLayout self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_clean_prepared_batch(
     CleanPreparedBatch self,
     SseSerializer serializer,
@@ -904,6 +922,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_clean_session_stats(
     List<CleanSessionStats> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_u_32_strict(
+    Uint32List self,
     SseSerializer serializer,
   );
 

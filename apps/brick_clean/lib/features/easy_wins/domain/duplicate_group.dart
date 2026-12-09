@@ -18,6 +18,7 @@ abstract class DuplicateGroup with _$DuplicateGroup {
     required String groupId,
     required List<GroupMember> members,
     required int reclaimableBytes,
+    String? bestShot,
   }) = _DuplicateGroup;
 }
 

@@ -4,6 +4,14 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'scan.freezed.dart';
 
+enum SuggestionKind {
+  identical,
+  lookAlike,
+  screenLookAlike,
+  videoLookAlike,
+  softShots,
+}
+
 @freezed
 abstract class ScanProgress with _$ScanProgress {
   const factory({required int finished, required int total}) = _ScanProgress;
@@ -38,6 +46,16 @@ final class CompareWork extends ScanWork {
   final String referenceId;
   final String referencePlatformId;
   final int partCount;
+}
+
+final class PreviewWork extends ScanWork {
+  const new({
+    required super.assetId,
+    required super.platformId,
+    required this.frames,
+  });
+
+  final List<int> frames;
 }
 
 @freezed
@@ -80,6 +98,21 @@ final class CompareInput extends ScanInput {
 
   final MediaChunk chunk;
   final Uint8List referenceBytes;
+}
+
+class PreviewPixels {
+  const new({required this.width, required this.height, required this.rgba});
+
+  final int width;
+  final int height;
+  final Uint8List rgba;
+}
+
+final class PreviewInput extends ScanInput {
+  const new(this.frame, this.pixels);
+
+  final int frame;
+  final PreviewPixels pixels;
 }
 
 final class UnreadableInput extends ScanInput {

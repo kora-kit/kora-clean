@@ -6,7 +6,7 @@ import 'package:brick_clean/features/easy_wins/domain/easy_wins_repository.dart'
 import 'package:brick_clean/features/easy_wins/domain/media_reader.dart';
 import 'package:brick_clean/features/easy_wins/domain/scan.dart';
 
-class IdenticalScanner {
+class SuggestionScanner {
   new(this._repository, this._reader, {this.batchSize = 8});
 
   final EasyWinsRepository _repository;
@@ -15,9 +15,10 @@ class IdenticalScanner {
   String? _scanId;
 
   Future<Result<ScanProgress, EasyWinsFailure>> run(
+    Set<SuggestionKind> kinds,
     void Function(ScanProgress progress) onProgress,
   ) async {
-    final started = await _repository.startScan();
+    final started = await _repository.startScan(kinds);
     final String scanId;
     switch (started) {
       case Err(:final failure):
@@ -86,6 +87,10 @@ class IdenticalScanner {
           :final partCount,
         ) =>
           _compare(platformId, referencePlatformId, partCount),
+        PreviewWork(:final platformId, :final frames) => _previews(
+          platformId,
+          frames,
+        ),
       };
       await for (final input in inputs) {
         yield input;
@@ -95,6 +100,15 @@ class IdenticalScanner {
         MediaReadProblem.unreadable => const UnreadableInput(),
         MediaReadProblem.changed => const ChangedInput(),
       };
+    }
+  }
+
+  Stream<ScanInput> _previews(String platformId, List<int> frames) async* {
+    for (final frame in frames.isEmpty ? const [0] : frames) {
+      yield PreviewInput(
+        frame,
+        await _reader.preview(platformId, frame: frame),
+      );
     }
   }
 

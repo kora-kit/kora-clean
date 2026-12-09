@@ -56,7 +56,7 @@ extension ReviewQueuePatterns on ReviewQueue {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NewestQueue value)?  newest,TResult Function( OldestQueue value)?  oldest,TResult Function( LargestQueue value)?  largest,TResult Function( MonthQueue value)?  month,TResult Function( ScreenCaptureQueue value)?  screenCaptures,TResult Function( LargeVideoQueue value)?  largeVideos,TResult Function( IdenticalQueue value)?  identical,TResult Function( ThisDayQueue value)?  thisDay,TResult Function( AlbumQueue value)?  album,TResult Function( SetAsideQueue value)?  setAside,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NewestQueue value)?  newest,TResult Function( OldestQueue value)?  oldest,TResult Function( LargestQueue value)?  largest,TResult Function( MonthQueue value)?  month,TResult Function( ScreenCaptureQueue value)?  screenCaptures,TResult Function( LargeVideoQueue value)?  largeVideos,TResult Function( IdenticalQueue value)?  identical,TResult Function( ThisDayQueue value)?  thisDay,TResult Function( AlbumQueue value)?  album,TResult Function( SetAsideQueue value)?  setAside,TResult Function( LookAlikeQueue value)?  lookAlike,TResult Function( ScreenLookAlikeQueue value)?  screenLookAlike,TResult Function( VideoLookAlikeQueue value)?  videoLookAlike,TResult Function( SoftShotQueue value)?  softShots,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
@@ -69,7 +69,11 @@ return largeVideos(_that);case IdenticalQueue() when identical != null:
 return identical(_that);case ThisDayQueue() when thisDay != null:
 return thisDay(_that);case AlbumQueue() when album != null:
 return album(_that);case SetAsideQueue() when setAside != null:
-return setAside(_that);case _:
+return setAside(_that);case LookAlikeQueue() when lookAlike != null:
+return lookAlike(_that);case ScreenLookAlikeQueue() when screenLookAlike != null:
+return screenLookAlike(_that);case VideoLookAlikeQueue() when videoLookAlike != null:
+return videoLookAlike(_that);case SoftShotQueue() when softShots != null:
+return softShots(_that);case _:
   return orElse();
 
 }
@@ -87,7 +91,7 @@ return setAside(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NewestQueue value)  newest,required TResult Function( OldestQueue value)  oldest,required TResult Function( LargestQueue value)  largest,required TResult Function( MonthQueue value)  month,required TResult Function( ScreenCaptureQueue value)  screenCaptures,required TResult Function( LargeVideoQueue value)  largeVideos,required TResult Function( IdenticalQueue value)  identical,required TResult Function( ThisDayQueue value)  thisDay,required TResult Function( AlbumQueue value)  album,required TResult Function( SetAsideQueue value)  setAside,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NewestQueue value)  newest,required TResult Function( OldestQueue value)  oldest,required TResult Function( LargestQueue value)  largest,required TResult Function( MonthQueue value)  month,required TResult Function( ScreenCaptureQueue value)  screenCaptures,required TResult Function( LargeVideoQueue value)  largeVideos,required TResult Function( IdenticalQueue value)  identical,required TResult Function( ThisDayQueue value)  thisDay,required TResult Function( AlbumQueue value)  album,required TResult Function( SetAsideQueue value)  setAside,required TResult Function( LookAlikeQueue value)  lookAlike,required TResult Function( ScreenLookAlikeQueue value)  screenLookAlike,required TResult Function( VideoLookAlikeQueue value)  videoLookAlike,required TResult Function( SoftShotQueue value)  softShots,}){
 final _that = this;
 switch (_that) {
 case NewestQueue():
@@ -100,7 +104,11 @@ return largeVideos(_that);case IdenticalQueue():
 return identical(_that);case ThisDayQueue():
 return thisDay(_that);case AlbumQueue():
 return album(_that);case SetAsideQueue():
-return setAside(_that);}
+return setAside(_that);case LookAlikeQueue():
+return lookAlike(_that);case ScreenLookAlikeQueue():
+return screenLookAlike(_that);case VideoLookAlikeQueue():
+return videoLookAlike(_that);case SoftShotQueue():
+return softShots(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -114,7 +122,7 @@ return setAside(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NewestQueue value)?  newest,TResult? Function( OldestQueue value)?  oldest,TResult? Function( LargestQueue value)?  largest,TResult? Function( MonthQueue value)?  month,TResult? Function( ScreenCaptureQueue value)?  screenCaptures,TResult? Function( LargeVideoQueue value)?  largeVideos,TResult? Function( IdenticalQueue value)?  identical,TResult? Function( ThisDayQueue value)?  thisDay,TResult? Function( AlbumQueue value)?  album,TResult? Function( SetAsideQueue value)?  setAside,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NewestQueue value)?  newest,TResult? Function( OldestQueue value)?  oldest,TResult? Function( LargestQueue value)?  largest,TResult? Function( MonthQueue value)?  month,TResult? Function( ScreenCaptureQueue value)?  screenCaptures,TResult? Function( LargeVideoQueue value)?  largeVideos,TResult? Function( IdenticalQueue value)?  identical,TResult? Function( ThisDayQueue value)?  thisDay,TResult? Function( AlbumQueue value)?  album,TResult? Function( SetAsideQueue value)?  setAside,TResult? Function( LookAlikeQueue value)?  lookAlike,TResult? Function( ScreenLookAlikeQueue value)?  screenLookAlike,TResult? Function( VideoLookAlikeQueue value)?  videoLookAlike,TResult? Function( SoftShotQueue value)?  softShots,}){
 final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
@@ -127,7 +135,11 @@ return largeVideos(_that);case IdenticalQueue() when identical != null:
 return identical(_that);case ThisDayQueue() when thisDay != null:
 return thisDay(_that);case AlbumQueue() when album != null:
 return album(_that);case SetAsideQueue() when setAside != null:
-return setAside(_that);case _:
+return setAside(_that);case LookAlikeQueue() when lookAlike != null:
+return lookAlike(_that);case ScreenLookAlikeQueue() when screenLookAlike != null:
+return screenLookAlike(_that);case VideoLookAlikeQueue() when videoLookAlike != null:
+return videoLookAlike(_that);case SoftShotQueue() when softShots != null:
+return softShots(_that);case _:
   return null;
 
 }
@@ -144,7 +156,7 @@ return setAside(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( int year,  int month)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,TResult Function( int year,  int month,  int day,  int offsetMinutes)?  thisDay,TResult Function( String albumId)?  album,TResult Function()?  setAside,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( int year,  int month)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,TResult Function( int year,  int month,  int day,  int offsetMinutes)?  thisDay,TResult Function( String albumId)?  album,TResult Function()?  setAside,TResult Function()?  lookAlike,TResult Function()?  screenLookAlike,TResult Function()?  videoLookAlike,TResult Function()?  softShots,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
 return newest();case OldestQueue() when oldest != null:
@@ -156,7 +168,11 @@ return largeVideos();case IdenticalQueue() when identical != null:
 return identical();case ThisDayQueue() when thisDay != null:
 return thisDay(_that.year,_that.month,_that.day,_that.offsetMinutes);case AlbumQueue() when album != null:
 return album(_that.albumId);case SetAsideQueue() when setAside != null:
-return setAside();case _:
+return setAside();case LookAlikeQueue() when lookAlike != null:
+return lookAlike();case ScreenLookAlikeQueue() when screenLookAlike != null:
+return screenLookAlike();case VideoLookAlikeQueue() when videoLookAlike != null:
+return videoLookAlike();case SoftShotQueue() when softShots != null:
+return softShots();case _:
   return orElse();
 
 }
@@ -174,7 +190,7 @@ return setAside();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( int year,  int month)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,required TResult Function( int year,  int month,  int day,  int offsetMinutes)  thisDay,required TResult Function( String albumId)  album,required TResult Function()  setAside,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( int year,  int month)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,required TResult Function( int year,  int month,  int day,  int offsetMinutes)  thisDay,required TResult Function( String albumId)  album,required TResult Function()  setAside,required TResult Function()  lookAlike,required TResult Function()  screenLookAlike,required TResult Function()  videoLookAlike,required TResult Function()  softShots,}) {final _that = this;
 switch (_that) {
 case NewestQueue():
 return newest();case OldestQueue():
@@ -186,7 +202,11 @@ return largeVideos();case IdenticalQueue():
 return identical();case ThisDayQueue():
 return thisDay(_that.year,_that.month,_that.day,_that.offsetMinutes);case AlbumQueue():
 return album(_that.albumId);case SetAsideQueue():
-return setAside();}
+return setAside();case LookAlikeQueue():
+return lookAlike();case ScreenLookAlikeQueue():
+return screenLookAlike();case VideoLookAlikeQueue():
+return videoLookAlike();case SoftShotQueue():
+return softShots();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -200,7 +220,7 @@ return setAside();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( int year,  int month)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,TResult? Function( int year,  int month,  int day,  int offsetMinutes)?  thisDay,TResult? Function( String albumId)?  album,TResult? Function()?  setAside,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( int year,  int month)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,TResult? Function( int year,  int month,  int day,  int offsetMinutes)?  thisDay,TResult? Function( String albumId)?  album,TResult? Function()?  setAside,TResult? Function()?  lookAlike,TResult? Function()?  screenLookAlike,TResult? Function()?  videoLookAlike,TResult? Function()?  softShots,}) {final _that = this;
 switch (_that) {
 case NewestQueue() when newest != null:
 return newest();case OldestQueue() when oldest != null:
@@ -212,7 +232,11 @@ return largeVideos();case IdenticalQueue() when identical != null:
 return identical();case ThisDayQueue() when thisDay != null:
 return thisDay(_that.year,_that.month,_that.day,_that.offsetMinutes);case AlbumQueue() when album != null:
 return album(_that.albumId);case SetAsideQueue() when setAside != null:
-return setAside();case _:
+return setAside();case LookAlikeQueue() when lookAlike != null:
+return lookAlike();case ScreenLookAlikeQueue() when screenLookAlike != null:
+return screenLookAlike();case VideoLookAlikeQueue() when videoLookAlike != null:
+return videoLookAlike();case SoftShotQueue() when softShots != null:
+return softShots();case _:
   return null;
 
 }
@@ -648,6 +672,134 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'ReviewQueue.setAside()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class LookAlikeQueue implements ReviewQueue {
+  const LookAlikeQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LookAlikeQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.lookAlike()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class ScreenLookAlikeQueue implements ReviewQueue {
+  const ScreenLookAlikeQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ScreenLookAlikeQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.screenLookAlike()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class VideoLookAlikeQueue implements ReviewQueue {
+  const VideoLookAlikeQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is VideoLookAlikeQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.videoLookAlike()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class SoftShotQueue implements ReviewQueue {
+  const SoftShotQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SoftShotQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.softShots()';
 }
 
 

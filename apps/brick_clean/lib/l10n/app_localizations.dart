@@ -700,6 +700,114 @@ abstract class AppLocalizations {
   /// **'Same bytes. Frees {size}'**
   String identicalGroupDetail(String size);
 
+  /// No description provided for @queueLookAlike.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike photos'**
+  String get queueLookAlike;
+
+  /// No description provided for @queueScreenLookAlike.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike screenshots'**
+  String get queueScreenLookAlike;
+
+  /// No description provided for @queueVideoLookAlike.
+  ///
+  /// In en, this message translates to:
+  /// **'Look-alike videos'**
+  String get queueVideoLookAlike;
+
+  /// No description provided for @queueSoftShots.
+  ///
+  /// In en, this message translates to:
+  /// **'May be blurry'**
+  String get queueSoftShots;
+
+  /// No description provided for @lookAlikeExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos taken within two minutes of each other that look nearly the same. The sharpest is suggested to keep. Nothing is marked until you apply a suggestion.'**
+  String get lookAlikeExplain;
+
+  /// No description provided for @screenLookAlikeExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshots of the same screen taken within a day. The newest is suggested to keep.'**
+  String get screenLookAlikeExplain;
+
+  /// No description provided for @videoLookAlikeExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos of about the same length whose frames look nearly the same. The one with the largest picture is suggested to keep.'**
+  String get videoLookAlikeExplain;
+
+  /// No description provided for @softShotsExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos that look much less sharp than the rest of your photos. They may be blurry; you decide one by one.'**
+  String get softShotsExplain;
+
+  /// No description provided for @lookAlikeScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Find look-alike photos'**
+  String get lookAlikeScan;
+
+  /// No description provided for @screenLookAlikeScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Find look-alike screenshots'**
+  String get screenLookAlikeScan;
+
+  /// No description provided for @videoLookAlikeScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Find look-alike videos'**
+  String get videoLookAlikeScan;
+
+  /// No description provided for @softShotsScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Find photos that may be blurry'**
+  String get softShotsScan;
+
+  /// No description provided for @previewScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing previews'**
+  String get previewScanning;
+
+  /// No description provided for @suggestionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get suggestionNone;
+
+  /// No description provided for @softShotsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Review photos that may be blurry'**
+  String get softShotsOpen;
+
+  /// No description provided for @lookAlikeGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} look-alike items'**
+  String lookAlikeGroupTitle(int count);
+
+  /// No description provided for @lookAlikeGroupDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'May show the same thing. Frees {size}'**
+  String lookAlikeGroupDetail(String size);
+
+  /// No description provided for @bestShotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Best shot, by sharpness only'**
+  String get bestShotLabel;
+
   /// No description provided for @identicalKeep.
   ///
   /// In en, this message translates to:

@@ -303,7 +303,7 @@ $ReviewItemCopyWith<$Res> get item {
 /// @nodoc
 mixin _$DuplicateGroup {
 
- String get groupId; List<GroupMember> get members; int get reclaimableBytes;
+ String get groupId; List<GroupMember> get members; int get reclaimableBytes; String? get bestShot;
 /// Create a copy of DuplicateGroup
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -315,20 +315,20 @@ $DuplicateGroupCopyWith<DuplicateGroup> get copyWith => _$DuplicateGroupCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as DuplicateGroup;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DuplicateGroup&&(identical(other.groupId, _this.groupId) || other.groupId == _this.groupId)&&const DeepCollectionEquality().equals(other.members, _this.members)&&(identical(other.reclaimableBytes, _this.reclaimableBytes) || other.reclaimableBytes == _this.reclaimableBytes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DuplicateGroup&&(identical(other.groupId, _this.groupId) || other.groupId == _this.groupId)&&const DeepCollectionEquality().equals(other.members, _this.members)&&(identical(other.reclaimableBytes, _this.reclaimableBytes) || other.reclaimableBytes == _this.reclaimableBytes)&&(identical(other.bestShot, _this.bestShot) || other.bestShot == _this.bestShot));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DuplicateGroup;
-  return Object.hash(runtimeType,_this.groupId,const DeepCollectionEquality().hash(_this.members),_this.reclaimableBytes);
+  return Object.hash(runtimeType,_this.groupId,const DeepCollectionEquality().hash(_this.members),_this.reclaimableBytes,_this.bestShot);
 }
 
 @override
 String toString() {
   final _this = this as DuplicateGroup;
-  return 'DuplicateGroup(groupId: ${_this.groupId}, members: ${_this.members}, reclaimableBytes: ${_this.reclaimableBytes})';
+  return 'DuplicateGroup(groupId: ${_this.groupId}, members: ${_this.members}, reclaimableBytes: ${_this.reclaimableBytes}, bestShot: ${_this.bestShot})';
 }
 
 
@@ -339,7 +339,7 @@ abstract mixin class $DuplicateGroupCopyWith<$Res>  {
   factory $DuplicateGroupCopyWith(DuplicateGroup value, $Res Function(DuplicateGroup) _then) = _$DuplicateGroupCopyWithImpl;
 @useResult
 $Res call({
- String groupId, List<GroupMember> members, int reclaimableBytes
+ String groupId, List<GroupMember> members, int reclaimableBytes, String? bestShot
 });
 
 
@@ -356,12 +356,13 @@ class _$DuplicateGroupCopyWithImpl<$Res>
 
 /// Create a copy of DuplicateGroup
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? groupId = null,Object? members = null,Object? reclaimableBytes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? groupId = null,Object? members = null,Object? reclaimableBytes = null,Object? bestShot = freezed,}) {
   return _then(DuplicateGroup(
 groupId: null == groupId ? _self.groupId : groupId // ignore: cast_nullable_to_non_nullable
 as String,members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
 as List<GroupMember>,reclaimableBytes: null == reclaimableBytes ? _self.reclaimableBytes : reclaimableBytes // ignore: cast_nullable_to_non_nullable
-as int,
+as int,bestShot: freezed == bestShot ? _self.bestShot : bestShot // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -446,10 +447,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String groupId,  List<GroupMember> members,  int reclaimableBytes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String groupId,  List<GroupMember> members,  int reclaimableBytes,  String? bestShot)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DuplicateGroup() when $default != null:
-return $default(_that.groupId,_that.members,_that.reclaimableBytes);case _:
+return $default(_that.groupId,_that.members,_that.reclaimableBytes,_that.bestShot);case _:
   return orElse();
 
 }
@@ -467,10 +468,10 @@ return $default(_that.groupId,_that.members,_that.reclaimableBytes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String groupId,  List<GroupMember> members,  int reclaimableBytes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String groupId,  List<GroupMember> members,  int reclaimableBytes,  String? bestShot)  $default,) {final _that = this;
 switch (_that) {
 case _DuplicateGroup():
-return $default(_that.groupId,_that.members,_that.reclaimableBytes);case _:
+return $default(_that.groupId,_that.members,_that.reclaimableBytes,_that.bestShot);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -487,10 +488,10 @@ return $default(_that.groupId,_that.members,_that.reclaimableBytes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String groupId,  List<GroupMember> members,  int reclaimableBytes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String groupId,  List<GroupMember> members,  int reclaimableBytes,  String? bestShot)?  $default,) {final _that = this;
 switch (_that) {
 case _DuplicateGroup() when $default != null:
-return $default(_that.groupId,_that.members,_that.reclaimableBytes);case _:
+return $default(_that.groupId,_that.members,_that.reclaimableBytes,_that.bestShot);case _:
   return null;
 
 }
@@ -502,7 +503,7 @@ return $default(_that.groupId,_that.members,_that.reclaimableBytes);case _:
 
 
 class _DuplicateGroup implements DuplicateGroup {
-  const _DuplicateGroup({required this.groupId, required  List<GroupMember> members, required this.reclaimableBytes}): _members = members;
+  const _DuplicateGroup({required this.groupId, required  List<GroupMember> members, required this.reclaimableBytes, this.bestShot}): _members = members;
   
 
 @override final  String groupId;
@@ -514,6 +515,7 @@ class _DuplicateGroup implements DuplicateGroup {
 }
 
 @override final  int reclaimableBytes;
+@override final  String? bestShot;
 
 /// Create a copy of DuplicateGroup
 /// with the given fields replaced by the non-null parameter values.
@@ -525,18 +527,18 @@ _$DuplicateGroupCopyWith<_DuplicateGroup> get copyWith => __$DuplicateGroupCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DuplicateGroup&&(identical(other.groupId, groupId) || other.groupId == groupId)&&const DeepCollectionEquality().equals(other.members, _members)&&(identical(other.reclaimableBytes, reclaimableBytes) || other.reclaimableBytes == reclaimableBytes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DuplicateGroup&&(identical(other.groupId, groupId) || other.groupId == groupId)&&const DeepCollectionEquality().equals(other.members, _members)&&(identical(other.reclaimableBytes, reclaimableBytes) || other.reclaimableBytes == reclaimableBytes)&&(identical(other.bestShot, bestShot) || other.bestShot == bestShot));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,groupId,const DeepCollectionEquality().hash(_members),reclaimableBytes);
+    return Object.hash(runtimeType,groupId,const DeepCollectionEquality().hash(_members),reclaimableBytes,bestShot);
 }
 
 @override
 String toString() {
-    return 'DuplicateGroup(groupId: $groupId, members: $members, reclaimableBytes: $reclaimableBytes)';
+    return 'DuplicateGroup(groupId: $groupId, members: $members, reclaimableBytes: $reclaimableBytes, bestShot: $bestShot)';
 }
 
 
@@ -547,7 +549,7 @@ abstract mixin class _$DuplicateGroupCopyWith<$Res> implements $DuplicateGroupCo
   factory _$DuplicateGroupCopyWith(_DuplicateGroup value, $Res Function(_DuplicateGroup) _then) = __$DuplicateGroupCopyWithImpl;
 @override @useResult
 $Res call({
- String groupId, List<GroupMember> members, int reclaimableBytes
+ String groupId, List<GroupMember> members, int reclaimableBytes, String? bestShot
 });
 
 
@@ -564,12 +566,13 @@ class __$DuplicateGroupCopyWithImpl<$Res>
 
 /// Create a copy of DuplicateGroup
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? groupId = null,Object? members = null,Object? reclaimableBytes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? groupId = null,Object? members = null,Object? reclaimableBytes = null,Object? bestShot = freezed,}) {
   return _then(_DuplicateGroup(
 groupId: null == groupId ? _self.groupId : groupId // ignore: cast_nullable_to_non_nullable
 as String,members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
 as List<GroupMember>,reclaimableBytes: null == reclaimableBytes ? _self.reclaimableBytes : reclaimableBytes // ignore: cast_nullable_to_non_nullable
-as int,
+as int,bestShot: freezed == bestShot ? _self.bestShot : bestShot // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

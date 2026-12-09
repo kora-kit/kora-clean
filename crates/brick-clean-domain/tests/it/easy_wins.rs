@@ -142,6 +142,7 @@ impl Library {
                         reference_platform_id,
                         ..
                     } => (asset_id, self.inputs(&platform_id, Some(&reference_platform_id))),
+                    CleanScanWork::Preview { .. } => panic!("an identical scan hands out no previews"),
                 };
                 for input in inputs {
                     engine.submit_scan_input(scan.clone(), asset.clone(), input).unwrap();

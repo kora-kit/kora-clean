@@ -35,6 +35,28 @@ pub enum QueueKind {
         album_id: String,
     },
     SetAside,
+    LookAlike,
+    ScreenLookAlike,
+    VideoLookAlike,
+    SoftShots,
+}
+
+const SOFT_SHOTS: &str = "AND a.favourite = 0 AND a.id IN (WITH s AS (SELECT f.asset_id, f.score \
+     FROM clean_fingerprints f JOIN clean_assets b ON b.id = f.asset_id WHERE f.kind = 'sharpness' \
+     AND f.version = 1 AND f.state = 'done' AND f.source_captured_at = b.captured_at \
+     AND f.source_size IS b.byte_size AND b.available = 1 AND b.media_kind = 'photo' AND b.screen_capture = 0), \
+     r AS (SELECT asset_id, score, ROW_NUMBER() OVER (ORDER BY score, asset_id) AS n, COUNT(*) OVER () AS total \
+     FROM s), m AS (SELECT score FROM r WHERE n = (total + 1) / 2) \
+     SELECT r.asset_id FROM r, m WHERE r.n <= (r.total * 5 + 99) / 100 AND r.score < m.score / 2)";
+
+const SOFT_ORDER: &str = "(SELECT f.score FROM clean_fingerprints f WHERE f.asset_id = a.id \
+     AND f.kind = 'sharpness' AND f.version = 1), a.id";
+
+fn group_members(list_kind: &str, prefix: &str) -> String {
+    format!(
+        "AND a.id IN (SELECT m.asset_id FROM clean_group_members m JOIN clean_groups g ON g.id = m.group_id \
+         WHERE g.list_kind = '{list_kind}' AND g.state = 'open' AND g.signature LIKE '{prefix}%')"
+    )
 }
 
 impl QueueKind {
@@ -55,6 +77,10 @@ impl QueueKind {
             } => ("list", format!("this_day:{month}:{day}:{year}:{offset_minutes}")),
             Self::Album { album_id } => ("list", format!("album:{album_id}")),
             Self::SetAside => ("list", "set_aside".to_owned()),
+            Self::LookAlike => ("list", "look_alike".to_owned()),
+            Self::ScreenLookAlike => ("list", "screen_look_alike".to_owned()),
+            Self::VideoLookAlike => ("list", "video_look_alike".to_owned()),
+            Self::SoftShots => ("list", "soft_shots".to_owned()),
         }
     }
 
@@ -93,6 +119,10 @@ impl QueueKind {
                 "large_videos" => Some(Self::LargeVideos),
                 "identical" => Some(Self::Identical),
                 "set_aside" => Some(Self::SetAside),
+                "look_alike" => Some(Self::LookAlike),
+                "screen_look_alike" => Some(Self::ScreenLookAlike),
+                "video_look_alike" => Some(Self::VideoLookAlike),
+                "soft_shots" => Some(Self::SoftShots),
                 _ => {
                     if let Some(rest) = arg.strip_prefix("this_day:") {
                         Self::this_day_from(rest)
@@ -123,7 +153,10 @@ impl QueueKind {
 
     fn order(&self) -> String {
         match self {
-            Self::Newest | Self::Identical => "a.captured_at DESC, a.id".to_owned(),
+            Self::Newest | Self::Identical | Self::LookAlike | Self::ScreenLookAlike | Self::VideoLookAlike => {
+                "a.captured_at DESC, a.id".to_owned()
+            }
+            Self::SoftShots => SOFT_ORDER.to_owned(),
             Self::Oldest | Self::ScreenCaptures | Self::Month { .. } | Self::ThisDay { .. } => {
                 "a.captured_at ASC, a.id".to_owned()
             }
@@ -165,6 +198,10 @@ impl QueueKind {
             Self::Identical => "AND a.id IN (SELECT m.asset_id FROM clean_group_members m JOIN clean_groups g \
                  ON g.id = m.group_id WHERE g.list_kind = 'identical' AND g.state = 'open')"
                 .to_owned(),
+            Self::LookAlike => group_members("look_alike", "photo:"),
+            Self::ScreenLookAlike => group_members("look_alike", "screen:"),
+            Self::VideoLookAlike => group_members("look_alike", "video:"),
+            Self::SoftShots => SOFT_SHOTS.to_owned(),
             _ => String::new(),
         }
     }

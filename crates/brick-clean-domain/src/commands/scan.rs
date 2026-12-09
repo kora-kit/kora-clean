@@ -1,4 +1,4 @@
-use std::collections::{HashMap, VecDeque};
+use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use brick_engine::sql::{Connection, OptionalExtension, params};
@@ -6,9 +6,15 @@ use brick_engine::{Command, CommandBus, CommandError, SharedStore, StorageError}
 use sha2::{Digest, Sha256};
 use uuid::Uuid;
 
+use super::similarity::{Preview, PreviewCheck};
 use super::{count, now};
 
 pub const CONTENT_HASH_VERSION: i64 = 1;
+pub const PREVIEW_VERSION: i64 = 1;
+pub const VIDEO_FRAMES: [u32; 3] = [10, 50, 90];
+pub const PHOTO_WINDOW_MS: i64 = 120_000;
+pub const SCREEN_WINDOW_MS: i64 = 86_400_000;
+pub const VIDEO_DURATION_PERCENT: i64 = 10;
 pub const MAX_CHUNK_BYTES: usize = 1 << 20;
 pub const MAX_IN_FLIGHT: u32 = 8;
 
@@ -16,12 +22,30 @@ pub const MAX_IN_FLIGHT: u32 = 8;
 #[non_exhaustive]
 pub enum ScanKind {
     Identical,
+    LookAlike,
+    ScreenLookAlike,
+    VideoLookAlike,
+    SoftShots,
 }
 
 impl ScanKind {
     fn as_sql(self) -> &'static str {
         match self {
             Self::Identical => "identical",
+            Self::LookAlike => "look_alike",
+            Self::ScreenLookAlike => "screen_look_alike",
+            Self::VideoLookAlike => "video_look_alike",
+            Self::SoftShots => "soft_shots",
+        }
+    }
+
+    fn preview_candidates(self) -> Option<(&'static str, &'static str)> {
+        match self {
+            Self::Identical => None,
+            Self::LookAlike => Some((LOOK_ALIKE_CANDIDATES, "gradient")),
+            Self::ScreenLookAlike => Some((SCREEN_CANDIDATES, "gradient")),
+            Self::VideoLookAlike => Some((VIDEO_CANDIDATES, "gradient")),
+            Self::SoftShots => Some((SOFT_CANDIDATES, "sharpness")),
         }
     }
 }
@@ -52,6 +76,11 @@ pub enum ScanWork {
         reference_platform_id: String,
         part_count: u32,
     },
+    Preview {
+        asset_id: String,
+        platform_id: String,
+        frames: Vec<u32>,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -79,6 +108,10 @@ pub enum ScanInput {
         at: PartChunk,
         bytes: Vec<u8>,
         reference_bytes: Vec<u8>,
+    },
+    Preview {
+        frame: u32,
+        preview: Preview,
     },
     Unreadable,
     Changed,
@@ -209,10 +242,15 @@ enum Work {
         stream: Stream,
         equal: bool,
     },
+    Preview {
+        frames: Vec<u32>,
+        received: BTreeMap<u32, [u8; 8]>,
+    },
 }
 
 struct RunningScan {
     scan_id: String,
+    identical: bool,
     queue: VecDeque<ScanWork>,
     compares_loaded: bool,
     outstanding: HashMap<String, Work>,
@@ -304,6 +342,76 @@ pub(crate) fn scan_ever_ran(connection: &Connection, kind: ScanKind) -> Result<b
         params![kind.as_sql()],
         |row| row.get(0),
     )?)
+}
+
+const LOOK_ALIKE_CANDIDATES: &str = "a.available = 1 AND a.on_device = 1 AND a.media_kind = 'photo' \
+     AND a.screen_capture = 0 AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 \
+     AND b.on_device = 1 AND b.media_kind = 'photo' AND b.screen_capture = 0 \
+     AND b.captured_at BETWEEN a.captured_at - 120000 AND a.captured_at + 120000)";
+
+const SCREEN_CANDIDATES: &str = "a.available = 1 AND a.on_device = 1 AND a.media_kind = 'photo' \
+     AND a.screen_capture = 1 AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 \
+     AND b.on_device = 1 AND b.media_kind = 'photo' AND b.screen_capture = 1 \
+     AND b.captured_at BETWEEN a.captured_at - 86400000 AND a.captured_at + 86400000)";
+
+const VIDEO_CANDIDATES: &str = "a.available = 1 AND a.on_device = 1 AND a.media_kind = 'video' \
+     AND a.duration_ms > 0 AND EXISTS (SELECT 1 FROM clean_assets b WHERE b.id <> a.id AND b.available = 1 \
+     AND b.on_device = 1 AND b.media_kind = 'video' AND b.duration_ms > 0 \
+     AND ABS(b.duration_ms - a.duration_ms) * 100 <= 10 * MAX(a.duration_ms, b.duration_ms))";
+
+const SOFT_CANDIDATES: &str = "a.available = 1 AND a.on_device = 1 AND a.media_kind = 'photo' AND a.screen_capture = 0";
+
+pub(crate) fn preview_current(kind: &str) -> String {
+    format!(
+        "EXISTS (SELECT 1 FROM clean_fingerprints f WHERE f.asset_id = a.id AND f.kind = '{kind}' \
+         AND f.version = {PREVIEW_VERSION} AND f.source_captured_at = a.captured_at AND f.source_size IS a.byte_size)"
+    )
+}
+
+pub(crate) fn preview_unscanned(connection: &Connection, kind: ScanKind) -> Result<u32, StorageError> {
+    let Some((candidates, fingerprint)) = kind.preview_candidates() else {
+        return unscanned_count(connection);
+    };
+    let unscanned: i64 = connection.query_row(
+        &format!(
+            "SELECT COUNT(*) FROM clean_assets a WHERE {candidates} AND NOT {};",
+            preview_current(fingerprint)
+        ),
+        [],
+        |row| row.get(0),
+    )?;
+    Ok(count(unscanned))
+}
+
+fn preview_work(connection: &Connection, kinds: &[ScanKind]) -> Result<Vec<ScanWork>, StorageError> {
+    let mut wanted: BTreeMap<(i64, String), ScanWork> = BTreeMap::new();
+    for kind in kinds {
+        let Some((candidates, fingerprint)) = kind.preview_candidates() else {
+            continue;
+        };
+        let mut statement = connection.prepare(&format!(
+            "SELECT a.id, a.platform_id, a.media_kind = 'video', a.captured_at FROM clean_assets a \
+             WHERE {candidates} AND NOT {};",
+            preview_current(fingerprint)
+        ))?;
+        let rows = statement.query_map([], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, bool>(2)?,
+                row.get::<_, i64>(3)?,
+            ))
+        })?;
+        for row in rows {
+            let (asset_id, platform_id, video, captured) = row?;
+            wanted.entry((captured, asset_id.clone())).or_insert(ScanWork::Preview {
+                asset_id,
+                platform_id,
+                frames: if video { VIDEO_FRAMES.to_vec() } else { Vec::new() },
+            });
+        }
+    }
+    Ok(wanted.into_values().collect())
 }
 
 fn hash_work(connection: &Connection) -> Result<VecDeque<ScanWork>, StorageError> {
@@ -437,9 +545,17 @@ fn start(
          VALUES (?1, ?2, 'running', ?3, 0, 0);",
         params![scan_id, kinds.join(","), ended],
     )?;
+    let identical = command.kinds.contains(&ScanKind::Identical);
+    let mut queue = if identical {
+        hash_work(connection)?
+    } else {
+        VecDeque::new()
+    };
+    queue.extend(preview_work(connection, &command.kinds)?);
     let scan = RunningScan {
         scan_id: scan_id.clone(),
-        queue: hash_work(connection)?,
+        identical,
+        queue,
         compares_loaded: false,
         outstanding: HashMap::new(),
     };
@@ -458,7 +574,9 @@ fn next(
         Err(refusal) => return Ok(Err(refusal)),
     };
     if scan.queue.is_empty() && !scan.compares_loaded && !scan.hashing() {
-        scan.queue = compare_work(connection)?;
+        if scan.identical {
+            scan.queue = compare_work(connection)?;
+        }
         scan.compares_loaded = true;
     }
     let room = MAX_IN_FLIGHT.saturating_sub(len32(scan.outstanding.len()));
@@ -510,6 +628,13 @@ fn issue(item: &ScanWork) -> (String, Work) {
                 equal: true,
             },
         ),
+        ScanWork::Preview { asset_id, frames, .. } => (
+            asset_id.clone(),
+            Work::Preview {
+                frames: frames.clone(),
+                received: BTreeMap::new(),
+            },
+        ),
     }
 }
 
@@ -517,6 +642,7 @@ enum Outcome {
     Pending,
     Hashed(Vec<u8>, u64),
     Compared(String, &'static str),
+    Previewed(Vec<u8>, Option<Option<f64>>),
     Undecodable,
     Changed,
 }
@@ -561,8 +687,32 @@ fn feed(work: &mut Work, input: ScanInput) -> Outcome {
                 Step::Broken => Outcome::Compared(reference_id.clone(), "unreadable"),
             }
         }
+        (Work::Preview { frames, received }, ScanInput::Preview { frame, preview }) => {
+            feed_preview(frames, received, frame, &preview)
+        }
         _ => Outcome::Undecodable,
     }
+}
+
+fn feed_preview(frames: &[u32], received: &mut BTreeMap<u32, [u8; 8]>, frame: u32, preview: &Preview) -> Outcome {
+    if !matches!(preview.check(), PreviewCheck::Valid) {
+        return Outcome::Undecodable;
+    }
+    let grey = preview.grey();
+    if frames.is_empty() {
+        return if frame == 0 {
+            Outcome::Previewed(grey.gradient().to_vec(), Some(grey.sharpness()))
+        } else {
+            Outcome::Undecodable
+        };
+    }
+    if !frames.contains(&frame) || received.insert(frame, grey.gradient()).is_some() {
+        return Outcome::Undecodable;
+    }
+    if received.len() < frames.len() {
+        return Outcome::Pending;
+    }
+    Outcome::Previewed(received.values().flatten().copied().collect(), None)
 }
 
 fn input_too_large(input: &ScanInput) -> bool {
@@ -571,6 +721,7 @@ fn input_too_large(input: &ScanInput) -> bool {
         ScanInput::CompareChunk {
             bytes, reference_bytes, ..
         } => bytes.len() > MAX_CHUNK_BYTES || reference_bytes.len() > MAX_CHUNK_BYTES,
+        ScanInput::Preview { preview, .. } => matches!(preview.check(), PreviewCheck::TooLarge),
         ScanInput::Unreadable | ScanInput::Changed => false,
     }
 }
@@ -594,10 +745,11 @@ fn submit(
         return Ok(Err(ScanRefusal::UnknownItem));
     };
     let is_compare = matches!(work, Work::Compare { .. });
+    let is_preview = matches!(work, Work::Preview { .. });
     let outcome = match (feed(work, input), is_compare) {
         (Outcome::Undecodable, true) => match work {
             Work::Compare { reference_id, .. } => Outcome::Compared(reference_id.clone(), "unreadable"),
-            Work::Hash { .. } => Outcome::Undecodable,
+            Work::Hash { .. } | Work::Preview { .. } => Outcome::Undecodable,
         },
         (outcome, _) => outcome,
     };
@@ -605,7 +757,11 @@ fn submit(
         return Ok(Ok(progress(connection, &command.scan_id, None)?));
     }
     scan.outstanding.remove(&command.asset_id);
-    record(connection, &command.asset_id, outcome)?;
+    if is_preview {
+        record_preview(connection, &command.asset_id, outcome)?;
+    } else {
+        record(connection, &command.asset_id, outcome)?;
+    }
     connection.execute(
         "UPDATE clean_scans SET finished_count = finished_count + 1 WHERE id = ?1;",
         params![command.scan_id],
@@ -626,7 +782,7 @@ fn record(connection: &Connection, asset_id: &str, outcome: Outcome) -> Result<(
     )?;
     let matches_size = |total: u64| size.and_then(|s| u64::try_from(s).ok()) == Some(total);
     match outcome {
-        Outcome::Pending => Ok(()),
+        Outcome::Pending | Outcome::Previewed(..) => Ok(()),
         Outcome::Hashed(hash, total) if matches_size(total) => store_hash(connection, asset_id, "done", Some(hash)),
         Outcome::Hashed(..) | Outcome::Changed => store_hash(connection, asset_id, "skipped", None),
         Outcome::Undecodable => store_hash(connection, asset_id, "undecodable", None),
@@ -649,6 +805,50 @@ fn record(connection: &Connection, asset_id: &str, outcome: Outcome) -> Result<(
             Ok(())
         }
     }
+}
+
+fn record_preview(connection: &Connection, asset_id: &str, outcome: Outcome) -> Result<(), StorageError> {
+    let photo: bool = connection.query_row(
+        "SELECT media_kind = 'photo' FROM clean_assets WHERE id = ?1;",
+        params![asset_id],
+        |row| row.get(0),
+    )?;
+    match outcome {
+        Outcome::Previewed(gradient, sharpness) => {
+            store_preview(connection, asset_id, "gradient", "done", Some(gradient), None)?;
+            if let Some(score) = sharpness {
+                let state = if score.is_some() { "done" } else { "skipped" };
+                store_preview(connection, asset_id, "sharpness", state, None, score)?;
+            }
+        }
+        Outcome::Undecodable | Outcome::Hashed(..) | Outcome::Compared(..) => {
+            store_preview(connection, asset_id, "gradient", "undecodable", None, None)?;
+            if photo {
+                store_preview(connection, asset_id, "sharpness", "undecodable", None, None)?;
+            }
+        }
+        Outcome::Pending | Outcome::Changed => {}
+    }
+    Ok(())
+}
+
+fn store_preview(
+    connection: &Connection,
+    asset_id: &str,
+    kind: &str,
+    state: &str,
+    value: Option<Vec<u8>>,
+    score: Option<f64>,
+) -> Result<(), StorageError> {
+    connection.execute(
+        "INSERT INTO clean_fingerprints (asset_id, kind, version, state, value, score, source_size, \
+         source_captured_at, computed_at) SELECT id, ?2, ?3, ?4, ?5, ?6, byte_size, captured_at, ?7 \
+         FROM clean_assets WHERE id = ?1 ON CONFLICT (asset_id, kind, version) DO UPDATE SET state = excluded.state, \
+         value = excluded.value, score = excluded.score, source_size = excluded.source_size, \
+         source_captured_at = excluded.source_captured_at, computed_at = excluded.computed_at;",
+        params![asset_id, kind, PREVIEW_VERSION, state, value, score, now()],
+    )?;
+    Ok(())
 }
 
 fn store_hash(connection: &Connection, asset_id: &str, state: &str, hash: Option<Vec<u8>>) -> Result<(), StorageError> {

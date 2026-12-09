@@ -1467,12 +1467,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   CleanGroup dco_decode_clean_group(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return CleanGroup(
       groupId: dco_decode_String(arr[0]),
       members: dco_decode_list_clean_group_member(arr[1]),
       reclaimableBytes: dco_decode_i_64(arr[2]),
+      bestShot: dco_decode_opt_String(arr[3]),
     );
   }
 
@@ -1587,6 +1588,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanPixelLayout dco_decode_clean_pixel_layout(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return CleanPixelLayout.values[raw as int];
+  }
+
+  @protected
   CleanPreparedBatch dco_decode_clean_prepared_batch(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -1648,6 +1655,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         return CleanQueue_Album(albumId: dco_decode_String(raw[1]));
       case 9:
         return CleanQueue_SetAside();
+      case 10:
+        return CleanQueue_LookAlike();
+      case 11:
+        return CleanQueue_ScreenLookAlike();
+      case 12:
+        return CleanQueue_VideoLookAlike();
+      case 13:
+        return CleanQueue_SoftShots();
       default:
         throw Exception("unreachable");
     }
@@ -1706,8 +1721,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           referenceBytes: dco_decode_list_prim_u_8_strict(raw[3]),
         );
       case 2:
-        return CleanScanInput_Unreadable();
+        return CleanScanInput_Preview(
+          frame: dco_decode_u_32(raw[1]),
+          width: dco_decode_u_32(raw[2]),
+          height: dco_decode_u_32(raw[3]),
+          layout: dco_decode_clean_pixel_layout(raw[4]),
+          pixels: dco_decode_list_prim_u_8_strict(raw[5]),
+        );
       case 3:
+        return CleanScanInput_Unreadable();
+      case 4:
         return CleanScanInput_Changed();
       default:
         throw Exception("unreachable");
@@ -1761,6 +1784,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           referenceId: dco_decode_String(raw[3]),
           referencePlatformId: dco_decode_String(raw[4]),
           partCount: dco_decode_u_32(raw[5]),
+        );
+      case 2:
+        return CleanScanWork_Preview(
+          assetId: dco_decode_String(raw[1]),
+          platformId: dco_decode_String(raw[2]),
+          frames: dco_decode_list_prim_u_32_strict(raw[3]),
         );
       default:
         throw Exception("unreachable");
@@ -1952,6 +1981,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<CleanSessionStats> dco_decode_list_clean_session_stats(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_clean_session_stats).toList();
+  }
+
+  @protected
+  Uint32List dco_decode_list_prim_u_32_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as Uint32List;
   }
 
   @protected
@@ -2282,10 +2317,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_groupId = sse_decode_String(deserializer);
     var var_members = sse_decode_list_clean_group_member(deserializer);
     var var_reclaimableBytes = sse_decode_i_64(deserializer);
+    var var_bestShot = sse_decode_opt_String(deserializer);
     return CleanGroup(
       groupId: var_groupId,
       members: var_members,
       reclaimableBytes: var_reclaimableBytes,
+      bestShot: var_bestShot,
     );
   }
 
@@ -2405,6 +2442,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  CleanPixelLayout sse_decode_clean_pixel_layout(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return CleanPixelLayout.values[inner];
+  }
+
+  @protected
   CleanPreparedBatch sse_decode_clean_prepared_batch(
     SseDeserializer deserializer,
   ) {
@@ -2477,6 +2521,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         return CleanQueue_Album(albumId: var_albumId);
       case 9:
         return CleanQueue_SetAside();
+      case 10:
+        return CleanQueue_LookAlike();
+      case 11:
+        return CleanQueue_ScreenLookAlike();
+      case 12:
+        return CleanQueue_VideoLookAlike();
+      case 13:
+        return CleanQueue_SoftShots();
       default:
         throw UnimplementedError('');
     }
@@ -2550,8 +2602,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           referenceBytes: var_referenceBytes,
         );
       case 2:
-        return CleanScanInput_Unreadable();
+        var var_frame = sse_decode_u_32(deserializer);
+        var var_width = sse_decode_u_32(deserializer);
+        var var_height = sse_decode_u_32(deserializer);
+        var var_layout = sse_decode_clean_pixel_layout(deserializer);
+        var var_pixels = sse_decode_list_prim_u_8_strict(deserializer);
+        return CleanScanInput_Preview(
+          frame: var_frame,
+          width: var_width,
+          height: var_height,
+          layout: var_layout,
+          pixels: var_pixels,
+        );
       case 3:
+        return CleanScanInput_Unreadable();
+      case 4:
         return CleanScanInput_Changed();
       default:
         throw UnimplementedError('');
@@ -2610,6 +2675,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           referenceId: var_referenceId,
           referencePlatformId: var_referencePlatformId,
           partCount: var_partCount,
+        );
+      case 2:
+        var var_assetId = sse_decode_String(deserializer);
+        var var_platformId = sse_decode_String(deserializer);
+        var var_frames = sse_decode_list_prim_u_32_strict(deserializer);
+        return CleanScanWork_Preview(
+          assetId: var_assetId,
+          platformId: var_platformId,
+          frames: var_frames,
         );
       default:
         throw UnimplementedError('');
@@ -2899,6 +2973,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       ans_.add(sse_decode_clean_session_stats(deserializer));
     }
     return ans_;
+  }
+
+  @protected
+  Uint32List sse_decode_list_prim_u_32_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getUint32List(len_);
   }
 
   @protected
@@ -3247,6 +3328,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.groupId, serializer);
     sse_encode_list_clean_group_member(self.members, serializer);
     sse_encode_i_64(self.reclaimableBytes, serializer);
+    sse_encode_opt_String(self.bestShot, serializer);
   }
 
   @protected
@@ -3355,6 +3437,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_clean_pixel_layout(
+    CleanPixelLayout self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_clean_prepared_batch(
     CleanPreparedBatch self,
     SseSerializer serializer,
@@ -3416,6 +3507,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_encode_String(albumId, serializer);
       case CleanQueue_SetAside():
         sse_encode_i_32(9, serializer);
+      case CleanQueue_LookAlike():
+        sse_encode_i_32(10, serializer);
+      case CleanQueue_ScreenLookAlike():
+        sse_encode_i_32(11, serializer);
+      case CleanQueue_VideoLookAlike():
+        sse_encode_i_32(12, serializer);
+      case CleanQueue_SoftShots():
+        sse_encode_i_32(13, serializer);
     }
   }
 
@@ -3472,10 +3571,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_encode_box_autoadd_clean_part_chunk(at, serializer);
         sse_encode_list_prim_u_8_strict(bytes, serializer);
         sse_encode_list_prim_u_8_strict(referenceBytes, serializer);
-      case CleanScanInput_Unreadable():
+      case CleanScanInput_Preview(
+        frame: final frame,
+        width: final width,
+        height: final height,
+        layout: final layout,
+        pixels: final pixels,
+      ):
         sse_encode_i_32(2, serializer);
-      case CleanScanInput_Changed():
+        sse_encode_u_32(frame, serializer);
+        sse_encode_u_32(width, serializer);
+        sse_encode_u_32(height, serializer);
+        sse_encode_clean_pixel_layout(layout, serializer);
+        sse_encode_list_prim_u_8_strict(pixels, serializer);
+      case CleanScanInput_Unreadable():
         sse_encode_i_32(3, serializer);
+      case CleanScanInput_Changed():
+        sse_encode_i_32(4, serializer);
     }
   }
 
@@ -3537,6 +3649,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_encode_String(referenceId, serializer);
         sse_encode_String(referencePlatformId, serializer);
         sse_encode_u_32(partCount, serializer);
+      case CleanScanWork_Preview(
+        assetId: final assetId,
+        platformId: final platformId,
+        frames: final frames,
+      ):
+        sse_encode_i_32(2, serializer);
+        sse_encode_String(assetId, serializer);
+        sse_encode_String(platformId, serializer);
+        sse_encode_list_prim_u_32_strict(frames, serializer);
     }
   }
 
@@ -3765,6 +3886,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     for (final item in self) {
       sse_encode_clean_session_stats(item, serializer);
     }
+  }
+
+  @protected
+  void sse_encode_list_prim_u_32_strict(
+    Uint32List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putUint32List(self);
   }
 
   @protected

@@ -1,5 +1,7 @@
 import 'package:brick_clean/features/easy_wins/domain/duplicate_group.dart';
+import 'package:brick_clean/features/easy_wins/domain/scan.dart';
 import 'package:brick_clean/features/easy_wins/presentation/easy_wins_controller.dart';
+import 'package:brick_clean/features/easy_wins/presentation/easy_wins_text.dart';
 import 'package:brick_clean/features/review/presentation/review_text.dart';
 import 'package:brick_clean/l10n/app_localizations.dart';
 import 'package:brick_ui/brick_ui.dart';
@@ -8,12 +10,14 @@ import 'package:material_ui/material_ui.dart';
 
 class DuplicateGroupCard extends ConsumerWidget {
   const new({
+    required this.kind,
     required this.group,
     required this.keepers,
     required this.enabled,
     super.key,
   });
 
+  final SuggestionKind kind;
   final DuplicateGroup group;
   final Set<String> keepers;
   final bool enabled;
@@ -32,13 +36,14 @@ class DuplicateGroupCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           BrickListItem(
-            title: l10n.identicalGroupTitle(group.members.length),
-            subtitle: l10n.identicalGroupDetail(l10n.bytes(freed)),
+            title: l10n.groupTitle(kind, group.members.length),
+            subtitle: l10n.groupDetail(kind, l10n.bytes(freed)),
           ),
           for (final member in group.members)
             _MemberRow(
               member: member,
               keep: keepers.contains(member.item.assetId),
+              bestShot: member.item.assetId == group.bestShot,
               onTap: enabled
                   ? () => controller.toggleKeep(group, member.item.assetId)
                   : null,
@@ -50,12 +55,14 @@ class DuplicateGroupCard extends ConsumerWidget {
               BrickButton(
                 label: l10n.identicalHide,
                 variant: BrickButtonVariant.quiet,
-                onPressed: enabled ? () => controller.dismiss(group) : null,
+                onPressed: enabled
+                    ? () => controller.dismiss(kind, group)
+                    : null,
               ),
               BrickButton(
                 label: l10n.identicalApply,
                 onPressed: enabled && keepers.isNotEmpty
-                    ? () => controller.resolve(group)
+                    ? () => controller.resolve(kind, group)
                     : null,
               ),
             ],
@@ -67,10 +74,16 @@ class DuplicateGroupCard extends ConsumerWidget {
 }
 
 class _MemberRow extends StatelessWidget {
-  const new({required this.member, required this.keep, required this.onTap});
+  const new({
+    required this.member,
+    required this.keep,
+    required this.bestShot,
+    required this.onTap,
+  });
 
   final GroupMember member;
   final bool keep;
+  final bool bestShot;
   final VoidCallback? onTap;
 
   @override
@@ -85,9 +98,18 @@ class _MemberRow extends StatelessWidget {
         icon: keep ? Icons.check_circle_outline : Icons.delete_outline,
         title: l10n.reviewCardLabel(l10n.kindTitle(item.kind), date),
         subtitle: l10n.itemSize(item.byteSize),
-        trailing: BrickBadge(
-          label: keep ? l10n.identicalKeep : l10n.identicalRemove,
-          tone: keep ? BrickBadgeTone.success : BrickBadgeTone.danger,
+        trailing: Wrap(
+          spacing: context.brick.spacing.xs,
+          runSpacing: context.brick.spacing.xs,
+          alignment: WrapAlignment.end,
+          children: [
+            if (bestShot)
+              BrickBadge(label: l10n.bestShotLabel, icon: Icons.star_outline),
+            BrickBadge(
+              label: keep ? l10n.identicalKeep : l10n.identicalRemove,
+              tone: keep ? BrickBadgeTone.success : BrickBadgeTone.danger,
+            ),
+          ],
         ),
         onTap: onTap,
       ),

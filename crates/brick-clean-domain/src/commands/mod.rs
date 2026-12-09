@@ -4,6 +4,8 @@ mod library;
 mod protect;
 mod review;
 mod scan;
+mod series;
+mod similarity;
 mod stats;
 
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -30,6 +32,7 @@ pub use scan::{
     CancelScan, NextScanWork, PartChunk, ScanBatch, ScanInput, ScanKind, ScanProgress, ScanRefusal, ScanStarted,
     ScanWork, StartScan, SubmitScanInput,
 };
+pub use similarity::{PixelLayout, Preview};
 pub use stats::{ReadStats, SessionStats, Stats};
 
 pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), CommandError> {

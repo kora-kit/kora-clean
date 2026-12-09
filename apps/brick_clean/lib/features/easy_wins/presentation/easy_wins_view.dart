@@ -9,12 +9,14 @@ part 'easy_wins_view.freezed.dart';
 @freezed
 abstract class EasyWinsView with _$EasyWinsView {
   const factory({
-    DuplicateList? duplicates,
-    @Default(false) bool scanning,
+    @Default({}) Map<SuggestionKind, DuplicateList> lists,
+    SuggestionKind? scanning,
     @Default(false) bool busy,
     ScanProgress? progress,
     EasyWinsFailure? notice,
+    SuggestionKind? noticeKind,
     String? traySessionId,
+    SuggestionKind? trayKind,
     @Default({}) Map<String, Set<String>> choices,
   }) = _EasyWinsView;
 }
@@ -26,4 +28,6 @@ extension EasyWinsChoice on EasyWinsView {
         for (final member in group.members)
           if (member.suggested == Decision.keep) member.item.assetId,
       };
+
+  bool get idle => !busy && scanning == null;
 }

@@ -13,22 +13,27 @@ import 'review.dart';
 part 'easy_wins.freezed.dart';
 
 // These functions are ignored because they are not marked as `pub`: `failure`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`, `from`
 
 class CleanGroup {
   final String groupId;
   final List<CleanGroupMember> members;
   final PlatformInt64 reclaimableBytes;
+  final String? bestShot;
 
   const CleanGroup({
     required this.groupId,
     required this.members,
     required this.reclaimableBytes,
+    this.bestShot,
   });
 
   @override
   int get hashCode =>
-      groupId.hashCode ^ members.hashCode ^ reclaimableBytes.hashCode;
+      groupId.hashCode ^
+      members.hashCode ^
+      reclaimableBytes.hashCode ^
+      bestShot.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -37,7 +42,8 @@ class CleanGroup {
           runtimeType == other.runtimeType &&
           groupId == other.groupId &&
           members == other.members &&
-          reclaimableBytes == other.reclaimableBytes;
+          reclaimableBytes == other.reclaimableBytes &&
+          bestShot == other.bestShot;
 }
 
 class CleanGroupList {
@@ -58,7 +64,13 @@ class CleanGroupList {
           notScanned == other.notScanned;
 }
 
-enum CleanGroupListKind { identical }
+enum CleanGroupListKind {
+  identical,
+  lookAlike,
+  screenLookAlike,
+  videoLookAlike,
+  softShots,
+}
 
 class CleanGroupMember {
   final CleanQueueItem item;
@@ -136,6 +148,8 @@ class CleanPartChunk {
           last == other.last;
 }
 
+enum CleanPixelLayout { grey, rgb, rgba }
+
 class CleanScanBatch {
   final List<CleanScanWork> work;
   final bool finished;
@@ -173,11 +187,24 @@ sealed class CleanScanInput with _$CleanScanInput {
     required Uint8List bytes,
     required Uint8List referenceBytes,
   }) = CleanScanInput_CompareChunk;
+  const factory CleanScanInput.preview({
+    required int frame,
+    required int width,
+    required int height,
+    required CleanPixelLayout layout,
+    required Uint8List pixels,
+  }) = CleanScanInput_Preview;
   const factory CleanScanInput.unreadable() = CleanScanInput_Unreadable;
   const factory CleanScanInput.changed() = CleanScanInput_Changed;
 }
 
-enum CleanScanKind { identical }
+enum CleanScanKind {
+  identical,
+  lookAlike,
+  screenLookAlike,
+  videoLookAlike,
+  softShots,
+}
 
 class CleanScanProgress {
   final int finished;
@@ -231,4 +258,9 @@ sealed class CleanScanWork with _$CleanScanWork {
     required String referencePlatformId,
     required int partCount,
   }) = CleanScanWork_Compare;
+  const factory CleanScanWork.preview({
+    required String assetId,
+    required String platformId,
+    required Uint32List frames,
+  }) = CleanScanWork_Preview;
 }

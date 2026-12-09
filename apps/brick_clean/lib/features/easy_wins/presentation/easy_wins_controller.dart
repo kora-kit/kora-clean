@@ -14,19 +14,21 @@ class EasyWinsController extends _$EasyWinsController {
   Future<Result<EasyWinsView, EasyWinsFailure>> build() =>
       _load(const EasyWinsView());
 
-  Future<void> scan() async {
+  Future<void> scan(SuggestionKind kind) async {
     final view = _idle;
     if (view == null) return;
-    _set(view.copyWith(scanning: true, notice: null, progress: null));
-    final scanned = await ref.read(identicalScannerProvider).run(_onProgress);
+    _set(view.copyWith(scanning: kind, notice: null, progress: null));
+    final scanned = await ref.read(suggestionScannerProvider).run({
+      kind,
+    }, _onProgress);
     final notice = switch (scanned) {
       Ok() || Err(failure: ScanCancelled()) => null,
       Err(:final failure) => failure,
     };
-    await _reload(notice: notice);
+    await _reload(kind, notice: notice);
   }
 
-  Future<void> cancelScan() => ref.read(identicalScannerProvider).cancel();
+  Future<void> cancelScan() => ref.read(suggestionScannerProvider).cancel();
 
   void toggleKeep(DuplicateGroup group, String assetId) {
     final view = _idle;
@@ -36,7 +38,7 @@ class EasyWinsController extends _$EasyWinsController {
     _set(view.copyWith(choices: {...view.choices, group.groupId: keepers}));
   }
 
-  Future<void> resolve(DuplicateGroup group) async {
+  Future<void> resolve(SuggestionKind kind, DuplicateGroup group) async {
     final view = _idle;
     if (view == null) return;
     _set(view.copyWith(busy: true, notice: null));
@@ -45,13 +47,13 @@ class EasyWinsController extends _$EasyWinsController {
         .resolve(group.groupId, view.keepersOf(group));
     switch (resolved) {
       case Ok(:final value):
-        await _reload(traySessionId: value.sessionId);
+        await _reload(kind, traySessionId: value.sessionId);
       case Err(:final failure):
-        await _reload(notice: failure);
+        await _reload(kind, notice: failure);
     }
   }
 
-  Future<void> dismiss(DuplicateGroup group) async {
+  Future<void> dismiss(SuggestionKind kind, DuplicateGroup group) async {
     final view = _idle;
     if (view == null) return;
     _set(view.copyWith(busy: true, notice: null));
@@ -59,6 +61,7 @@ class EasyWinsController extends _$EasyWinsController {
         .read(easyWinsRepositoryProvider)
         .dismiss(group.groupId);
     await _reload(
+      kind,
       notice: switch (dismissed) {
         Ok() => null,
         Err(:final failure) => failure,
@@ -73,7 +76,7 @@ class EasyWinsController extends _$EasyWinsController {
 
   EasyWinsView? get _idle {
     final view = _current;
-    return view == null || view.busy || view.scanning ? null : view;
+    return view == null || !view.idle ? null : view;
   }
 
   void _set(EasyWinsView view) => state = AsyncData(Ok(view));
@@ -83,16 +86,22 @@ class EasyWinsController extends _$EasyWinsController {
     if (view != null) _set(view.copyWith(progress: progress));
   }
 
-  Future<void> _reload({EasyWinsFailure? notice, String? traySessionId}) async {
+  Future<void> _reload(
+    SuggestionKind kind, {
+    EasyWinsFailure? notice,
+    String? traySessionId,
+  }) async {
     final base = _current ?? const EasyWinsView();
     state = AsyncData(
       await _load(
         base.copyWith(
-          scanning: false,
+          scanning: null,
           busy: false,
           progress: null,
           notice: notice,
+          noticeKind: notice == null ? null : kind,
           traySessionId: traySessionId ?? base.traySessionId,
+          trayKind: traySessionId == null ? base.trayKind : kind,
           choices: const {},
         ),
       ),
@@ -100,11 +109,18 @@ class EasyWinsController extends _$EasyWinsController {
   }
 
   Future<Result<EasyWinsView, EasyWinsFailure>> _load(EasyWinsView base) async {
-    final loaded = await ref.read(easyWinsRepositoryProvider).identicalGroups();
-    return switch (loaded) {
-      Ok(:final value) => Ok(base.copyWith(duplicates: value)),
-      Err(failure: ScanNotRun()) => Ok(base.copyWith(duplicates: null)),
-      Err(:final failure) => Err(failure),
-    };
+    final repository = ref.read(easyWinsRepositoryProvider);
+    final lists = <SuggestionKind, DuplicateList>{};
+    for (final kind in SuggestionKind.values) {
+      switch (await repository.groups(kind)) {
+        case Ok(:final value):
+          lists[kind] = value;
+        case Err(failure: ScanNotRun()):
+          break;
+        case Err(:final failure):
+          return Err(failure);
+      }
+    }
+    return Ok(base.copyWith(lists: lists));
   }
 }

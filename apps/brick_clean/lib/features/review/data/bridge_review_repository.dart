@@ -245,6 +245,10 @@ class BridgeReviewRepository implements ReviewRepository {
       ),
     AlbumQueue(:final albumId) => rust.CleanQueue.album(albumId: albumId),
     SetAsideQueue() => const rust.CleanQueue.setAside(),
+    LookAlikeQueue() => const rust.CleanQueue.lookAlike(),
+    ScreenLookAlikeQueue() => const rust.CleanQueue.screenLookAlike(),
+    VideoLookAlikeQueue() => const rust.CleanQueue.videoLookAlike(),
+    SoftShotQueue() => const rust.CleanQueue.softShots(),
   };
 
   static ReviewQueue _fromQueue(rust.CleanQueue queue) => switch (queue) {
@@ -273,6 +277,10 @@ class BridgeReviewRepository implements ReviewRepository {
       albumId: albumId,
     ),
     rust.CleanQueue_SetAside() => const ReviewQueue.setAside(),
+    rust.CleanQueue_LookAlike() => const ReviewQueue.lookAlike(),
+    rust.CleanQueue_ScreenLookAlike() => const ReviewQueue.screenLookAlike(),
+    rust.CleanQueue_VideoLookAlike() => const ReviewQueue.videoLookAlike(),
+    rust.CleanQueue_SoftShots() => const ReviewQueue.softShots(),
   };
 
   static ReviewQueue _month(DateTime start) =>

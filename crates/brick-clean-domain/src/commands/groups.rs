@@ -10,19 +10,62 @@ use super::review::{
     DecisionValue, ITEM_COLUMNS, NOT_PROTECTED, QueueItem, QueueKind, asset_locked, current_decision, insert_decision,
     item_from_row, list_session,
 };
-use super::scan::{CONTENT_HASH_VERSION, ScanKind, hashed_copies, scan_ever_ran, unscanned_count};
+use super::scan::{CONTENT_HASH_VERSION, PREVIEW_VERSION, ScanKind, hashed_copies, preview_unscanned, scan_ever_ran};
+use super::series::{SeriesKind, series};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum GroupListKind {
     Identical,
+    LookAlike,
+    ScreenLookAlike,
+    VideoLookAlike,
+    SoftShots,
 }
 
 impl GroupListKind {
-    fn as_sql(self) -> &'static str {
+    const GROUPED: [Self; 4] = [
+        Self::Identical,
+        Self::LookAlike,
+        Self::ScreenLookAlike,
+        Self::VideoLookAlike,
+    ];
+
+    fn storage(self) -> (&'static str, &'static str) {
         match self {
-            Self::Identical => "identical",
+            Self::Identical => ("identical", ""),
+            Self::LookAlike => ("look_alike", "photo:"),
+            Self::ScreenLookAlike => ("look_alike", "screen:"),
+            Self::VideoLookAlike => ("look_alike", "video:"),
+            Self::SoftShots => ("soft_shots", "none:"),
         }
+    }
+
+    fn scan_kind(self) -> ScanKind {
+        match self {
+            Self::Identical => ScanKind::Identical,
+            Self::LookAlike => ScanKind::LookAlike,
+            Self::ScreenLookAlike => ScanKind::ScreenLookAlike,
+            Self::VideoLookAlike => ScanKind::VideoLookAlike,
+            Self::SoftShots => ScanKind::SoftShots,
+        }
+    }
+
+    fn queue(self) -> QueueKind {
+        match self {
+            Self::Identical => QueueKind::Identical,
+            Self::LookAlike => QueueKind::LookAlike,
+            Self::ScreenLookAlike => QueueKind::ScreenLookAlike,
+            Self::VideoLookAlike => QueueKind::VideoLookAlike,
+            Self::SoftShots => QueueKind::SoftShots,
+        }
+    }
+
+    fn of_group(list_kind: &str, signature: &str) -> Option<Self> {
+        Self::GROUPED.into_iter().find(|kind| {
+            let (stored, prefix) = kind.storage();
+            stored == list_kind && (prefix.is_empty() || signature.starts_with(prefix))
+        })
     }
 }
 
@@ -38,6 +81,7 @@ pub struct Group {
     pub group_id: String,
     pub members: Vec<GroupMember>,
     pub reclaimable_bytes: i64,
+    pub best_shot: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -142,21 +186,25 @@ fn identical_sets(connection: &Connection) -> Result<Vec<Vec<String>>, StorageEr
     Ok(kept)
 }
 
-fn signature(members: &[String]) -> String {
+fn signature(prefix: &str, members: &[String]) -> String {
     let mut hasher = Sha256::new();
     for member in members {
         hasher.update(member.as_bytes());
         hasher.update([0]);
     }
-    hasher.finalize().iter().map(|byte| format!("{byte:02x}")).collect()
+    let hex: String = hasher.finalize().iter().map(|byte| format!("{byte:02x}")).collect();
+    format!("{prefix}{hex}")
 }
 
 fn sync_groups(connection: &Connection, kind: GroupListKind, sets: &[Vec<String>]) -> Result<(), StorageError> {
-    let signatures: Vec<String> = sets.iter().map(|set| signature(set)).collect();
-    let mut statement =
-        connection.prepare("SELECT id, signature FROM clean_groups WHERE list_kind = ?1 AND state = 'open';")?;
+    let (list_kind, prefix) = kind.storage();
+    let signatures: Vec<String> = sets.iter().map(|set| signature(prefix, set)).collect();
+    let mut statement = connection.prepare(
+        "SELECT id, signature FROM clean_groups WHERE list_kind = ?1 AND state = 'open' \
+         AND substr(signature, 1, length(?2)) = ?2;",
+    )?;
     let open = statement
-        .query_map(params![kind.as_sql()], |row| {
+        .query_map(params![list_kind, prefix], |row| {
             Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
         })?
         .collect::<Result<Vec<_>, _>>()?;
@@ -175,7 +223,7 @@ fn sync_groups(connection: &Connection, kind: GroupListKind, sets: &[Vec<String>
         let inserted = connection.execute(
             "INSERT INTO clean_groups (id, list_kind, signature, state, created_at, updated_at) \
              VALUES (?1, ?2, ?3, 'open', ?4, ?4) ON CONFLICT (list_kind, signature) DO NOTHING;",
-            params![group_id, kind.as_sql(), signature, created],
+            params![group_id, list_kind, signature, created],
         )?;
         if inserted == 1 {
             for (rank, member) in set.iter().enumerate() {
@@ -200,19 +248,98 @@ fn members(connection: &Connection, group_id: &str) -> Result<Vec<QueueItem>, St
     Ok(items)
 }
 
-fn suggest(items: Vec<(QueueItem, Option<DecisionValue>)>) -> Vec<GroupMember> {
+fn sharpness(connection: &Connection, asset_id: &str) -> Result<Option<f64>, StorageError> {
+    Ok(connection
+        .query_row(
+            "SELECT f.score FROM clean_fingerprints f JOIN clean_assets a ON a.id = f.asset_id \
+             WHERE f.asset_id = ?1 AND f.kind = 'sharpness' AND f.version = ?2 AND f.state = 'done' \
+             AND f.source_captured_at = a.captured_at AND f.source_size IS a.byte_size;",
+            params![asset_id, PREVIEW_VERSION],
+            |row| row.get(0),
+        )
+        .optional()?
+        .flatten())
+}
+
+fn first_seen(connection: &Connection, asset_id: &str) -> Result<i64, StorageError> {
+    Ok(connection.query_row(
+        "SELECT first_seen_at FROM clean_assets WHERE id = ?1;",
+        params![asset_id],
+        |row| row.get(0),
+    )?)
+}
+
+fn preference(
+    connection: &Connection,
+    kind: GroupListKind,
+    items: &[(QueueItem, Option<DecisionValue>)],
+) -> Result<Vec<usize>, StorageError> {
+    let mut order: Vec<usize> = (0..items.len()).collect();
+    match kind {
+        GroupListKind::LookAlike => {
+            let mut scores = Vec::with_capacity(items.len());
+            for (item, _) in items {
+                scores.push(sharpness(connection, &item.asset_id)?.unwrap_or(f64::NEG_INFINITY));
+            }
+            order.sort_by(|&a, &b| {
+                let (sa, sb) = (scores.get(a).copied(), scores.get(b).copied());
+                sb.partial_cmp(&sa).unwrap_or(std::cmp::Ordering::Equal).then(a.cmp(&b))
+            });
+        }
+        GroupListKind::ScreenLookAlike => {
+            let mut seen = Vec::with_capacity(items.len());
+            for (item, _) in items {
+                seen.push((item.captured_at_ms, first_seen(connection, &item.asset_id)?));
+            }
+            order.sort_by(|&a, &b| seen.get(b).cmp(&seen.get(a)).then(b.cmp(&a)));
+        }
+        GroupListKind::VideoLookAlike => {
+            let rank = |index: usize| {
+                items.get(index).map(|(item, _)| {
+                    (
+                        item.pixel_width.saturating_mul(item.pixel_height),
+                        item.duration_seconds.unwrap_or(0.0),
+                    )
+                })
+            };
+            order.sort_by(|&a, &b| {
+                let (ra, rb) = (rank(a), rank(b));
+                let pixels = rb.map(|r| r.0).cmp(&ra.map(|r| r.0));
+                let length = rb
+                    .map(|r| r.1)
+                    .partial_cmp(&ra.map(|r| r.1))
+                    .unwrap_or(std::cmp::Ordering::Equal);
+                pixels.then(length).then(a.cmp(&b))
+            });
+        }
+        GroupListKind::Identical | GroupListKind::SoftShots => {}
+    }
+    Ok(order)
+}
+
+fn suggest(
+    kind: GroupListKind,
+    items: Vec<(QueueItem, Option<DecisionValue>)>,
+    order: &[usize],
+) -> (Vec<GroupMember>, Option<String>) {
     let held =
         |item: &QueueItem, current: Option<DecisionValue>| item.favourite || current == Some(DecisionValue::Keep);
     let decided_keep = items.iter().any(|(item, current)| held(item, *current));
-    let keeper = if decided_keep {
+    let open = |index: &&usize| {
+        items
+            .get(**index)
+            .is_some_and(|(_, c)| *c != Some(DecisionValue::Remove))
+    };
+    let keeper = if decided_keep && kind == GroupListKind::Identical {
         None
     } else {
-        items
-            .iter()
-            .position(|(_, current)| *current != Some(DecisionValue::Remove))
-            .or(Some(0))
+        order.iter().find(open).or(order.first()).copied()
     };
-    items
+    let best_shot = match (kind, keeper) {
+        (GroupListKind::LookAlike, Some(index)) => items.get(index).map(|(item, _)| item.asset_id.clone()),
+        _ => None,
+    };
+    let members = items
         .into_iter()
         .enumerate()
         .map(|(index, (item, current))| {
@@ -227,10 +354,11 @@ fn suggest(items: Vec<(QueueItem, Option<DecisionValue>)>) -> Vec<GroupMember> {
                 current,
             }
         })
-        .collect()
+        .collect();
+    (members, best_shot)
 }
 
-fn group(connection: &Connection, group_id: String) -> Result<Option<Group>, StorageError> {
+fn group(connection: &Connection, kind: GroupListKind, group_id: String) -> Result<Option<Group>, StorageError> {
     let items = members(connection, &group_id)?;
     if items.len() < 2 || items.iter().all(|item| item.favourite) {
         return Ok(None);
@@ -240,7 +368,8 @@ fn group(connection: &Connection, group_id: String) -> Result<Option<Group>, Sto
         let current = current_decision(connection, &item.asset_id)?;
         decided.push((item, current));
     }
-    let members = suggest(decided);
+    let order = preference(connection, kind, &decided)?;
+    let (members, best_shot) = suggest(kind, decided, &order);
     for (rank, member) in members.iter().enumerate() {
         connection.execute(
             "UPDATE clean_group_members SET suggested = ?3, rank = ?4 WHERE group_id = ?1 AND asset_id = ?2;",
@@ -265,48 +394,70 @@ fn group(connection: &Connection, group_id: String) -> Result<Option<Group>, Sto
         group_id,
         members,
         reclaimable_bytes,
+        best_shot,
     }))
 }
 
 fn list(connection: &Connection, kind: GroupListKind) -> Result<Result<GroupList, GroupRefusal>, StorageError> {
-    if !scan_ever_ran(connection, ScanKind::Identical)? {
+    if !scan_ever_ran(connection, kind.scan_kind())? {
         return Ok(Err(GroupRefusal::ScanNotRun));
     }
-    let sets = identical_sets(connection)?;
+    let not_scanned = preview_unscanned(connection, kind.scan_kind())?;
+    let sets = match kind {
+        GroupListKind::Identical => identical_sets(connection)?,
+        GroupListKind::LookAlike => series(connection, SeriesKind::Photo)?,
+        GroupListKind::ScreenLookAlike => series(connection, SeriesKind::Screen)?,
+        GroupListKind::VideoLookAlike => series(connection, SeriesKind::Video)?,
+        GroupListKind::SoftShots => {
+            return Ok(Ok(GroupList {
+                groups: Vec::new(),
+                not_scanned,
+            }));
+        }
+    };
     sync_groups(connection, kind, &sets)?;
+    let (list_kind, prefix) = kind.storage();
     let mut statement = connection.prepare(
         "SELECT g.id FROM clean_groups g WHERE g.list_kind = ?1 AND g.state = 'open' \
+         AND substr(g.signature, 1, length(?2)) = ?2 \
          ORDER BY (SELECT MIN(a.captured_at) FROM clean_group_members m JOIN clean_assets a ON a.id = m.asset_id \
          WHERE m.group_id = g.id) DESC, g.id;",
     )?;
     let ids = statement
-        .query_map(params![kind.as_sql()], |row| row.get::<_, String>(0))?
+        .query_map(params![list_kind, prefix], |row| row.get::<_, String>(0))?
         .collect::<Result<Vec<_>, _>>()?;
     let mut groups = Vec::new();
     for group_id in ids {
-        if let Some(group) = group(connection, group_id)? {
+        if let Some(group) = group(connection, kind, group_id)? {
             groups.push(group);
         }
     }
-    Ok(Ok(GroupList {
-        groups,
-        not_scanned: unscanned_count(connection)?,
-    }))
+    Ok(Ok(GroupList { groups, not_scanned }))
 }
 
-fn open_group(connection: &Connection, group_id: &str) -> Result<Result<Group, GroupRefusal>, StorageError> {
-    let state: Option<String> = connection
+fn open_group(
+    connection: &Connection,
+    group_id: &str,
+) -> Result<Result<(GroupListKind, Group), GroupRefusal>, StorageError> {
+    let stored: Option<(String, String, String)> = connection
         .query_row(
-            "SELECT state FROM clean_groups WHERE id = ?1;",
+            "SELECT state, list_kind, signature FROM clean_groups WHERE id = ?1;",
             params![group_id],
-            |row| row.get(0),
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
         )
         .optional()?;
-    match state.as_deref() {
-        None => Ok(Err(GroupRefusal::UnknownGroup)),
-        Some("open") => Ok(group(connection, group_id.to_owned())?.ok_or(GroupRefusal::GroupClosed)),
-        Some(_) => Ok(Err(GroupRefusal::GroupClosed)),
+    let Some((state, list_kind, signature)) = stored else {
+        return Ok(Err(GroupRefusal::UnknownGroup));
+    };
+    let Some(kind) = GroupListKind::of_group(&list_kind, &signature) else {
+        return Ok(Err(GroupRefusal::UnknownGroup));
+    };
+    if state != "open" {
+        return Ok(Err(GroupRefusal::GroupClosed));
     }
+    Ok(group(connection, kind, group_id.to_owned())?
+        .map(|group| (kind, group))
+        .ok_or(GroupRefusal::GroupClosed))
 }
 
 fn close_group(connection: &Connection, group_id: &str, state: &str) -> Result<(), StorageError> {
@@ -321,8 +472,8 @@ fn resolve(
     connection: &Connection,
     command: &ResolveGroup,
 ) -> Result<Result<GroupResolution, GroupRefusal>, StorageError> {
-    let group = match open_group(connection, &command.group_id)? {
-        Ok(group) => group,
+    let (kind, group) = match open_group(connection, &command.group_id)? {
+        Ok(found) => found,
         Err(refusal) => return Ok(Err(refusal)),
     };
     let member_ids: BTreeSet<&str> = group.members.iter().map(|m| m.item.asset_id.as_str()).collect();
@@ -337,7 +488,7 @@ fn resolve(
             return Ok(Err(GroupRefusal::ItemLocked));
         }
     }
-    let session_id = list_session(connection, &QueueKind::Identical)?;
+    let session_id = list_session(connection, &kind.queue())?;
     let (mut kept, mut removed) = (0, 0);
     for id in member_ids {
         let keep = command.keep.iter().any(|k| k == id);

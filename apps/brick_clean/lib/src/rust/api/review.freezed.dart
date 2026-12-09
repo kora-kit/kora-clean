@@ -360,7 +360,7 @@ extension CleanQueuePatterns on CleanQueue {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CleanQueue_Newest value)?  newest,TResult Function( CleanQueue_Oldest value)?  oldest,TResult Function( CleanQueue_Largest value)?  largest,TResult Function( CleanQueue_Month value)?  month,TResult Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult Function( CleanQueue_LargeVideos value)?  largeVideos,TResult Function( CleanQueue_Identical value)?  identical,TResult Function( CleanQueue_ThisDay value)?  thisDay,TResult Function( CleanQueue_Album value)?  album,TResult Function( CleanQueue_SetAside value)?  setAside,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CleanQueue_Newest value)?  newest,TResult Function( CleanQueue_Oldest value)?  oldest,TResult Function( CleanQueue_Largest value)?  largest,TResult Function( CleanQueue_Month value)?  month,TResult Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult Function( CleanQueue_LargeVideos value)?  largeVideos,TResult Function( CleanQueue_Identical value)?  identical,TResult Function( CleanQueue_ThisDay value)?  thisDay,TResult Function( CleanQueue_Album value)?  album,TResult Function( CleanQueue_SetAside value)?  setAside,TResult Function( CleanQueue_LookAlike value)?  lookAlike,TResult Function( CleanQueue_ScreenLookAlike value)?  screenLookAlike,TResult Function( CleanQueue_VideoLookAlike value)?  videoLookAlike,TResult Function( CleanQueue_SoftShots value)?  softShots,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
@@ -373,7 +373,11 @@ return largeVideos(_that);case CleanQueue_Identical() when identical != null:
 return identical(_that);case CleanQueue_ThisDay() when thisDay != null:
 return thisDay(_that);case CleanQueue_Album() when album != null:
 return album(_that);case CleanQueue_SetAside() when setAside != null:
-return setAside(_that);case _:
+return setAside(_that);case CleanQueue_LookAlike() when lookAlike != null:
+return lookAlike(_that);case CleanQueue_ScreenLookAlike() when screenLookAlike != null:
+return screenLookAlike(_that);case CleanQueue_VideoLookAlike() when videoLookAlike != null:
+return videoLookAlike(_that);case CleanQueue_SoftShots() when softShots != null:
+return softShots(_that);case _:
   return orElse();
 
 }
@@ -391,7 +395,7 @@ return setAside(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CleanQueue_Newest value)  newest,required TResult Function( CleanQueue_Oldest value)  oldest,required TResult Function( CleanQueue_Largest value)  largest,required TResult Function( CleanQueue_Month value)  month,required TResult Function( CleanQueue_ScreenCaptures value)  screenCaptures,required TResult Function( CleanQueue_LargeVideos value)  largeVideos,required TResult Function( CleanQueue_Identical value)  identical,required TResult Function( CleanQueue_ThisDay value)  thisDay,required TResult Function( CleanQueue_Album value)  album,required TResult Function( CleanQueue_SetAside value)  setAside,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CleanQueue_Newest value)  newest,required TResult Function( CleanQueue_Oldest value)  oldest,required TResult Function( CleanQueue_Largest value)  largest,required TResult Function( CleanQueue_Month value)  month,required TResult Function( CleanQueue_ScreenCaptures value)  screenCaptures,required TResult Function( CleanQueue_LargeVideos value)  largeVideos,required TResult Function( CleanQueue_Identical value)  identical,required TResult Function( CleanQueue_ThisDay value)  thisDay,required TResult Function( CleanQueue_Album value)  album,required TResult Function( CleanQueue_SetAside value)  setAside,required TResult Function( CleanQueue_LookAlike value)  lookAlike,required TResult Function( CleanQueue_ScreenLookAlike value)  screenLookAlike,required TResult Function( CleanQueue_VideoLookAlike value)  videoLookAlike,required TResult Function( CleanQueue_SoftShots value)  softShots,}){
 final _that = this;
 switch (_that) {
 case CleanQueue_Newest():
@@ -404,7 +408,11 @@ return largeVideos(_that);case CleanQueue_Identical():
 return identical(_that);case CleanQueue_ThisDay():
 return thisDay(_that);case CleanQueue_Album():
 return album(_that);case CleanQueue_SetAside():
-return setAside(_that);}
+return setAside(_that);case CleanQueue_LookAlike():
+return lookAlike(_that);case CleanQueue_ScreenLookAlike():
+return screenLookAlike(_that);case CleanQueue_VideoLookAlike():
+return videoLookAlike(_that);case CleanQueue_SoftShots():
+return softShots(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -418,7 +426,7 @@ return setAside(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CleanQueue_Newest value)?  newest,TResult? Function( CleanQueue_Oldest value)?  oldest,TResult? Function( CleanQueue_Largest value)?  largest,TResult? Function( CleanQueue_Month value)?  month,TResult? Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult? Function( CleanQueue_LargeVideos value)?  largeVideos,TResult? Function( CleanQueue_Identical value)?  identical,TResult? Function( CleanQueue_ThisDay value)?  thisDay,TResult? Function( CleanQueue_Album value)?  album,TResult? Function( CleanQueue_SetAside value)?  setAside,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CleanQueue_Newest value)?  newest,TResult? Function( CleanQueue_Oldest value)?  oldest,TResult? Function( CleanQueue_Largest value)?  largest,TResult? Function( CleanQueue_Month value)?  month,TResult? Function( CleanQueue_ScreenCaptures value)?  screenCaptures,TResult? Function( CleanQueue_LargeVideos value)?  largeVideos,TResult? Function( CleanQueue_Identical value)?  identical,TResult? Function( CleanQueue_ThisDay value)?  thisDay,TResult? Function( CleanQueue_Album value)?  album,TResult? Function( CleanQueue_SetAside value)?  setAside,TResult? Function( CleanQueue_LookAlike value)?  lookAlike,TResult? Function( CleanQueue_ScreenLookAlike value)?  screenLookAlike,TResult? Function( CleanQueue_VideoLookAlike value)?  videoLookAlike,TResult? Function( CleanQueue_SoftShots value)?  softShots,}){
 final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
@@ -431,7 +439,11 @@ return largeVideos(_that);case CleanQueue_Identical() when identical != null:
 return identical(_that);case CleanQueue_ThisDay() when thisDay != null:
 return thisDay(_that);case CleanQueue_Album() when album != null:
 return album(_that);case CleanQueue_SetAside() when setAside != null:
-return setAside(_that);case _:
+return setAside(_that);case CleanQueue_LookAlike() when lookAlike != null:
+return lookAlike(_that);case CleanQueue_ScreenLookAlike() when screenLookAlike != null:
+return screenLookAlike(_that);case CleanQueue_VideoLookAlike() when videoLookAlike != null:
+return videoLookAlike(_that);case CleanQueue_SoftShots() when softShots != null:
+return softShots(_that);case _:
   return null;
 
 }
@@ -448,7 +460,7 @@ return setAside(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,TResult Function( int month,  int day,  int year,  int offsetMinutes)?  thisDay,TResult Function( String albumId)?  album,TResult Function()?  setAside,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult Function()?  screenCaptures,TResult Function()?  largeVideos,TResult Function()?  identical,TResult Function( int month,  int day,  int year,  int offsetMinutes)?  thisDay,TResult Function( String albumId)?  album,TResult Function()?  setAside,TResult Function()?  lookAlike,TResult Function()?  screenLookAlike,TResult Function()?  videoLookAlike,TResult Function()?  softShots,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
 return newest();case CleanQueue_Oldest() when oldest != null:
@@ -460,7 +472,11 @@ return largeVideos();case CleanQueue_Identical() when identical != null:
 return identical();case CleanQueue_ThisDay() when thisDay != null:
 return thisDay(_that.month,_that.day,_that.year,_that.offsetMinutes);case CleanQueue_Album() when album != null:
 return album(_that.albumId);case CleanQueue_SetAside() when setAside != null:
-return setAside();case _:
+return setAside();case CleanQueue_LookAlike() when lookAlike != null:
+return lookAlike();case CleanQueue_ScreenLookAlike() when screenLookAlike != null:
+return screenLookAlike();case CleanQueue_VideoLookAlike() when videoLookAlike != null:
+return videoLookAlike();case CleanQueue_SoftShots() when softShots != null:
+return softShots();case _:
   return orElse();
 
 }
@@ -478,7 +494,7 @@ return setAside();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,required TResult Function( int month,  int day,  int year,  int offsetMinutes)  thisDay,required TResult Function( String albumId)  album,required TResult Function()  setAside,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( PlatformInt64 startMs,  PlatformInt64 endMs)  month,required TResult Function()  screenCaptures,required TResult Function()  largeVideos,required TResult Function()  identical,required TResult Function( int month,  int day,  int year,  int offsetMinutes)  thisDay,required TResult Function( String albumId)  album,required TResult Function()  setAside,required TResult Function()  lookAlike,required TResult Function()  screenLookAlike,required TResult Function()  videoLookAlike,required TResult Function()  softShots,}) {final _that = this;
 switch (_that) {
 case CleanQueue_Newest():
 return newest();case CleanQueue_Oldest():
@@ -490,7 +506,11 @@ return largeVideos();case CleanQueue_Identical():
 return identical();case CleanQueue_ThisDay():
 return thisDay(_that.month,_that.day,_that.year,_that.offsetMinutes);case CleanQueue_Album():
 return album(_that.albumId);case CleanQueue_SetAside():
-return setAside();}
+return setAside();case CleanQueue_LookAlike():
+return lookAlike();case CleanQueue_ScreenLookAlike():
+return screenLookAlike();case CleanQueue_VideoLookAlike():
+return videoLookAlike();case CleanQueue_SoftShots():
+return softShots();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -504,7 +524,7 @@ return setAside();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,TResult? Function( int month,  int day,  int year,  int offsetMinutes)?  thisDay,TResult? Function( String albumId)?  album,TResult? Function()?  setAside,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( PlatformInt64 startMs,  PlatformInt64 endMs)?  month,TResult? Function()?  screenCaptures,TResult? Function()?  largeVideos,TResult? Function()?  identical,TResult? Function( int month,  int day,  int year,  int offsetMinutes)?  thisDay,TResult? Function( String albumId)?  album,TResult? Function()?  setAside,TResult? Function()?  lookAlike,TResult? Function()?  screenLookAlike,TResult? Function()?  videoLookAlike,TResult? Function()?  softShots,}) {final _that = this;
 switch (_that) {
 case CleanQueue_Newest() when newest != null:
 return newest();case CleanQueue_Oldest() when oldest != null:
@@ -516,7 +536,11 @@ return largeVideos();case CleanQueue_Identical() when identical != null:
 return identical();case CleanQueue_ThisDay() when thisDay != null:
 return thisDay(_that.month,_that.day,_that.year,_that.offsetMinutes);case CleanQueue_Album() when album != null:
 return album(_that.albumId);case CleanQueue_SetAside() when setAside != null:
-return setAside();case _:
+return setAside();case CleanQueue_LookAlike() when lookAlike != null:
+return lookAlike();case CleanQueue_ScreenLookAlike() when screenLookAlike != null:
+return screenLookAlike();case CleanQueue_VideoLookAlike() when videoLookAlike != null:
+return videoLookAlike();case CleanQueue_SoftShots() when softShots != null:
+return softShots();case _:
   return null;
 
 }
@@ -952,6 +976,134 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'CleanQueue.setAside()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CleanQueue_LookAlike extends CleanQueue {
+  const CleanQueue_LookAlike(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_LookAlike);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanQueue.lookAlike()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CleanQueue_ScreenLookAlike extends CleanQueue {
+  const CleanQueue_ScreenLookAlike(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_ScreenLookAlike);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanQueue.screenLookAlike()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CleanQueue_VideoLookAlike extends CleanQueue {
+  const CleanQueue_VideoLookAlike(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_VideoLookAlike);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanQueue.videoLookAlike()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class CleanQueue_SoftShots extends CleanQueue {
+  const CleanQueue_SoftShots(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CleanQueue_SoftShots);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'CleanQueue.softShots()';
 }
 
 

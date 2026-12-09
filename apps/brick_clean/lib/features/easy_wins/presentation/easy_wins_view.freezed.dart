@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$EasyWinsView {
 
- DuplicateList? get duplicates; bool get scanning; bool get busy; ScanProgress? get progress; EasyWinsFailure? get notice; String? get traySessionId; Map<String, Set<String>> get choices;
+ Map<SuggestionKind, DuplicateList> get lists; SuggestionKind? get scanning; bool get busy; ScanProgress? get progress; EasyWinsFailure? get notice; SuggestionKind? get noticeKind; String? get traySessionId; SuggestionKind? get trayKind; Map<String, Set<String>> get choices;
 /// Create a copy of EasyWinsView
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $EasyWinsViewCopyWith<EasyWinsView> get copyWith => _$EasyWinsViewCopyWithImpl<E
 @override
 bool operator ==(Object other) {
   final _this = this as EasyWinsView;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EasyWinsView&&(identical(other.duplicates, _this.duplicates) || other.duplicates == _this.duplicates)&&(identical(other.scanning, _this.scanning) || other.scanning == _this.scanning)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&(identical(other.traySessionId, _this.traySessionId) || other.traySessionId == _this.traySessionId)&&const DeepCollectionEquality().equals(other.choices, _this.choices));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EasyWinsView&&const DeepCollectionEquality().equals(other.lists, _this.lists)&&(identical(other.scanning, _this.scanning) || other.scanning == _this.scanning)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.notice, _this.notice) || other.notice == _this.notice)&&(identical(other.noticeKind, _this.noticeKind) || other.noticeKind == _this.noticeKind)&&(identical(other.traySessionId, _this.traySessionId) || other.traySessionId == _this.traySessionId)&&(identical(other.trayKind, _this.trayKind) || other.trayKind == _this.trayKind)&&const DeepCollectionEquality().equals(other.choices, _this.choices));
 }
 
 
 @override
 int get hashCode {
   final _this = this as EasyWinsView;
-  return Object.hash(runtimeType,_this.duplicates,_this.scanning,_this.busy,_this.progress,_this.notice,_this.traySessionId,const DeepCollectionEquality().hash(_this.choices));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.lists),_this.scanning,_this.busy,_this.progress,_this.notice,_this.noticeKind,_this.traySessionId,_this.trayKind,const DeepCollectionEquality().hash(_this.choices));
 }
 
 @override
 String toString() {
   final _this = this as EasyWinsView;
-  return 'EasyWinsView(duplicates: ${_this.duplicates}, scanning: ${_this.scanning}, busy: ${_this.busy}, progress: ${_this.progress}, notice: ${_this.notice}, traySessionId: ${_this.traySessionId}, choices: ${_this.choices})';
+  return 'EasyWinsView(lists: ${_this.lists}, scanning: ${_this.scanning}, busy: ${_this.busy}, progress: ${_this.progress}, notice: ${_this.notice}, noticeKind: ${_this.noticeKind}, traySessionId: ${_this.traySessionId}, trayKind: ${_this.trayKind}, choices: ${_this.choices})';
 }
 
 
@@ -51,11 +51,11 @@ abstract mixin class $EasyWinsViewCopyWith<$Res>  {
   factory $EasyWinsViewCopyWith(EasyWinsView value, $Res Function(EasyWinsView) _then) = _$EasyWinsViewCopyWithImpl;
 @useResult
 $Res call({
- DuplicateList? duplicates, bool scanning, bool busy, ScanProgress? progress, EasyWinsFailure? notice, String? traySessionId, Map<String, Set<String>> choices
+ Map<SuggestionKind, DuplicateList> lists, SuggestionKind? scanning, bool busy, ScanProgress? progress, EasyWinsFailure? notice, SuggestionKind? noticeKind, String? traySessionId, SuggestionKind? trayKind, Map<String, Set<String>> choices
 });
 
 
-$DuplicateListCopyWith<$Res>? get duplicates;$ScanProgressCopyWith<$Res>? get progress;
+$ScanProgressCopyWith<$Res>? get progress;
 
 }
 /// @nodoc
@@ -68,31 +68,21 @@ class _$EasyWinsViewCopyWithImpl<$Res>
 
 /// Create a copy of EasyWinsView
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? duplicates = freezed,Object? scanning = null,Object? busy = null,Object? progress = freezed,Object? notice = freezed,Object? traySessionId = freezed,Object? choices = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? lists = null,Object? scanning = freezed,Object? busy = null,Object? progress = freezed,Object? notice = freezed,Object? noticeKind = freezed,Object? traySessionId = freezed,Object? trayKind = freezed,Object? choices = null,}) {
   return _then(EasyWinsView(
-duplicates: freezed == duplicates ? _self.duplicates : duplicates // ignore: cast_nullable_to_non_nullable
-as DuplicateList?,scanning: null == scanning ? _self.scanning : scanning // ignore: cast_nullable_to_non_nullable
-as bool,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
+lists: null == lists ? _self.lists : lists // ignore: cast_nullable_to_non_nullable
+as Map<SuggestionKind, DuplicateList>,scanning: freezed == scanning ? _self.scanning : scanning // ignore: cast_nullable_to_non_nullable
+as SuggestionKind?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
 as bool,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as ScanProgress?,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as EasyWinsFailure?,traySessionId: freezed == traySessionId ? _self.traySessionId : traySessionId // ignore: cast_nullable_to_non_nullable
-as String?,choices: null == choices ? _self.choices : choices // ignore: cast_nullable_to_non_nullable
+as EasyWinsFailure?,noticeKind: freezed == noticeKind ? _self.noticeKind : noticeKind // ignore: cast_nullable_to_non_nullable
+as SuggestionKind?,traySessionId: freezed == traySessionId ? _self.traySessionId : traySessionId // ignore: cast_nullable_to_non_nullable
+as String?,trayKind: freezed == trayKind ? _self.trayKind : trayKind // ignore: cast_nullable_to_non_nullable
+as SuggestionKind?,choices: null == choices ? _self.choices : choices // ignore: cast_nullable_to_non_nullable
 as Map<String, Set<String>>,
   ));
 }
 /// Create a copy of EasyWinsView
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$DuplicateListCopyWith<$Res>? get duplicates {
-    if (_self.duplicates == null) {
-    return null;
-  }
-
-  return $DuplicateListCopyWith<$Res>(_self.duplicates!, (value) {
-    return _then(_self.copyWith(duplicates: value));
-  });
-}/// Create a copy of EasyWinsView
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -186,10 +176,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DuplicateList? duplicates,  bool scanning,  bool busy,  ScanProgress? progress,  EasyWinsFailure? notice,  String? traySessionId,  Map<String, Set<String>> choices)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<SuggestionKind, DuplicateList> lists,  SuggestionKind? scanning,  bool busy,  ScanProgress? progress,  EasyWinsFailure? notice,  SuggestionKind? noticeKind,  String? traySessionId,  SuggestionKind? trayKind,  Map<String, Set<String>> choices)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EasyWinsView() when $default != null:
-return $default(_that.duplicates,_that.scanning,_that.busy,_that.progress,_that.notice,_that.traySessionId,_that.choices);case _:
+return $default(_that.lists,_that.scanning,_that.busy,_that.progress,_that.notice,_that.noticeKind,_that.traySessionId,_that.trayKind,_that.choices);case _:
   return orElse();
 
 }
@@ -207,10 +197,10 @@ return $default(_that.duplicates,_that.scanning,_that.busy,_that.progress,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DuplicateList? duplicates,  bool scanning,  bool busy,  ScanProgress? progress,  EasyWinsFailure? notice,  String? traySessionId,  Map<String, Set<String>> choices)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<SuggestionKind, DuplicateList> lists,  SuggestionKind? scanning,  bool busy,  ScanProgress? progress,  EasyWinsFailure? notice,  SuggestionKind? noticeKind,  String? traySessionId,  SuggestionKind? trayKind,  Map<String, Set<String>> choices)  $default,) {final _that = this;
 switch (_that) {
 case _EasyWinsView():
-return $default(_that.duplicates,_that.scanning,_that.busy,_that.progress,_that.notice,_that.traySessionId,_that.choices);case _:
+return $default(_that.lists,_that.scanning,_that.busy,_that.progress,_that.notice,_that.noticeKind,_that.traySessionId,_that.trayKind,_that.choices);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -227,10 +217,10 @@ return $default(_that.duplicates,_that.scanning,_that.busy,_that.progress,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DuplicateList? duplicates,  bool scanning,  bool busy,  ScanProgress? progress,  EasyWinsFailure? notice,  String? traySessionId,  Map<String, Set<String>> choices)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<SuggestionKind, DuplicateList> lists,  SuggestionKind? scanning,  bool busy,  ScanProgress? progress,  EasyWinsFailure? notice,  SuggestionKind? noticeKind,  String? traySessionId,  SuggestionKind? trayKind,  Map<String, Set<String>> choices)?  $default,) {final _that = this;
 switch (_that) {
 case _EasyWinsView() when $default != null:
-return $default(_that.duplicates,_that.scanning,_that.busy,_that.progress,_that.notice,_that.traySessionId,_that.choices);case _:
+return $default(_that.lists,_that.scanning,_that.busy,_that.progress,_that.notice,_that.noticeKind,_that.traySessionId,_that.trayKind,_that.choices);case _:
   return null;
 
 }
@@ -242,15 +232,23 @@ return $default(_that.duplicates,_that.scanning,_that.busy,_that.progress,_that.
 
 
 class _EasyWinsView implements EasyWinsView {
-  const _EasyWinsView({this.duplicates, this.scanning = false, this.busy = false, this.progress, this.notice, this.traySessionId,  Map<String, Set<String>> choices = const {}}): _choices = choices;
+  const _EasyWinsView({ Map<SuggestionKind, DuplicateList> lists = const {}, this.scanning, this.busy = false, this.progress, this.notice, this.noticeKind, this.traySessionId, this.trayKind,  Map<String, Set<String>> choices = const {}}): _lists = lists,_choices = choices;
   
 
-@override final  DuplicateList? duplicates;
-@override@JsonKey() final  bool scanning;
+ final  Map<SuggestionKind, DuplicateList> _lists;
+@override@JsonKey() Map<SuggestionKind, DuplicateList> get lists {
+  if (_lists is EqualUnmodifiableMapView) return _lists;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_lists);
+}
+
+@override final  SuggestionKind? scanning;
 @override@JsonKey() final  bool busy;
 @override final  ScanProgress? progress;
 @override final  EasyWinsFailure? notice;
+@override final  SuggestionKind? noticeKind;
 @override final  String? traySessionId;
+@override final  SuggestionKind? trayKind;
  final  Map<String, Set<String>> _choices;
 @override@JsonKey() Map<String, Set<String>> get choices {
   if (_choices is EqualUnmodifiableMapView) return _choices;
@@ -269,18 +267,18 @@ _$EasyWinsViewCopyWith<_EasyWinsView> get copyWith => __$EasyWinsViewCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EasyWinsView&&(identical(other.duplicates, duplicates) || other.duplicates == duplicates)&&(identical(other.scanning, scanning) || other.scanning == scanning)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.notice, notice) || other.notice == notice)&&(identical(other.traySessionId, traySessionId) || other.traySessionId == traySessionId)&&const DeepCollectionEquality().equals(other.choices, _choices));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EasyWinsView&&const DeepCollectionEquality().equals(other.lists, _lists)&&(identical(other.scanning, scanning) || other.scanning == scanning)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.notice, notice) || other.notice == notice)&&(identical(other.noticeKind, noticeKind) || other.noticeKind == noticeKind)&&(identical(other.traySessionId, traySessionId) || other.traySessionId == traySessionId)&&(identical(other.trayKind, trayKind) || other.trayKind == trayKind)&&const DeepCollectionEquality().equals(other.choices, _choices));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,duplicates,scanning,busy,progress,notice,traySessionId,const DeepCollectionEquality().hash(_choices));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_lists),scanning,busy,progress,notice,noticeKind,traySessionId,trayKind,const DeepCollectionEquality().hash(_choices));
 }
 
 @override
 String toString() {
-    return 'EasyWinsView(duplicates: $duplicates, scanning: $scanning, busy: $busy, progress: $progress, notice: $notice, traySessionId: $traySessionId, choices: $choices)';
+    return 'EasyWinsView(lists: $lists, scanning: $scanning, busy: $busy, progress: $progress, notice: $notice, noticeKind: $noticeKind, traySessionId: $traySessionId, trayKind: $trayKind, choices: $choices)';
 }
 
 
@@ -291,11 +289,11 @@ abstract mixin class _$EasyWinsViewCopyWith<$Res> implements $EasyWinsViewCopyWi
   factory _$EasyWinsViewCopyWith(_EasyWinsView value, $Res Function(_EasyWinsView) _then) = __$EasyWinsViewCopyWithImpl;
 @override @useResult
 $Res call({
- DuplicateList? duplicates, bool scanning, bool busy, ScanProgress? progress, EasyWinsFailure? notice, String? traySessionId, Map<String, Set<String>> choices
+ Map<SuggestionKind, DuplicateList> lists, SuggestionKind? scanning, bool busy, ScanProgress? progress, EasyWinsFailure? notice, SuggestionKind? noticeKind, String? traySessionId, SuggestionKind? trayKind, Map<String, Set<String>> choices
 });
 
 
-@override $DuplicateListCopyWith<$Res>? get duplicates;@override $ScanProgressCopyWith<$Res>? get progress;
+@override $ScanProgressCopyWith<$Res>? get progress;
 
 }
 /// @nodoc
@@ -308,32 +306,22 @@ class __$EasyWinsViewCopyWithImpl<$Res>
 
 /// Create a copy of EasyWinsView
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? duplicates = freezed,Object? scanning = null,Object? busy = null,Object? progress = freezed,Object? notice = freezed,Object? traySessionId = freezed,Object? choices = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? lists = null,Object? scanning = freezed,Object? busy = null,Object? progress = freezed,Object? notice = freezed,Object? noticeKind = freezed,Object? traySessionId = freezed,Object? trayKind = freezed,Object? choices = null,}) {
   return _then(_EasyWinsView(
-duplicates: freezed == duplicates ? _self.duplicates : duplicates // ignore: cast_nullable_to_non_nullable
-as DuplicateList?,scanning: null == scanning ? _self.scanning : scanning // ignore: cast_nullable_to_non_nullable
-as bool,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
+lists: null == lists ? _self._lists : lists // ignore: cast_nullable_to_non_nullable
+as Map<SuggestionKind, DuplicateList>,scanning: freezed == scanning ? _self.scanning : scanning // ignore: cast_nullable_to_non_nullable
+as SuggestionKind?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
 as bool,progress: freezed == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as ScanProgress?,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
-as EasyWinsFailure?,traySessionId: freezed == traySessionId ? _self.traySessionId : traySessionId // ignore: cast_nullable_to_non_nullable
-as String?,choices: null == choices ? _self._choices : choices // ignore: cast_nullable_to_non_nullable
+as EasyWinsFailure?,noticeKind: freezed == noticeKind ? _self.noticeKind : noticeKind // ignore: cast_nullable_to_non_nullable
+as SuggestionKind?,traySessionId: freezed == traySessionId ? _self.traySessionId : traySessionId // ignore: cast_nullable_to_non_nullable
+as String?,trayKind: freezed == trayKind ? _self.trayKind : trayKind // ignore: cast_nullable_to_non_nullable
+as SuggestionKind?,choices: null == choices ? _self._choices : choices // ignore: cast_nullable_to_non_nullable
 as Map<String, Set<String>>,
   ));
 }
 
 /// Create a copy of EasyWinsView
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$DuplicateListCopyWith<$Res>? get duplicates {
-    if (_self.duplicates == null) {
-    return null;
-  }
-
-  return $DuplicateListCopyWith<$Res>(_self.duplicates!, (value) {
-    return _then(_self.copyWith(duplicates: value));
-  });
-}/// Create a copy of EasyWinsView
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')

@@ -15,13 +15,14 @@ class BridgeEasyWinsRepository implements EasyWinsRepository {
   final Future<rust.CleanEngine> Function() _engine;
 
   @override
-  EasyWinsResult<({String scanId, ScanProgress progress})> startScan() =>
-      _guard(() async {
-        final started = await (await _engine()).startScan(
-          kinds: [rust.CleanScanKind.identical],
-        );
-        return (scanId: started.scanId, progress: _progress(started.progress));
-      });
+  EasyWinsResult<({String scanId, ScanProgress progress})> startScan(
+    Set<SuggestionKind> kinds,
+  ) => _guard(() async {
+    final started = await (await _engine()).startScan(
+      kinds: kinds.map(_scanKind).toList(growable: false),
+    );
+    return (scanId: started.scanId, progress: _progress(started.progress));
+  });
 
   @override
   EasyWinsResult<ScanBatch> next(String scanId, int limit) => _guard(() async {
@@ -57,6 +58,14 @@ class BridgeEasyWinsRepository implements EasyWinsRepository {
               bytes: chunk.bytes,
               referenceBytes: referenceBytes,
             ),
+          PreviewInput(:final frame, :final pixels) =>
+            rust.CleanScanInput.preview(
+              frame: frame,
+              width: pixels.width,
+              height: pixels.height,
+              layout: rust.CleanPixelLayout.rgba,
+              pixels: pixels.rgba,
+            ),
           UnreadableInput() => const rust.CleanScanInput.unreadable(),
           ChangedInput() => const rust.CleanScanInput.changed(),
         },
@@ -70,10 +79,8 @@ class BridgeEasyWinsRepository implements EasyWinsRepository {
   );
 
   @override
-  EasyWinsResult<DuplicateList> identicalGroups() => _guard(() async {
-    final list = await (await _engine()).listGroups(
-      kind: rust.CleanGroupListKind.identical,
-    );
+  EasyWinsResult<DuplicateList> groups(SuggestionKind kind) => _guard(() async {
+    final list = await (await _engine()).listGroups(kind: _listKind(kind));
     return DuplicateList(
       groups: list.groups.map(_group).toList(growable: false),
       notScanned: list.notScanned,
@@ -116,6 +123,24 @@ class BridgeEasyWinsRepository implements EasyWinsRepository {
     last: chunk.last,
   );
 
+  static rust.CleanScanKind _scanKind(SuggestionKind kind) => switch (kind) {
+    SuggestionKind.identical => rust.CleanScanKind.identical,
+    SuggestionKind.lookAlike => rust.CleanScanKind.lookAlike,
+    SuggestionKind.screenLookAlike => rust.CleanScanKind.screenLookAlike,
+    SuggestionKind.videoLookAlike => rust.CleanScanKind.videoLookAlike,
+    SuggestionKind.softShots => rust.CleanScanKind.softShots,
+  };
+
+  static rust.CleanGroupListKind _listKind(SuggestionKind kind) =>
+      switch (kind) {
+        SuggestionKind.identical => rust.CleanGroupListKind.identical,
+        SuggestionKind.lookAlike => rust.CleanGroupListKind.lookAlike,
+        SuggestionKind.screenLookAlike =>
+          rust.CleanGroupListKind.screenLookAlike,
+        SuggestionKind.videoLookAlike => rust.CleanGroupListKind.videoLookAlike,
+        SuggestionKind.softShots => rust.CleanGroupListKind.softShots,
+      };
+
   static ScanProgress _progress(rust.CleanScanProgress progress) =>
       ScanProgress(finished: progress.finished, total: progress.total);
 
@@ -140,6 +165,16 @@ class BridgeEasyWinsRepository implements EasyWinsRepository {
         referencePlatformId: referencePlatformId,
         partCount: partCount,
       ),
+    rust.CleanScanWork_Preview(
+      :final assetId,
+      :final platformId,
+      :final frames,
+    ) =>
+      PreviewWork(
+        assetId: assetId,
+        platformId: platformId,
+        frames: frames.toList(growable: false),
+      ),
   };
 
   static Decision _decision(rust.CleanDecision decision) => switch (decision) {
@@ -160,6 +195,7 @@ class BridgeEasyWinsRepository implements EasyWinsRepository {
         ),
     ],
     reclaimableBytes: group.reclaimableBytes,
+    bestShot: group.bestShot,
   );
 
   static EasyWinsFailure _toFailure(String code) => switch (code) {

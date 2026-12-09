@@ -491,6 +491,68 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get queueLookAlike => 'Look-alike photos';
+
+  @override
+  String get queueScreenLookAlike => 'Look-alike screenshots';
+
+  @override
+  String get queueVideoLookAlike => 'Look-alike videos';
+
+  @override
+  String get queueSoftShots => 'May be blurry';
+
+  @override
+  String get lookAlikeExplain =>
+      'Photos taken within two minutes of each other that look nearly the same. The sharpest is suggested to keep. Nothing is marked until you apply a suggestion.';
+
+  @override
+  String get screenLookAlikeExplain =>
+      'Screenshots of the same screen taken within a day. The newest is suggested to keep.';
+
+  @override
+  String get videoLookAlikeExplain =>
+      'Videos of about the same length whose frames look nearly the same. The one with the largest picture is suggested to keep.';
+
+  @override
+  String get softShotsExplain =>
+      'Photos that look much less sharp than the rest of your photos. They may be blurry; you decide one by one.';
+
+  @override
+  String get lookAlikeScan => 'Find look-alike photos';
+
+  @override
+  String get screenLookAlikeScan => 'Find look-alike screenshots';
+
+  @override
+  String get videoLookAlikeScan => 'Find look-alike videos';
+
+  @override
+  String get softShotsScan => 'Find photos that may be blurry';
+
+  @override
+  String get previewScanning => 'Comparing previews';
+
+  @override
+  String get suggestionNone => 'Nothing found';
+
+  @override
+  String get softShotsOpen => 'Review photos that may be blurry';
+
+  @override
+  String lookAlikeGroupTitle(int count) {
+    return '$count look-alike items';
+  }
+
+  @override
+  String lookAlikeGroupDetail(String size) {
+    return 'May show the same thing. Frees $size';
+  }
+
+  @override
+  String get bestShotLabel => 'Best shot, by sharpness only';
+
+  @override
   String get identicalKeep => 'Keep';
 
   @override

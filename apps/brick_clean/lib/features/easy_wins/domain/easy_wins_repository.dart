@@ -6,7 +6,9 @@ import 'package:brick_clean/features/easy_wins/domain/scan.dart';
 typedef EasyWinsResult<T> = Future<Result<T, EasyWinsFailure>>;
 
 abstract interface class EasyWinsRepository {
-  EasyWinsResult<({String scanId, ScanProgress progress})> startScan();
+  EasyWinsResult<({String scanId, ScanProgress progress})> startScan(
+    Set<SuggestionKind> kinds,
+  );
 
   EasyWinsResult<ScanBatch> next(String scanId, int limit);
 
@@ -18,7 +20,7 @@ abstract interface class EasyWinsRepository {
 
   EasyWinsResult<ScanProgress> cancel(String scanId);
 
-  EasyWinsResult<DuplicateList> identicalGroups();
+  EasyWinsResult<DuplicateList> groups(SuggestionKind kind);
 
   EasyWinsResult<GroupResolution> resolve(String groupId, Set<String> keep);
 

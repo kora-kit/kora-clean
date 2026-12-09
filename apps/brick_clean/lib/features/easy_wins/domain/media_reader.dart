@@ -10,4 +10,6 @@ class MediaReadException implements Exception {
 
 abstract interface class MediaReader {
   Stream<MediaChunk> read(String platformId, {required int partCount});
+
+  Future<PreviewPixels> preview(String platformId, {required int frame});
 }

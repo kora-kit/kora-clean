@@ -38,7 +38,7 @@ final class EasyWinsControllerProvider
 }
 
 String _$easyWinsControllerHash() =>
-    r'b3afa995be92123d28b5f93b74ac4352f710fa75';
+    r'44b5a7484c027c925b8c5f7972560d03eaf7f9ab';
 
 abstract class _$EasyWinsController
     extends $AsyncNotifier<Result<EasyWinsView, EasyWinsFailure>> {
