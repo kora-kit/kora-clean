@@ -1,9 +1,9 @@
-use std::collections::HashSet;
-use std::time::{SystemTime, UNIX_EPOCH};
-
 use brick_engine::sql::{OptionalExtension, Transaction, params};
 use brick_engine::{Command, CommandBus, CommandError, SharedStore, StorageError};
+use std::collections::HashSet;
 use uuid::Uuid;
+
+use super::now;
 
 pub const MAX_PAGE_ITEMS: usize = 1_000;
 const MAX_ID_BYTES: usize = 512;
@@ -17,10 +17,18 @@ pub enum MediaKind {
 }
 
 impl MediaKind {
-    fn as_sql(self) -> &'static str {
+    pub(crate) fn as_sql(self) -> &'static str {
         match self {
             Self::Photo => "photo",
             Self::Video => "video",
+        }
+    }
+
+    pub(crate) fn from_sql(value: &str) -> Option<Self> {
+        match value {
+            "photo" => Some(Self::Photo),
+            "video" => Some(Self::Video),
+            _ => None,
         }
     }
 }
@@ -35,6 +43,18 @@ pub enum CompoundKind {
 }
 
 impl CompoundKind {
+    pub(crate) fn from_sql(value: &str) -> Option<Self> {
+        [
+            Self::Single,
+            Self::LivePair,
+            Self::Burst,
+            Self::RawPair,
+            Self::MotionPhoto,
+        ]
+        .into_iter()
+        .find(|kind| kind.as_sql() == value)
+    }
+
     fn as_sql(self) -> &'static str {
         match self {
             Self::Single => "single",
@@ -389,10 +409,4 @@ fn read_status(store: &SharedStore) -> Result<LibraryStatus, CommandError> {
             available_videos: count(MediaKind::Video.as_sql())?,
         })
     })
-}
-
-fn now() -> i64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(i64::MAX))
 }

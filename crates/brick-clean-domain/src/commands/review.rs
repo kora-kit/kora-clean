@@ -1,0 +1,626 @@
+use brick_engine::sql::types::Type;
+use brick_engine::sql::{Connection, OptionalExtension, Row, params};
+use brick_engine::{Command, CommandBus, CommandError, SharedStore, StorageError};
+use uuid::Uuid;
+
+use super::library::{CompoundKind, MediaKind};
+use super::{count, now};
+
+const NEXT_ITEMS: i64 = 3;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum QueueKind {
+    Newest,
+    Oldest,
+    Largest,
+    Month { start_ms: i64, end_ms: i64 },
+}
+
+impl QueueKind {
+    fn to_sql(self) -> (&'static str, String) {
+        match self {
+            Self::Newest => ("newest", String::new()),
+            Self::Oldest => ("oldest", String::new()),
+            Self::Largest => ("largest", String::new()),
+            Self::Month { start_ms, end_ms } => ("month", format!("{start_ms}:{end_ms}")),
+        }
+    }
+
+    fn from_sql(kind: &str, arg: &str) -> Option<Self> {
+        match kind {
+            "newest" => Some(Self::Newest),
+            "oldest" => Some(Self::Oldest),
+            "largest" => Some(Self::Largest),
+            "month" => {
+                let (start, end) = arg.split_once(':')?;
+                Some(Self::Month {
+                    start_ms: start.parse().ok()?,
+                    end_ms: end.parse().ok()?,
+                })
+            }
+            _ => None,
+        }
+    }
+
+    fn range(self) -> (i64, i64) {
+        match self {
+            Self::Month { start_ms, end_ms } => (start_ms, end_ms),
+            _ => (i64::MIN, i64::MAX),
+        }
+    }
+
+    fn order(self) -> &'static str {
+        match self {
+            Self::Newest | Self::Month { .. } => "a.captured_at DESC, a.id",
+            Self::Oldest => "a.captured_at ASC, a.id",
+            Self::Largest => "a.byte_size IS NULL, a.byte_size DESC, a.captured_at DESC, a.id",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MediaFilter {
+    All,
+    Photos,
+    Videos,
+}
+
+impl MediaFilter {
+    fn as_sql(self) -> &'static str {
+        match self {
+            Self::All => "all",
+            Self::Photos => "photos",
+            Self::Videos => "videos",
+        }
+    }
+
+    fn from_sql(value: &str) -> Option<Self> {
+        [Self::All, Self::Photos, Self::Videos]
+            .into_iter()
+            .find(|filter| filter.as_sql() == value)
+    }
+
+    fn clause(self) -> &'static str {
+        match self {
+            Self::All => "",
+            Self::Photos => "AND a.media_kind = 'photo'",
+            Self::Videos => "AND a.media_kind = 'video'",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DecisionValue {
+    Keep,
+    Remove,
+    Skip,
+    Undecided,
+}
+
+impl DecisionValue {
+    fn as_sql(self) -> &'static str {
+        match self {
+            Self::Keep => "keep",
+            Self::Remove => "remove",
+            Self::Skip => "skip",
+            Self::Undecided => "undecided",
+        }
+    }
+
+    fn from_sql(value: &str) -> Option<Self> {
+        [Self::Keep, Self::Remove, Self::Skip, Self::Undecided]
+            .into_iter()
+            .find(|decision| decision.as_sql() == value)
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct QueueItem {
+    pub asset_id: String,
+    pub platform_id: String,
+    pub media_kind: MediaKind,
+    pub compound_kind: CompoundKind,
+    pub part_count: i64,
+    pub captured_at_ms: i64,
+    pub pixel_width: i64,
+    pub pixel_height: i64,
+    pub duration_seconds: Option<f64>,
+    pub byte_size: Option<i64>,
+    pub on_device: bool,
+    pub screen_capture: bool,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct TraySummary {
+    pub count: u32,
+    pub known_bytes: i64,
+    pub unknown_size_count: u32,
+    pub unavailable_count: u32,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct SessionSnapshot {
+    pub session_id: String,
+    pub queue: QueueKind,
+    pub filter: MediaFilter,
+    pub position: u32,
+    pub next: Vec<QueueItem>,
+    pub remaining: u32,
+    pub tray: TraySummary,
+    pub can_undo: bool,
+    pub pending_batch: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct UndoOutcome {
+    pub item: QueueItem,
+    pub restored: DecisionValue,
+    pub snapshot: SessionSnapshot,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum ReviewRefusal {
+    EmptyQueue,
+    InvalidQueue,
+    SessionNotFound,
+    SessionClosed,
+    BatchPending,
+    UnknownItem,
+    ItemUnavailable,
+    ItemLocked,
+    NothingToUndo,
+    EmptyTray,
+    BatchAlreadyPending,
+    InvalidRequestLimit,
+    UnknownBatch,
+    AlreadySettled,
+    InvalidReport,
+}
+
+pub struct StartSession {
+    pub queue: QueueKind,
+    pub filter: MediaFilter,
+}
+
+impl Command for StartSession {
+    const NAME: &'static str = "clean.session.start";
+    type Output = Result<SessionSnapshot, ReviewRefusal>;
+}
+
+pub struct ResumeSession {
+    pub session_id: String,
+}
+
+impl Command for ResumeSession {
+    const NAME: &'static str = "clean.session.resume";
+    type Output = Result<SessionSnapshot, ReviewRefusal>;
+}
+
+pub struct CloseSession {
+    pub session_id: String,
+}
+
+impl Command for CloseSession {
+    const NAME: &'static str = "clean.session.close";
+    type Output = Result<(), ReviewRefusal>;
+}
+
+pub struct RecordDecision {
+    pub session_id: String,
+    pub asset_id: String,
+    pub value: DecisionValue,
+}
+
+impl Command for RecordDecision {
+    const NAME: &'static str = "clean.decision.record";
+    type Output = Result<SessionSnapshot, ReviewRefusal>;
+}
+
+pub struct UndoDecision {
+    pub session_id: String,
+}
+
+impl Command for UndoDecision {
+    const NAME: &'static str = "clean.decision.undo";
+    type Output = Result<UndoOutcome, ReviewRefusal>;
+}
+
+pub struct ListTray {
+    pub session_id: String,
+}
+
+impl Command for ListTray {
+    const NAME: &'static str = "clean.tray.list";
+    type Output = Result<Vec<QueueItem>, ReviewRefusal>;
+}
+
+pub fn register(bus: &mut CommandBus, store: &SharedStore) -> Result<(), CommandError> {
+    let s = store.clone();
+    bus.register(move |command: StartSession| {
+        s.command::<StartSession, _>(|store| store.transaction(|tx| start(tx, &command)))
+    })?;
+    let s = store.clone();
+    bus.register(move |command: ResumeSession| {
+        s.command::<ResumeSession, _>(|store| store.transaction(|tx| resume(tx, &command.session_id)))
+    })?;
+    let s = store.clone();
+    bus.register(move |command: CloseSession| {
+        s.command::<CloseSession, _>(|store| store.transaction(|tx| close(tx, &command.session_id)))
+    })?;
+    let s = store.clone();
+    bus.register(move |command: RecordDecision| {
+        s.command::<RecordDecision, _>(|store| store.transaction(|tx| record(tx, &command)))
+    })?;
+    let s = store.clone();
+    bus.register(move |command: UndoDecision| {
+        s.command::<UndoDecision, _>(|store| store.transaction(|tx| undo(tx, &command.session_id)))
+    })?;
+    let s = store.clone();
+    bus.register(move |command: ListTray| {
+        s.command::<ListTray, _>(|store| {
+            let connection = store.connection();
+            Ok(match open_session(connection, &command.session_id)? {
+                Ok(_) => Ok(tray_items(connection, &command.session_id)?),
+                Err(refusal) => Err(refusal),
+            })
+        })
+    })?;
+    Ok(())
+}
+
+pub(crate) const ITEM_COLUMNS: &str = "a.id, a.platform_id, a.media_kind, a.compound_kind, a.part_count, a.captured_at, \
+     a.pixel_width, a.pixel_height, a.duration_ms, a.byte_size, a.on_device, a.screen_capture";
+
+const CURRENT_IN_SESSION: &str = "(SELECT d.value FROM clean_decisions d WHERE d.session_id = ?1 AND d.asset_id = a.id \
+     AND d.superseded = 0 ORDER BY d.sequence DESC LIMIT 1)";
+
+const IN_PENDING_BATCH: &str = "EXISTS (SELECT 1 FROM clean_batch_items bi JOIN clean_batches b ON b.id = bi.batch_id \
+     WHERE b.state = 'pending' AND bi.asset_id = a.id)";
+
+fn conversion(column: usize) -> brick_engine::sql::Error {
+    brick_engine::sql::Error::FromSqlConversionFailure(column, Type::Text, "unexpected stored value".into())
+}
+
+pub(crate) fn item_from_row(row: &Row<'_>) -> Result<QueueItem, brick_engine::sql::Error> {
+    let media: String = row.get(2)?;
+    let compound: String = row.get(3)?;
+    let duration_ms: Option<i64> = row.get(8)?;
+    Ok(QueueItem {
+        asset_id: row.get(0)?,
+        platform_id: row.get(1)?,
+        media_kind: MediaKind::from_sql(&media).ok_or_else(|| conversion(2))?,
+        compound_kind: CompoundKind::from_sql(&compound).ok_or_else(|| conversion(3))?,
+        part_count: row.get(4)?,
+        captured_at_ms: row.get(5)?,
+        pixel_width: row.get(6)?,
+        pixel_height: row.get(7)?,
+        duration_seconds: duration_ms.map(|ms| ms as f64 / 1000.0),
+        byte_size: row.get(9)?,
+        on_device: row.get(10)?,
+        screen_capture: row.get(11)?,
+    })
+}
+
+fn queue_source(queue: QueueKind, filter: MediaFilter) -> String {
+    format!(
+        "FROM clean_assets a WHERE a.available = 1 {filter} AND a.captured_at >= ?2 AND a.captured_at < ?3 \
+         AND IFNULL({CURRENT_IN_SESSION}, 'undecided') = 'undecided' \
+         AND NOT EXISTS (SELECT 1 FROM clean_sessions s WHERE s.state = 'open' AND s.id <> ?1 AND \
+         (SELECT d.value FROM clean_decisions d WHERE d.session_id = s.id AND d.asset_id = a.id AND d.superseded = 0 \
+         ORDER BY d.sequence DESC LIMIT 1) IN ('keep', 'remove')) \
+         AND NOT {IN_PENDING_BATCH} ORDER BY {order}",
+        filter = filter.clause(),
+        order = queue.order(),
+    )
+}
+
+fn queue_next(
+    connection: &Connection,
+    session_id: &str,
+    queue: QueueKind,
+    filter: MediaFilter,
+) -> Result<(Vec<QueueItem>, u32), StorageError> {
+    let (start, end) = queue.range();
+    let source = queue_source(queue, filter);
+    let mut statement = connection.prepare(&format!("SELECT {ITEM_COLUMNS} {source} LIMIT ?4;"))?;
+    let next = statement
+        .query_map(params![session_id, start, end, NEXT_ITEMS], item_from_row)?
+        .collect::<Result<Vec<_>, _>>()?;
+    let remaining: i64 = connection.query_row(
+        &format!("SELECT COUNT(*) FROM (SELECT a.id {source});"),
+        params![session_id, start, end],
+        |row| row.get(0),
+    )?;
+    Ok((next, count(remaining)))
+}
+
+fn tray_source(available: bool) -> String {
+    format!(
+        "FROM clean_assets a WHERE a.id IN (SELECT asset_id FROM clean_decisions WHERE session_id = ?1) \
+         AND a.available = {available} AND {CURRENT_IN_SESSION} = 'remove' \
+         AND NOT EXISTS (SELECT 1 FROM clean_batch_items bi JOIN clean_batches b ON b.id = bi.batch_id \
+         WHERE b.session_id = ?1 AND bi.asset_id = a.id AND bi.result = 'removed')",
+        available = i64::from(available),
+    )
+}
+
+pub(crate) fn tray_items(connection: &Connection, session_id: &str) -> Result<Vec<QueueItem>, StorageError> {
+    let mut statement = connection.prepare(&format!(
+        "SELECT {ITEM_COLUMNS} {} ORDER BY a.captured_at DESC, a.id;",
+        tray_source(true)
+    ))?;
+    let items = statement
+        .query_map(params![session_id], item_from_row)?
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(items)
+}
+
+fn tray_summary(connection: &Connection, session_id: &str) -> Result<TraySummary, StorageError> {
+    let (count_all, known_bytes, unknown) = connection.query_row(
+        &format!(
+            "SELECT COUNT(*), IFNULL(SUM(a.byte_size), 0), COUNT(*) - COUNT(a.byte_size) {};",
+            tray_source(true)
+        ),
+        params![session_id],
+        |row| Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?, row.get::<_, i64>(2)?)),
+    )?;
+    let unavailable: i64 = connection.query_row(
+        &format!("SELECT COUNT(*) {};", tray_source(false)),
+        params![session_id],
+        |row| row.get(0),
+    )?;
+    Ok(TraySummary {
+        count: count(count_all),
+        known_bytes,
+        unknown_size_count: count(unknown),
+        unavailable_count: count(unavailable),
+    })
+}
+
+struct SessionRow {
+    queue: QueueKind,
+    filter: MediaFilter,
+    open: bool,
+}
+
+fn load_session(connection: &Connection, session_id: &str) -> Result<Option<SessionRow>, StorageError> {
+    Ok(connection
+        .query_row(
+            "SELECT queue_kind, queue_arg, media_filter, state FROM clean_sessions WHERE id = ?1;",
+            params![session_id],
+            |row| {
+                let kind: String = row.get(0)?;
+                let arg: String = row.get(1)?;
+                let filter: String = row.get(2)?;
+                let state: String = row.get(3)?;
+                Ok(SessionRow {
+                    queue: QueueKind::from_sql(&kind, &arg).ok_or_else(|| conversion(0))?,
+                    filter: MediaFilter::from_sql(&filter).ok_or_else(|| conversion(2))?,
+                    open: state == "open",
+                })
+            },
+        )
+        .optional()?)
+}
+
+pub(crate) fn open_session(
+    connection: &Connection,
+    session_id: &str,
+) -> Result<Result<(QueueKind, MediaFilter), ReviewRefusal>, StorageError> {
+    Ok(match load_session(connection, session_id)? {
+        None => Err(ReviewRefusal::SessionNotFound),
+        Some(session) if !session.open => Err(ReviewRefusal::SessionClosed),
+        Some(session) => Ok((session.queue, session.filter)),
+    })
+}
+
+pub(crate) fn undo_cutoff(connection: &Connection, session_id: &str) -> Result<i64, StorageError> {
+    Ok(connection.query_row(
+        "SELECT IFNULL(MAX(b.sequence_cutoff), 0) FROM clean_batches b WHERE b.session_id = ?1 AND b.state = 'settled' \
+         AND EXISTS (SELECT 1 FROM clean_batch_items bi WHERE bi.batch_id = b.id AND bi.result = 'removed');",
+        params![session_id],
+        |row| row.get(0),
+    )?)
+}
+
+fn latest_decision(connection: &Connection, session_id: &str) -> Result<Option<(i64, String)>, StorageError> {
+    Ok(connection
+        .query_row(
+            "SELECT sequence, asset_id FROM clean_decisions WHERE session_id = ?1 AND superseded = 0 \
+             ORDER BY sequence DESC LIMIT 1;",
+            params![session_id],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )
+        .optional()?)
+}
+
+pub(crate) fn pending_batch(connection: &Connection, session_id: &str) -> Result<Option<String>, StorageError> {
+    Ok(connection
+        .query_row(
+            "SELECT id FROM clean_batches WHERE session_id = ?1 AND state = 'pending';",
+            params![session_id],
+            |row| row.get(0),
+        )
+        .optional()?)
+}
+
+fn position(connection: &Connection, session_id: &str) -> Result<i64, StorageError> {
+    Ok(connection.query_row(
+        &format!(
+            "SELECT COUNT(*) FROM clean_assets a WHERE a.id IN (SELECT asset_id FROM clean_decisions WHERE session_id = ?1) \
+             AND IFNULL({CURRENT_IN_SESSION}, 'undecided') <> 'undecided';"
+        ),
+        params![session_id],
+        |row| row.get(0),
+    )?)
+}
+
+fn touch(connection: &Connection, session_id: &str) -> Result<i64, StorageError> {
+    let position = position(connection, session_id)?;
+    connection.execute(
+        "UPDATE clean_sessions SET position = ?2, last_active_at = ?3 WHERE id = ?1;",
+        params![session_id, position, now()],
+    )?;
+    Ok(position)
+}
+
+fn snapshot(
+    connection: &Connection,
+    session_id: &str,
+    queue: QueueKind,
+    filter: MediaFilter,
+) -> Result<SessionSnapshot, StorageError> {
+    let position = touch(connection, session_id)?;
+    let (next, remaining) = queue_next(connection, session_id, queue, filter)?;
+    let cutoff = undo_cutoff(connection, session_id)?;
+    let can_undo = latest_decision(connection, session_id)?.is_some_and(|(sequence, _)| sequence > cutoff);
+    Ok(SessionSnapshot {
+        session_id: session_id.to_owned(),
+        queue,
+        filter,
+        position: count(position),
+        next,
+        remaining,
+        tray: tray_summary(connection, session_id)?,
+        can_undo,
+        pending_batch: pending_batch(connection, session_id)?,
+    })
+}
+
+fn start(
+    connection: &Connection,
+    command: &StartSession,
+) -> Result<Result<SessionSnapshot, ReviewRefusal>, StorageError> {
+    let (start_ms, end_ms) = command.queue.range();
+    if start_ms >= end_ms {
+        return Ok(Err(ReviewRefusal::InvalidQueue));
+    }
+    let (kind, arg) = command.queue.to_sql();
+    let existing: Option<String> = connection
+        .query_row(
+            "SELECT id FROM clean_sessions WHERE queue_kind = ?1 AND queue_arg = ?2 AND media_filter = ?3 \
+             AND state = 'open';",
+            params![kind, arg, command.filter.as_sql()],
+            |row| row.get(0),
+        )
+        .optional()?;
+    if let Some(session_id) = existing {
+        return Ok(Ok(snapshot(connection, &session_id, command.queue, command.filter)?));
+    }
+    let session_id = Uuid::now_v7().to_string();
+    let (_, remaining) = queue_next(connection, &session_id, command.queue, command.filter)?;
+    if remaining == 0 {
+        return Ok(Err(ReviewRefusal::EmptyQueue));
+    }
+    let created = now();
+    connection.execute(
+        "INSERT INTO clean_sessions (id, queue_kind, queue_arg, media_filter, created_at, last_active_at, position, state) \
+         VALUES (?1, ?2, ?3, ?4, ?5, ?5, 0, 'open');",
+        params![session_id, kind, arg, command.filter.as_sql(), created],
+    )?;
+    Ok(Ok(snapshot(connection, &session_id, command.queue, command.filter)?))
+}
+
+fn resume(connection: &Connection, session_id: &str) -> Result<Result<SessionSnapshot, ReviewRefusal>, StorageError> {
+    Ok(match open_session(connection, session_id)? {
+        Ok((queue, filter)) => Ok(snapshot(connection, session_id, queue, filter)?),
+        Err(refusal) => Err(refusal),
+    })
+}
+
+fn close(connection: &Connection, session_id: &str) -> Result<Result<(), ReviewRefusal>, StorageError> {
+    if let Err(refusal) = open_session(connection, session_id)? {
+        return Ok(Err(refusal));
+    }
+    if pending_batch(connection, session_id)?.is_some() {
+        return Ok(Err(ReviewRefusal::BatchPending));
+    }
+    connection.execute(
+        "UPDATE clean_sessions SET state = 'closed', last_active_at = ?2 WHERE id = ?1;",
+        params![session_id, now()],
+    )?;
+    Ok(Ok(()))
+}
+
+fn asset_locked(connection: &Connection, asset_id: &str) -> Result<bool, StorageError> {
+    Ok(connection.query_row(
+        "SELECT EXISTS (SELECT 1 FROM clean_batch_items bi JOIN clean_batches b ON b.id = bi.batch_id \
+         WHERE b.state = 'pending' AND bi.asset_id = ?1);",
+        params![asset_id],
+        |row| row.get(0),
+    )?)
+}
+
+fn record(
+    connection: &Connection,
+    command: &RecordDecision,
+) -> Result<Result<SessionSnapshot, ReviewRefusal>, StorageError> {
+    let (queue, filter) = match open_session(connection, &command.session_id)? {
+        Ok(session) => session,
+        Err(refusal) => return Ok(Err(refusal)),
+    };
+    let available: Option<bool> = connection
+        .query_row(
+            "SELECT available FROM clean_assets WHERE id = ?1;",
+            params![command.asset_id],
+            |row| row.get(0),
+        )
+        .optional()?;
+    match available {
+        None => return Ok(Err(ReviewRefusal::UnknownItem)),
+        Some(false) => return Ok(Err(ReviewRefusal::ItemUnavailable)),
+        Some(true) => {}
+    }
+    if asset_locked(connection, &command.asset_id)? {
+        return Ok(Err(ReviewRefusal::ItemLocked));
+    }
+    connection.execute(
+        "INSERT INTO clean_decisions (session_id, sequence, asset_id, value, recorded_at, superseded) \
+         VALUES (?1, (SELECT IFNULL(MAX(sequence), 0) + 1 FROM clean_decisions WHERE session_id = ?1), ?2, ?3, ?4, 0);",
+        params![command.session_id, command.asset_id, command.value.as_sql(), now()],
+    )?;
+    Ok(Ok(snapshot(connection, &command.session_id, queue, filter)?))
+}
+
+fn undo(connection: &Connection, session_id: &str) -> Result<Result<UndoOutcome, ReviewRefusal>, StorageError> {
+    let (queue, filter) = match open_session(connection, session_id)? {
+        Ok(session) => session,
+        Err(refusal) => return Ok(Err(refusal)),
+    };
+    let cutoff = undo_cutoff(connection, session_id)?;
+    let Some((sequence, asset_id)) =
+        latest_decision(connection, session_id)?.filter(|(sequence, _)| *sequence > cutoff)
+    else {
+        return Ok(Err(ReviewRefusal::NothingToUndo));
+    };
+    if asset_locked(connection, &asset_id)? {
+        return Ok(Err(ReviewRefusal::ItemLocked));
+    }
+    connection.execute(
+        "UPDATE clean_decisions SET superseded = 1 WHERE session_id = ?1 AND sequence = ?2;",
+        params![session_id, sequence],
+    )?;
+    let restored: Option<String> = connection
+        .query_row(
+            "SELECT value FROM clean_decisions WHERE session_id = ?1 AND asset_id = ?2 AND superseded = 0 \
+             ORDER BY sequence DESC LIMIT 1;",
+            params![session_id, asset_id],
+            |row| row.get(0),
+        )
+        .optional()?;
+    let restored = match restored {
+        None => DecisionValue::Undecided,
+        Some(value) => DecisionValue::from_sql(&value).ok_or_else(|| StorageError::from(conversion(0)))?,
+    };
+    let item = connection.query_row(
+        &format!("SELECT {ITEM_COLUMNS} FROM clean_assets a WHERE a.id = ?1;"),
+        params![asset_id],
+        item_from_row,
+    )?;
+    Ok(Ok(UndoOutcome {
+        item,
+        restored,
+        snapshot: snapshot(connection, session_id, queue, filter)?,
+    }))
+}

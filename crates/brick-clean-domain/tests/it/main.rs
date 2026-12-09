@@ -2,6 +2,7 @@
 
 mod engine;
 mod library;
+mod review;
 
 use brick_clean_domain::api::engine::CleanEngine;
 

@@ -7,6 +7,9 @@ import 'package:brick_clean/features/library_access/data/memory_photo_library_ga
 import 'package:brick_clean/features/library_access/domain/library_access.dart';
 import 'package:brick_clean/features/library_access/domain/library_failure.dart';
 import 'package:brick_clean/features/library_access/presentation/library_screen.dart';
+import 'package:brick_clean/features/review/data/memory_review_repository.dart';
+import 'package:brick_clean/features/review/domain/removal_batch.dart';
+import 'package:brick_clean/features/review/domain/review_item.dart';
 import 'package:brick_clean/l10n/app_localizations.dart';
 import 'package:brick_clean/l10n/app_localizations_en.dart';
 import 'package:brick_ui/brick_ui.dart';
@@ -15,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../support/library_fixtures.dart';
+import '../../support/review_fixtures.dart';
 
 final _l10n = AppLocalizationsEn();
 
@@ -27,6 +31,7 @@ Future<void> _pump(
   WidgetTester tester,
   MemoryPhotoLibraryGateway gateway, {
   MemoryLibraryRepository? repository,
+  MemoryReviewRepository? review,
   bool dark = false,
   TextDirection direction = TextDirection.ltr,
   double textScale = 1,
@@ -34,6 +39,7 @@ Future<void> _pump(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        ...reviewOverrides(repository: review),
         photoLibraryGatewayProvider.overrideWithValue(gateway),
         libraryRepositoryProvider.overrideWithValue(
           repository ?? MemoryLibraryRepository(),
@@ -62,6 +68,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...reviewOverrides(),
           photoLibraryGatewayProvider.overrideWithValue(_PendingGateway()),
           libraryRepositoryProvider.overrideWithValue(
             MemoryLibraryRepository(),
@@ -91,6 +98,32 @@ void main() {
     expect(gateway.requests, 1);
     expect(find.text(_l10n.libraryPhotos(3)), findsOneWidget);
     expect(find.text(_l10n.libraryVideos(1)), findsOneWidget);
+  });
+
+  testWidgets('a commit interrupted before launch waits for access, then '
+      'finishes', (tester) async {
+    final review = MemoryReviewRepository(items: reviewLibrary(2));
+    final session = await startSession(review);
+    await review.record(session, 'asset-0', Decision.remove);
+    await review.prepare(session);
+    final gateway = MemoryPhotoLibraryGateway(
+      access: LibraryAccess.denied,
+      items: mixedLibrary(),
+    );
+    await _pump(tester, gateway, review: review);
+    expect(find.text(_l10n.pendingCommitMessage), findsOneWidget);
+    await tester.tap(find.text(_l10n.accessAskAgain));
+    await tester.pumpAndSettle();
+    expect(find.text(_l10n.pendingCommitMessage), findsNothing);
+    expect(find.text(_l10n.queueNewest), findsOneWidget);
+    expect(
+      await review.pending(),
+      isA<Ok<List<PendingBatch>, Object>>().having(
+        (ok) => ok.value,
+        'pending',
+        isEmpty,
+      ),
+    );
   });
 
   testWidgets('denied access offers settings and asking again', (tester) async {

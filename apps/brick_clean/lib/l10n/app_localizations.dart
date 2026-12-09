@@ -184,12 +184,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No videos} =1{1 video} other{{count} videos}}'**
   String libraryVideos(int count);
 
-  /// No description provided for @libraryReviewLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Reviewing these one by one is not available in this version yet.'**
-  String get libraryReviewLater;
-
   /// No description provided for @libraryEmptyTitle.
   ///
   /// In en, this message translates to:
@@ -237,6 +231,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong ({code}).'**
   String libraryFailureUnexpected(String code);
+
+  /// No description provided for @pendingCommitMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A removal is waiting to finish. It will finish when Brick Clean can see your photos again.'**
+  String get pendingCommitMessage;
+
+  /// No description provided for @reviewQueuesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review one by one'**
+  String get reviewQueuesTitle;
+
+  /// No description provided for @queueNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get queueNewest;
+
+  /// No description provided for @queueOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get queueOldest;
+
+  /// No description provided for @queueLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest first'**
+  String get queueLargest;
+
+  /// No description provided for @queueThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get queueThisMonth;
+
+  /// No description provided for @queueMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}'**
+  String queueMonth(DateTime month);
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get filterAll;
+
+  /// No description provided for @filterPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get filterPhotos;
+
+  /// No description provided for @filterVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos'**
+  String get filterVideos;
+
+  /// No description provided for @reviewFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get reviewFilterLabel;
+
+  /// No description provided for @decisionKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get decisionKeep;
+
+  /// No description provided for @decisionRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get decisionRemove;
+
+  /// No description provided for @decisionSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get decisionSkip;
+
+  /// No description provided for @reviewUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get reviewUndo;
+
+  /// No description provided for @kindPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get kindPhoto;
+
+  /// No description provided for @kindVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get kindVideo;
+
+  /// No description provided for @reviewCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} from {date}'**
+  String reviewCardLabel(String kind, String date);
+
+  /// No description provided for @reviewNotOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this device'**
+  String get reviewNotOnDevice;
+
+  /// No description provided for @reviewCompound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 part} other{{count} parts}}'**
+  String reviewCompound(int count);
+
+  /// No description provided for @sizeKilobytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} KB'**
+  String sizeKilobytes(double value);
+
+  /// No description provided for @sizeMegabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} MB'**
+  String sizeMegabytes(double value);
+
+  /// No description provided for @sizeGigabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} GB'**
+  String sizeGigabytes(double value);
+
+  /// No description provided for @sizeAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'at least {size}'**
+  String sizeAtLeast(String size);
+
+  /// No description provided for @sizeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'size unknown'**
+  String get sizeUnknown;
+
+  /// No description provided for @reviewProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{reviewed} reviewed, {left} left'**
+  String reviewProgress(int reviewed, int left);
+
+  /// No description provided for @trayEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Tray is empty} =1{Tray: 1 item, {size}} other{Tray: {count} items, {size}}}'**
+  String trayEntry(int count, String size);
+
+  /// No description provided for @trayOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open tray'**
+  String get trayOpen;
+
+  /// No description provided for @trayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removal tray'**
+  String get trayTitle;
+
+  /// No description provided for @trayUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is no longer in your library and was left out.} other{{count} items are no longer in your library and were left out.}}'**
+  String trayUnavailable(int count);
+
+  /// No description provided for @trayEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tray is empty'**
+  String get trayEmptyTitle;
+
+  /// No description provided for @trayEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Items you mark for removal wait here until you move them to the system trash.'**
+  String get trayEmptyMessage;
+
+  /// No description provided for @trayKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get trayKeep;
+
+  /// No description provided for @trayUndecide.
+  ///
+  /// In en, this message translates to:
+  /// **'Review again'**
+  String get trayUndecide;
+
+  /// No description provided for @trayCommit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Move 1 item to the system trash} other{Move {count} items to the system trash}}'**
+  String trayCommit(int count);
+
+  /// No description provided for @trayConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Move 1 item to the system trash?} other{Move {count} items to the system trash?}}'**
+  String trayConfirmTitle(int count);
+
+  /// No description provided for @trayConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This is {size}. The system asks you to confirm, then keeps the items in its trash for a while, where you can still restore them. Space returns when the system trash is emptied.'**
+  String trayConfirmMessage(String size);
+
+  /// No description provided for @trayConfirmRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The system will ask you once.} other{The system will ask you {count} times, once for each part of the tray.}}'**
+  String trayConfirmRequests(int count);
+
+  /// No description provided for @trayConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get trayConfirm;
+
+  /// No description provided for @trayCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get trayCancel;
+
+  /// No description provided for @resultAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to the system trash'**
+  String get resultAllTitle;
+
+  /// No description provided for @resultSomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some items were moved'**
+  String get resultSomeTitle;
+
+  /// No description provided for @resultCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was moved'**
+  String get resultCancelledTitle;
+
+  /// No description provided for @resultFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The system could not move the items'**
+  String get resultFailedTitle;
+
+  /// No description provided for @resultRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item moved. {size} returns when the system trash is emptied, and you can restore the item from there until then.} other{{count} items moved. {size} returns when the system trash is emptied, and you can restore the items from there until then.}}'**
+  String resultRemoved(int count, String size);
+
+  /// No description provided for @resultStillPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is still in your library and is back in the tray.} other{{count} items are still in your library and are back in the tray.}}'**
+  String resultStillPresent(int count);
+
+  /// No description provided for @resultDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item was no longer in your library.} other{{count} items were no longer in your library.}}'**
+  String resultDropped(int count);
+
+  /// No description provided for @resultUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tray is as it was.'**
+  String get resultUnchanged;
+
+  /// No description provided for @resultDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get resultDone;
+
+  /// No description provided for @reviewEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the end of this queue'**
+  String get reviewEndTitle;
+
+  /// No description provided for @reviewEmptyQueueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review here'**
+  String get reviewEmptyQueueTitle;
+
+  /// No description provided for @reviewEmptyQueueMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This queue has no items left to review.'**
+  String get reviewEmptyQueueMessage;
+
+  /// No description provided for @reviewRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get reviewRetry;
+
+  /// No description provided for @reviewFailureLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review data could not be unlocked on this device.'**
+  String get reviewFailureLocked;
+
+  /// No description provided for @reviewFailureNewerData.
+  ///
+  /// In en, this message translates to:
+  /// **'This data was saved by a newer version of Brick Clean. Update the app to open it.'**
+  String get reviewFailureNewerData;
+
+  /// No description provided for @reviewFailureSessionGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This review has ended. Start it again from the home screen.'**
+  String get reviewFailureSessionGone;
+
+  /// No description provided for @reviewFailureItemLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is waiting for the system trash and cannot be changed yet.'**
+  String get reviewFailureItemLocked;
+
+  /// No description provided for @reviewFailureItemUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer in your library.'**
+  String get reviewFailureItemUnavailable;
+
+  /// No description provided for @reviewFailureNothingToUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to undo.'**
+  String get reviewFailureNothingToUndo;
+
+  /// No description provided for @reviewFailureEmptyTray.
+  ///
+  /// In en, this message translates to:
+  /// **'The tray is empty.'**
+  String get reviewFailureEmptyTray;
+
+  /// No description provided for @reviewFailureBatchPending.
+  ///
+  /// In en, this message translates to:
+  /// **'A removal is still waiting to finish.'**
+  String get reviewFailureBatchPending;
+
+  /// No description provided for @reviewFailureUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong ({code}).'**
+  String reviewFailureUnexpected(String code);
 }
 
 class _AppLocalizationsDelegate

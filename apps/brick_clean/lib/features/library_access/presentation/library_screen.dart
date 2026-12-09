@@ -24,9 +24,15 @@ class LibraryScreen extends ConsumerWidget {
     return _ResumeListener(
       child: BrickScaffold(
         title: l10n.homeTitle,
-        banner: view?.access == LibraryAccess.partial
-            ? const PartialAccessBanner()
-            : null,
+        banner: switch (view) {
+          LibraryView(pendingCommits: > 0) => BrickStatusBanner(
+            message: l10n.pendingCommitMessage,
+            icon: Icons.hourglass_top,
+          ),
+          LibraryView(access: LibraryAccess.partial) =>
+            const PartialAccessBanner(),
+          _ => null,
+        },
         body: BrickAsyncView<LibraryView>(
           state: _loadState(library),
           isEmpty: (value) =>

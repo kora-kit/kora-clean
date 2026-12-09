@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LibraryView {
 
- LibraryAccess get access; LibraryStatus get status;
+ LibraryAccess get access; LibraryStatus get status; int get pendingCommits;
 /// Create a copy of LibraryView
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $LibraryViewCopyWith<LibraryView> get copyWith => _$LibraryViewCopyWithImpl<Libr
 @override
 bool operator ==(Object other) {
   final _this = this as LibraryView;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryView&&(identical(other.access, _this.access) || other.access == _this.access)&&(identical(other.status, _this.status) || other.status == _this.status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryView&&(identical(other.access, _this.access) || other.access == _this.access)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.pendingCommits, _this.pendingCommits) || other.pendingCommits == _this.pendingCommits));
 }
 
 
 @override
 int get hashCode {
   final _this = this as LibraryView;
-  return Object.hash(runtimeType,_this.access,_this.status);
+  return Object.hash(runtimeType,_this.access,_this.status,_this.pendingCommits);
 }
 
 @override
 String toString() {
   final _this = this as LibraryView;
-  return 'LibraryView(access: ${_this.access}, status: ${_this.status})';
+  return 'LibraryView(access: ${_this.access}, status: ${_this.status}, pendingCommits: ${_this.pendingCommits})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $LibraryViewCopyWith<$Res>  {
   factory $LibraryViewCopyWith(LibraryView value, $Res Function(LibraryView) _then) = _$LibraryViewCopyWithImpl;
 @useResult
 $Res call({
- LibraryAccess access, LibraryStatus status
+ LibraryAccess access, LibraryStatus status, int pendingCommits
 });
 
 
@@ -68,11 +68,12 @@ class _$LibraryViewCopyWithImpl<$Res>
 
 /// Create a copy of LibraryView
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? access = null,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? access = null,Object? status = null,Object? pendingCommits = null,}) {
   return _then(LibraryView(
 access: null == access ? _self.access : access // ignore: cast_nullable_to_non_nullable
 as LibraryAccess,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as LibraryStatus,
+as LibraryStatus,pendingCommits: null == pendingCommits ? _self.pendingCommits : pendingCommits // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 /// Create a copy of LibraryView
@@ -166,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LibraryAccess access,  LibraryStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LibraryAccess access,  LibraryStatus status,  int pendingCommits)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LibraryView() when $default != null:
-return $default(_that.access,_that.status);case _:
+return $default(_that.access,_that.status,_that.pendingCommits);case _:
   return orElse();
 
 }
@@ -187,10 +188,10 @@ return $default(_that.access,_that.status);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LibraryAccess access,  LibraryStatus status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LibraryAccess access,  LibraryStatus status,  int pendingCommits)  $default,) {final _that = this;
 switch (_that) {
 case _LibraryView():
-return $default(_that.access,_that.status);case _:
+return $default(_that.access,_that.status,_that.pendingCommits);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +208,10 @@ return $default(_that.access,_that.status);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LibraryAccess access,  LibraryStatus status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LibraryAccess access,  LibraryStatus status,  int pendingCommits)?  $default,) {final _that = this;
 switch (_that) {
 case _LibraryView() when $default != null:
-return $default(_that.access,_that.status);case _:
+return $default(_that.access,_that.status,_that.pendingCommits);case _:
   return null;
 
 }
@@ -222,11 +223,12 @@ return $default(_that.access,_that.status);case _:
 
 
 class _LibraryView implements LibraryView {
-  const _LibraryView({required this.access, required this.status});
+  const _LibraryView({required this.access, required this.status, this.pendingCommits = 0});
   
 
 @override final  LibraryAccess access;
 @override final  LibraryStatus status;
+@override@JsonKey() final  int pendingCommits;
 
 /// Create a copy of LibraryView
 /// with the given fields replaced by the non-null parameter values.
@@ -238,18 +240,18 @@ _$LibraryViewCopyWith<_LibraryView> get copyWith => __$LibraryViewCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryView&&(identical(other.access, access) || other.access == access)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryView&&(identical(other.access, access) || other.access == access)&&(identical(other.status, status) || other.status == status)&&(identical(other.pendingCommits, pendingCommits) || other.pendingCommits == pendingCommits));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,access,status);
+    return Object.hash(runtimeType,access,status,pendingCommits);
 }
 
 @override
 String toString() {
-    return 'LibraryView(access: $access, status: $status)';
+    return 'LibraryView(access: $access, status: $status, pendingCommits: $pendingCommits)';
 }
 
 
@@ -260,7 +262,7 @@ abstract mixin class _$LibraryViewCopyWith<$Res> implements $LibraryViewCopyWith
   factory _$LibraryViewCopyWith(_LibraryView value, $Res Function(_LibraryView) _then) = __$LibraryViewCopyWithImpl;
 @override @useResult
 $Res call({
- LibraryAccess access, LibraryStatus status
+ LibraryAccess access, LibraryStatus status, int pendingCommits
 });
 
 
@@ -277,11 +279,12 @@ class __$LibraryViewCopyWithImpl<$Res>
 
 /// Create a copy of LibraryView
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? access = null,Object? status = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? access = null,Object? status = null,Object? pendingCommits = null,}) {
   return _then(_LibraryView(
 access: null == access ? _self.access : access // ignore: cast_nullable_to_non_nullable
 as LibraryAccess,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as LibraryStatus,
+as LibraryStatus,pendingCommits: null == pendingCommits ? _self.pendingCommits : pendingCommits // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

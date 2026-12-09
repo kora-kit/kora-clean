@@ -1,0 +1,19 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'review_queue.freezed.dart';
+
+enum MediaFilter { all, photos, videos }
+
+@freezed
+sealed class ReviewQueue with _$ReviewQueue {
+  const factory newest() = NewestQueue;
+  const factory oldest() = OldestQueue;
+  const factory largest() = LargestQueue;
+  const factory month({required int year, required int month}) = MonthQueue;
+}
+
+@freezed
+abstract class ReviewTarget with _$ReviewTarget {
+  const factory({required ReviewQueue queue, required MediaFilter filter}) =
+      _ReviewTarget;
+}

@@ -37,7 +37,7 @@ final class LibraryControllerProvider
   LibraryController create() => LibraryController();
 }
 
-String _$libraryControllerHash() => r'8230f8d5a9950c482566e6bcc8baef239986111a';
+String _$libraryControllerHash() => r'b1abe16f01ac0abd20624229a282b75bc9c14827';
 
 abstract class _$LibraryController
     extends $AsyncNotifier<Result<LibraryView, LibraryFailure>> {

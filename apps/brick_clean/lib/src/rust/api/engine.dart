@@ -8,10 +8,14 @@ import 'library.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import 'review.dart';
+
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `fmt`, `fmt`, `from`
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CleanEngine>>
 abstract class CleanEngine implements RustOpaqueInterface {
+  Future<void> closeSession({required String sessionId});
+
   List<String> commandNames();
 
   Future<CleanEngineInfo> engineInfo();
@@ -26,7 +30,39 @@ abstract class CleanEngine implements RustOpaqueInterface {
     key: key,
   );
 
+  Future<List<CleanPendingBatch>> pendingBatches();
+
+  Future<CleanPreparedBatch> prepareBatch({
+    required String sessionId,
+    int? perRequestLimit,
+  });
+
+  Future<CleanStats> readStats();
+
+  Future<CleanSessionSnapshot> recordDecision({
+    required String sessionId,
+    required String assetId,
+    required CleanDecision decision,
+  });
+
+  Future<CleanSessionSnapshot> resumeSession({required String sessionId});
+
+  Future<CleanBatchResult> settleBatch({
+    required String batchId,
+    required List<String> gonePlatformIds,
+    required bool failed,
+  });
+
+  Future<CleanSessionSnapshot> startSession({
+    required CleanQueue queue,
+    required CleanMediaFilter filter,
+  });
+
   Future<CleanSyncCounts> syncLibraryPage({required CleanSyncPage page});
+
+  Future<List<CleanQueueItem>> trayItems({required String sessionId});
+
+  Future<CleanUndoOutcome> undoDecision({required String sessionId});
 }
 
 class CleanEngineInfo {

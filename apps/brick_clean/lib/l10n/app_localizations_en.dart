@@ -78,10 +78,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get libraryReviewLater =>
-      'Reviewing these one by one is not available in this version yet.';
-
-  @override
   String get libraryEmptyTitle => 'No photos or videos found';
 
   @override
@@ -109,6 +105,319 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String libraryFailureUnexpected(String code) {
+    return 'Something went wrong ($code).';
+  }
+
+  @override
+  String get pendingCommitMessage =>
+      'A removal is waiting to finish. It will finish when Brick Clean can see your photos again.';
+
+  @override
+  String get reviewQueuesTitle => 'Review one by one';
+
+  @override
+  String get queueNewest => 'Newest first';
+
+  @override
+  String get queueOldest => 'Oldest first';
+
+  @override
+  String get queueLargest => 'Largest first';
+
+  @override
+  String get queueThisMonth => 'This month';
+
+  @override
+  String queueMonth(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return '$monthString';
+  }
+
+  @override
+  String get filterAll => 'Everything';
+
+  @override
+  String get filterPhotos => 'Photos';
+
+  @override
+  String get filterVideos => 'Videos';
+
+  @override
+  String get reviewFilterLabel => 'Show';
+
+  @override
+  String get decisionKeep => 'Keep';
+
+  @override
+  String get decisionRemove => 'Remove';
+
+  @override
+  String get decisionSkip => 'Skip';
+
+  @override
+  String get reviewUndo => 'Undo';
+
+  @override
+  String get kindPhoto => 'Photo';
+
+  @override
+  String get kindVideo => 'Video';
+
+  @override
+  String reviewCardLabel(String kind, String date) {
+    return '$kind from $date';
+  }
+
+  @override
+  String get reviewNotOnDevice => 'Not on this device';
+
+  @override
+  String reviewCompound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts',
+      one: '1 part',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sizeKilobytes(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString KB';
+  }
+
+  @override
+  String sizeMegabytes(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString MB';
+  }
+
+  @override
+  String sizeGigabytes(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString GB';
+  }
+
+  @override
+  String sizeAtLeast(String size) {
+    return 'at least $size';
+  }
+
+  @override
+  String get sizeUnknown => 'size unknown';
+
+  @override
+  String reviewProgress(int reviewed, int left) {
+    return '$reviewed reviewed, $left left';
+  }
+
+  @override
+  String trayEntry(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tray: $count items, $size',
+      one: 'Tray: 1 item, $size',
+      zero: 'Tray is empty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trayOpen => 'Open tray';
+
+  @override
+  String get trayTitle => 'Removal tray';
+
+  @override
+  String trayUnavailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are no longer in your library and were left out.',
+      one: '1 item is no longer in your library and was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trayEmptyTitle => 'Your tray is empty';
+
+  @override
+  String get trayEmptyMessage =>
+      'Items you mark for removal wait here until you move them to the system trash.';
+
+  @override
+  String get trayKeep => 'Keep';
+
+  @override
+  String get trayUndecide => 'Review again';
+
+  @override
+  String trayCommit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Move $count items to the system trash',
+      one: 'Move 1 item to the system trash',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trayConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Move $count items to the system trash?',
+      one: 'Move 1 item to the system trash?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trayConfirmMessage(String size) {
+    return 'This is $size. The system asks you to confirm, then keeps the items in its trash for a while, where you can still restore them. Space returns when the system trash is emptied.';
+  }
+
+  @override
+  String trayConfirmRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The system will ask you $count times, once for each part of the tray.',
+      one: 'The system will ask you once.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trayConfirm => 'Continue';
+
+  @override
+  String get trayCancel => 'Cancel';
+
+  @override
+  String get resultAllTitle => 'Moved to the system trash';
+
+  @override
+  String get resultSomeTitle => 'Some items were moved';
+
+  @override
+  String get resultCancelledTitle => 'Nothing was moved';
+
+  @override
+  String get resultFailedTitle => 'The system could not move the items';
+
+  @override
+  String resultRemoved(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items moved. $size returns when the system trash is emptied, and you can restore the items from there until then.',
+      one:
+          '1 item moved. $size returns when the system trash is emptied, and you can restore the item from there until then.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultStillPresent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are still in your library and are back in the tray.',
+      one: '1 item is still in your library and is back in the tray.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String resultDropped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items were no longer in your library.',
+      one: '1 item was no longer in your library.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resultUnchanged => 'Your tray is as it was.';
+
+  @override
+  String get resultDone => 'Done';
+
+  @override
+  String get reviewEndTitle => 'You reached the end of this queue';
+
+  @override
+  String get reviewEmptyQueueTitle => 'Nothing to review here';
+
+  @override
+  String get reviewEmptyQueueMessage =>
+      'This queue has no items left to review.';
+
+  @override
+  String get reviewRetry => 'Try again';
+
+  @override
+  String get reviewFailureLocked =>
+      'Your review data could not be unlocked on this device.';
+
+  @override
+  String get reviewFailureNewerData =>
+      'This data was saved by a newer version of Brick Clean. Update the app to open it.';
+
+  @override
+  String get reviewFailureSessionGone =>
+      'This review has ended. Start it again from the home screen.';
+
+  @override
+  String get reviewFailureItemLocked =>
+      'This item is waiting for the system trash and cannot be changed yet.';
+
+  @override
+  String get reviewFailureItemUnavailable =>
+      'This item is no longer in your library.';
+
+  @override
+  String get reviewFailureNothingToUndo => 'There is nothing to undo.';
+
+  @override
+  String get reviewFailureEmptyTray => 'The tray is empty.';
+
+  @override
+  String get reviewFailureBatchPending =>
+      'A removal is still waiting to finish.';
+
+  @override
+  String reviewFailureUnexpected(String code) {
     return 'Something went wrong ($code).';
   }
 }

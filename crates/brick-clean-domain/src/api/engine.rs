@@ -4,7 +4,14 @@ use brick_engine::{Engine, EngineError, GetEngineInfo, StorageKey};
 use flutter_rust_bridge::frb;
 
 use super::library::{CleanLibraryStatus, CleanSyncCounts, CleanSyncPage};
-use crate::commands::{ReadLibraryStatus, SyncLibraryPage, register};
+use super::review::{
+    CleanBatchResult, CleanDecision, CleanMediaFilter, CleanPendingBatch, CleanPreparedBatch, CleanQueue,
+    CleanQueueItem, CleanSessionSnapshot, CleanStats, CleanUndoOutcome,
+};
+use crate::commands::{
+    CloseSession, ListPendingBatches, ListTray, PrepareBatch, ReadLibraryStatus, ReadStats, RecordDecision,
+    ResumeSession, SettleBatch, StartSession, SyncLibraryPage, UndoDecision, register,
+};
 use crate::schema::CLEAN_SCHEMA;
 
 #[derive(Debug, Clone)]
@@ -57,6 +64,84 @@ impl CleanEngine {
 
     pub fn library_status(&self) -> Result<CleanLibraryStatus, CleanFailure> {
         Ok(self.engine.dispatch(ReadLibraryStatus)?.into())
+    }
+
+    pub fn start_session(
+        &self,
+        queue: CleanQueue,
+        filter: CleanMediaFilter,
+    ) -> Result<CleanSessionSnapshot, CleanFailure> {
+        let command = StartSession {
+            queue: queue.into(),
+            filter: filter.into(),
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn resume_session(&self, session_id: String) -> Result<CleanSessionSnapshot, CleanFailure> {
+        Ok(self.engine.dispatch(ResumeSession { session_id })??.into())
+    }
+
+    pub fn close_session(&self, session_id: String) -> Result<(), CleanFailure> {
+        Ok(self.engine.dispatch(CloseSession { session_id })??)
+    }
+
+    pub fn record_decision(
+        &self,
+        session_id: String,
+        asset_id: String,
+        decision: CleanDecision,
+    ) -> Result<CleanSessionSnapshot, CleanFailure> {
+        let command = RecordDecision {
+            session_id,
+            asset_id,
+            value: decision.into(),
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn undo_decision(&self, session_id: String) -> Result<CleanUndoOutcome, CleanFailure> {
+        Ok(self.engine.dispatch(UndoDecision { session_id })??.into())
+    }
+
+    pub fn tray_items(&self, session_id: String) -> Result<Vec<CleanQueueItem>, CleanFailure> {
+        let items = self.engine.dispatch(ListTray { session_id })??;
+        Ok(items.into_iter().map(CleanQueueItem::from).collect())
+    }
+
+    pub fn prepare_batch(
+        &self,
+        session_id: String,
+        per_request_limit: Option<u32>,
+    ) -> Result<CleanPreparedBatch, CleanFailure> {
+        let command = PrepareBatch {
+            session_id,
+            per_request_limit,
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn settle_batch(
+        &self,
+        batch_id: String,
+        gone_platform_ids: Vec<String>,
+        failed: bool,
+    ) -> Result<CleanBatchResult, CleanFailure> {
+        let command = SettleBatch {
+            batch_id,
+            gone_platform_ids,
+            failed,
+        };
+        Ok(self.engine.dispatch(command)??.into())
+    }
+
+    pub fn pending_batches(&self) -> Result<Vec<CleanPendingBatch>, CleanFailure> {
+        let batches = self.engine.dispatch(ListPendingBatches)?;
+        Ok(batches.into_iter().map(CleanPendingBatch::from).collect())
+    }
+
+    pub fn read_stats(&self) -> Result<CleanStats, CleanFailure> {
+        Ok(self.engine.dispatch(ReadStats)?.into())
     }
 
     #[frb(sync)]

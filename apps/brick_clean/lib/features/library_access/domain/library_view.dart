@@ -9,5 +9,6 @@ abstract class LibraryView with _$LibraryView {
   const factory({
     required LibraryAccess access,
     required LibraryStatus status,
+    @Default(0) int pendingCommits,
   }) = _LibraryView;
 }

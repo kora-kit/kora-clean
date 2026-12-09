@@ -1,0 +1,638 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'review_queue.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$ReviewQueue {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ReviewQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue()';
+}
+
+
+}
+
+/// @nodoc
+class $ReviewQueueCopyWith<$Res>  {
+$ReviewQueueCopyWith(ReviewQueue _, $Res Function(ReviewQueue) __);
+}
+
+
+/// Adds pattern-matching-related methods to [ReviewQueue].
+extension ReviewQueuePatterns on ReviewQueue {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NewestQueue value)?  newest,TResult Function( OldestQueue value)?  oldest,TResult Function( LargestQueue value)?  largest,TResult Function( MonthQueue value)?  month,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case NewestQueue() when newest != null:
+return newest(_that);case OldestQueue() when oldest != null:
+return oldest(_that);case LargestQueue() when largest != null:
+return largest(_that);case MonthQueue() when month != null:
+return month(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NewestQueue value)  newest,required TResult Function( OldestQueue value)  oldest,required TResult Function( LargestQueue value)  largest,required TResult Function( MonthQueue value)  month,}){
+final _that = this;
+switch (_that) {
+case NewestQueue():
+return newest(_that);case OldestQueue():
+return oldest(_that);case LargestQueue():
+return largest(_that);case MonthQueue():
+return month(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NewestQueue value)?  newest,TResult? Function( OldestQueue value)?  oldest,TResult? Function( LargestQueue value)?  largest,TResult? Function( MonthQueue value)?  month,}){
+final _that = this;
+switch (_that) {
+case NewestQueue() when newest != null:
+return newest(_that);case OldestQueue() when oldest != null:
+return oldest(_that);case LargestQueue() when largest != null:
+return largest(_that);case MonthQueue() when month != null:
+return month(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  newest,TResult Function()?  oldest,TResult Function()?  largest,TResult Function( int year,  int month)?  month,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case NewestQueue() when newest != null:
+return newest();case OldestQueue() when oldest != null:
+return oldest();case LargestQueue() when largest != null:
+return largest();case MonthQueue() when month != null:
+return month(_that.year,_that.month);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  newest,required TResult Function()  oldest,required TResult Function()  largest,required TResult Function( int year,  int month)  month,}) {final _that = this;
+switch (_that) {
+case NewestQueue():
+return newest();case OldestQueue():
+return oldest();case LargestQueue():
+return largest();case MonthQueue():
+return month(_that.year,_that.month);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  newest,TResult? Function()?  oldest,TResult? Function()?  largest,TResult? Function( int year,  int month)?  month,}) {final _that = this;
+switch (_that) {
+case NewestQueue() when newest != null:
+return newest();case OldestQueue() when oldest != null:
+return oldest();case LargestQueue() when largest != null:
+return largest();case MonthQueue() when month != null:
+return month(_that.year,_that.month);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class NewestQueue implements ReviewQueue {
+  const NewestQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is NewestQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.newest()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class OldestQueue implements ReviewQueue {
+  const OldestQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is OldestQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.oldest()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class LargestQueue implements ReviewQueue {
+  const LargestQueue();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LargestQueue);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ReviewQueue.largest()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class MonthQueue implements ReviewQueue {
+  const MonthQueue({required this.year, required this.month});
+  
+
+ final  int year;
+ final  int month;
+
+/// Create a copy of ReviewQueue
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MonthQueueCopyWith<MonthQueue> get copyWith => _$MonthQueueCopyWithImpl<MonthQueue>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MonthQueue&&(identical(other.year, year) || other.year == year)&&(identical(other.month, month) || other.month == month));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,year,month);
+}
+
+@override
+String toString() {
+    return 'ReviewQueue.month(year: $year, month: $month)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MonthQueueCopyWith<$Res> implements $ReviewQueueCopyWith<$Res> {
+  factory $MonthQueueCopyWith(MonthQueue value, $Res Function(MonthQueue) _then) = _$MonthQueueCopyWithImpl;
+@useResult
+$Res call({
+ int year, int month
+});
+
+
+
+
+}
+/// @nodoc
+class _$MonthQueueCopyWithImpl<$Res>
+    implements $MonthQueueCopyWith<$Res> {
+  _$MonthQueueCopyWithImpl(this._self, this._then);
+
+  final MonthQueue _self;
+  final $Res Function(MonthQueue) _then;
+
+/// Create a copy of ReviewQueue
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? year = null,Object? month = null,}) {
+  return _then(MonthQueue(
+year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
+as int,month: null == month ? _self.month : month // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$ReviewTarget {
+
+ ReviewQueue get queue; MediaFilter get filter;
+/// Create a copy of ReviewTarget
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ReviewTargetCopyWith<ReviewTarget> get copyWith => _$ReviewTargetCopyWithImpl<ReviewTarget>(this as ReviewTarget, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ReviewTarget;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReviewTarget&&(identical(other.queue, _this.queue) || other.queue == _this.queue)&&(identical(other.filter, _this.filter) || other.filter == _this.filter));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ReviewTarget;
+  return Object.hash(runtimeType,_this.queue,_this.filter);
+}
+
+@override
+String toString() {
+  final _this = this as ReviewTarget;
+  return 'ReviewTarget(queue: ${_this.queue}, filter: ${_this.filter})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ReviewTargetCopyWith<$Res>  {
+  factory $ReviewTargetCopyWith(ReviewTarget value, $Res Function(ReviewTarget) _then) = _$ReviewTargetCopyWithImpl;
+@useResult
+$Res call({
+ ReviewQueue queue, MediaFilter filter
+});
+
+
+$ReviewQueueCopyWith<$Res> get queue;
+
+}
+/// @nodoc
+class _$ReviewTargetCopyWithImpl<$Res>
+    implements $ReviewTargetCopyWith<$Res> {
+  _$ReviewTargetCopyWithImpl(this._self, this._then);
+
+  final ReviewTarget _self;
+  final $Res Function(ReviewTarget) _then;
+
+/// Create a copy of ReviewTarget
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? queue = null,Object? filter = null,}) {
+  return _then(ReviewTarget(
+queue: null == queue ? _self.queue : queue // ignore: cast_nullable_to_non_nullable
+as ReviewQueue,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
+as MediaFilter,
+  ));
+}
+/// Create a copy of ReviewTarget
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ReviewQueueCopyWith<$Res> get queue {
+  
+  return $ReviewQueueCopyWith<$Res>(_self.queue, (value) {
+    return _then(_self.copyWith(queue: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [ReviewTarget].
+extension ReviewTargetPatterns on ReviewTarget {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ReviewTarget value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ReviewTarget() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ReviewTarget value)  $default,){
+final _that = this;
+switch (_that) {
+case _ReviewTarget():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ReviewTarget value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ReviewTarget() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ReviewQueue queue,  MediaFilter filter)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ReviewTarget() when $default != null:
+return $default(_that.queue,_that.filter);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ReviewQueue queue,  MediaFilter filter)  $default,) {final _that = this;
+switch (_that) {
+case _ReviewTarget():
+return $default(_that.queue,_that.filter);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ReviewQueue queue,  MediaFilter filter)?  $default,) {final _that = this;
+switch (_that) {
+case _ReviewTarget() when $default != null:
+return $default(_that.queue,_that.filter);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _ReviewTarget implements ReviewTarget {
+  const _ReviewTarget({required this.queue, required this.filter});
+  
+
+@override final  ReviewQueue queue;
+@override final  MediaFilter filter;
+
+/// Create a copy of ReviewTarget
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ReviewTargetCopyWith<_ReviewTarget> get copyWith => __$ReviewTargetCopyWithImpl<_ReviewTarget>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReviewTarget&&(identical(other.queue, queue) || other.queue == queue)&&(identical(other.filter, filter) || other.filter == filter));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,queue,filter);
+}
+
+@override
+String toString() {
+    return 'ReviewTarget(queue: $queue, filter: $filter)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ReviewTargetCopyWith<$Res> implements $ReviewTargetCopyWith<$Res> {
+  factory _$ReviewTargetCopyWith(_ReviewTarget value, $Res Function(_ReviewTarget) _then) = __$ReviewTargetCopyWithImpl;
+@override @useResult
+$Res call({
+ ReviewQueue queue, MediaFilter filter
+});
+
+
+@override $ReviewQueueCopyWith<$Res> get queue;
+
+}
+/// @nodoc
+class __$ReviewTargetCopyWithImpl<$Res>
+    implements _$ReviewTargetCopyWith<$Res> {
+  __$ReviewTargetCopyWithImpl(this._self, this._then);
+
+  final _ReviewTarget _self;
+  final $Res Function(_ReviewTarget) _then;
+
+/// Create a copy of ReviewTarget
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? queue = null,Object? filter = null,}) {
+  return _then(_ReviewTarget(
+queue: null == queue ? _self.queue : queue // ignore: cast_nullable_to_non_nullable
+as ReviewQueue,filter: null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
+as MediaFilter,
+  ));
+}
+
+/// Create a copy of ReviewTarget
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ReviewQueueCopyWith<$Res> get queue {
+  
+  return $ReviewQueueCopyWith<$Res>(_self.queue, (value) {
+    return _then(_self.copyWith(queue: value));
+  });
+}
+}
+
+// dart format on
