@@ -1,6 +1,6 @@
-# Brick Clean — library access
+# Kora Clean — library access
 
-Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Companion to `brick-clean-mvp.md`, which defines the relations R1 to R17 referenced here. Extended on 2026-12-09 with the favourite flag and album reading that the owner-approved feature-audit additions need (Decision 3). Behaviour only; written from platform developer documentation and store policy pages listed under Sources. No other app was operated or inspected.
+Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Companion to `kora-clean-mvp.md`, which defines the relations R1 to R17 referenced here. Extended on 2026-12-09 with the favourite flag and album reading that the owner-approved feature-audit additions need (Decision 3). Behaviour only; written from platform developer documentation and store policy pages listed under Sources. No other app was operated or inspected.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -88,7 +88,7 @@ For each item the platform adapter reads, without downloading anything:
 4. A sync reports items added, changed and now unavailable. "Changed" means any field in B2 differs from the stored value.
 5. A sync MUST NOT change any decision. A changed item keeps its decision; if its byte size changed and it is in the tray, the tray size uses the new size.
 6. Sync runs when access is first granted, on return to the foreground, after a selection change, and when the platform reports a library change while the app is open. It never runs in the background.
-7. Memory used by a sync MUST NOT grow with library size beyond the stored records themselves: pages are applied and released one at a time (acceptance check "Scale" in `brick-clean-mvp.md`).
+7. Memory used by a sync MUST NOT grow with library size beyond the stored records themselves: pages are applied and released one at a time (acceptance check "Scale" in `kora-clean-mvp.md`).
 
 ### B4. Items that vanish or lose access
 
@@ -125,7 +125,7 @@ An item is unavailable when a completed sync did not see it, when the platform r
 
 ## 6. Data (proposal, human-locked)
 
-The asset record in `brick-clean-mvp.md` section 7 holds availability and the last sync generation that saw the item. The access state itself is not stored in the database; it is read from the platform each time (B1.1).
+The asset record in `kora-clean-mvp.md` section 7 holds availability and the last sync generation that saw the item. The access state itself is not stored in the database; it is read from the platform each time (B1.1).
 
 ## 7. Acceptance checks
 

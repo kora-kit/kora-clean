@@ -1,6 +1,6 @@
-# Brick Clean — review and commit
+# Kora Clean — review and commit
 
-Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Extended the same day with the owner-approved feature-audit additions (Decisions 4 to 9). Companion to `brick-clean-mvp.md`, which defines the relations R1 to R17 referenced here. Behaviour only; written from platform developer documentation listed under Sources, and for the additions also from the owner-approved feature audit of public store listings, help pages and reviews. No other app was operated or inspected, and no app is named.
+Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Extended the same day with the owner-approved feature-audit additions (Decisions 4 to 9). Companion to `kora-clean-mvp.md`, which defines the relations R1 to R17 referenced here. Behaviour only; written from platform developer documentation listed under Sources, and for the additions also from the owner-approved feature audit of public store listings, help pages and reviews. No other app was operated or inspected, and no app is named.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -90,7 +90,7 @@ Out of scope: how suggestion lists are built (`easy-wins.md`), access states (`l
 1. Preparing a batch takes the tray as it is now and freezes it: every item in it is locked until the batch is settled.
 2. A batch contains only items whose current decision is remove (R1). An empty tray returns "empty tray".
 3. Only one batch per session may be pending. Preparing another returns "batch already pending".
-4. Every supported platform version offers a system trash request (`brick-clean-mvp.md` B1.2).
+4. Every supported platform version offers a system trash request (`kora-clean-mvp.md` B1.2).
 5. Preparing changes nothing in the library (R2). Only after prepare returns does the app hand the batch's ids to the system.
 6. If the platform limits how many items one system request may hold, the app splits the batch into consecutive requests of at most that many items, each with its own system confirmation, and settles the batch once all have returned. The user is told how many confirmations to expect before the first one.
 7. Batch size: before committing, the user MAY choose a batch size n instead of the whole tray. The batch then holds the first n tray items in tray order (oldest decision first); the other tray items keep their remove decisions, stay in the tray and stay unlocked (R14). The screen shows the count and known size of the chosen batch and of what stays behind. A size of zero or below is refused as invalid; a size above the tray count takes the whole tray. The app SHOULD offer a few round sizes and the whole tray, and MUST NOT preselect more than the whole tray.
@@ -143,7 +143,7 @@ After the system returns, the platform adapter reports which of the batch's ids 
 
 1. The widget shows the current month, how many items captured in it are left to review, and how many were reviewed this month, plus the current streak. Opening it opens the current month's queue.
 2. The figures come from `clean.widget.snapshot` and are written for the widget when the app leaves the foreground and after each settled batch. The widget never reads the encrypted store and never shows previews.
-3. The snapshot holds those four figures only: no asset id, preview, file name or album name (R17). It is written to the platform's widget-shared storage, the one narrow exception to rule 34 (`brick-clean-mvp.md` Decision 19). The app MUST NOT write anything else there.
+3. The snapshot holds those four figures only: no asset id, preview, file name or album name (R17). It is written to the platform's widget-shared storage, the one narrow exception to rule 34 (`kora-clean-mvp.md` Decision 19). The app MUST NOT write anything else there.
 4. When the snapshot is older than the current month, the widget shows a neutral "open the app to update" state rather than stale figures.
 5. The widget is free and works under every access state; under none, denied or restricted it shows the neutral state.
 6. Android ships the widget in M6. The iOS widget is deferred until app signing and an app group shared between the app and the widget are set up; until then the app writes no iOS snapshot.
@@ -187,7 +187,7 @@ Two conversions write a new item and send the original to the system trash. Both
 
 ## 6. Data (proposal, human-locked)
 
-Session, decision, batch and batch item, as listed in `brick-clean-mvp.md` section 7, with the additions listed there: album id and this-day date on the session, action id on the decision, requested size on the batch, and the conversion record. A decision row is never deleted while its session is open; undo marks the reversed decision as superseded rather than deleting it, so history and export stay complete. Grid selections, streaks and widget figures are not stored.
+Session, decision, batch and batch item, as listed in `kora-clean-mvp.md` section 7, with the additions listed there: album id and this-day date on the session, action id on the decision, requested size on the batch, and the conversion record. A decision row is never deleted while its session is open; undo marks the reversed decision as superseded rather than deleting it, so history and export stay complete. Grid selections, streaks and widget figures are not stored.
 
 ## 7. Acceptance checks
 
@@ -224,8 +224,8 @@ The owner approved the feature-audit additions on 2026-12-09:
 5. Grid selection with drag, one undo step per bulk action, at most 1,000 items (B9).
 6. Batch size chosen before commit (B5.7).
 7. Streaks without notifications or pressure (B10).
-8. A home-screen widget fed by a counts-only snapshot (B11); where the snapshot is kept is `brick-clean-mvp.md` Open questions 1.
-9. Video compression and paired still to still in M7, free (`brick-clean-mvp.md` Decision 18), using only the system encoder, through the same confirmation (B12). The 20% minimum gain in B12.1 is our own default and MAY be tuned.
+8. A home-screen widget fed by a counts-only snapshot (B11); where the snapshot is kept is `kora-clean-mvp.md` Open questions 1.
+9. Video compression and paired still to still in M7, free (`kora-clean-mvp.md` Decision 18), using only the system encoder, through the same confirmation (B12). The 20% minimum gain in B12.1 is our own default and MAY be tuned.
 
 ## 9. Sources
 

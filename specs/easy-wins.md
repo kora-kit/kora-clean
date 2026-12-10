@@ -1,6 +1,6 @@
-# Brick Clean — easy wins
+# Kora Clean — easy wins
 
-Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Extended the same day with the owner-approved feature-audit additions (Decisions 5 to 10). Companion to `brick-clean-mvp.md`, which defines the relations R1 to R17 referenced here. Behaviour only; written from platform developer documentation, a format specification and published papers listed under Sources, and for the additions also from the owner-approved feature audit of public store listings, help pages and reviews. No other app was operated or inspected, no app is named, and no algorithm was taken from another implementation.
+Status: approved by the owner on 2026-12-09, with every recommended answer accepted (see Decisions). Extended the same day with the owner-approved feature-audit additions (Decisions 5 to 10). Companion to `kora-clean-mvp.md`, which defines the relations R1 to R17 referenced here. Behaviour only; written from platform developer documentation, a format specification and published papers listed under Sources, and for the additions also from the owner-approved feature audit of public store listings, help pages and reviews. No other app was operated or inspected, no app is named, and no algorithm was taken from another implementation.
 
 MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -17,7 +17,7 @@ Out of scope: recognising faces, people, objects, text or scenes; judging aesthe
 3. A group suggestion always keeps at least one member (R6).
 4. Work happens on the device, in the app's own process, while the app is open. Scans can be cancelled and resume without redoing finished items (R11).
 5. Inputs are system-decoded previews of at most 256 pixels on the longer side (for videos, previews of single frames) and, for identical copies only, the bytes of originals that are on the device. Full originals are never decoded by the app.
-6. Every list and the burst picker are free. `clean.scan.start` and `clean.group.list` never return "locked" (R16, `brick-clean-mvp.md` B2).
+6. Every list and the burst picker are free. `clean.scan.start` and `clean.group.list` never return "locked" (R16, `kora-clean-mvp.md` B2).
 7. What the user protects, and what the system marks favourite, is never suggested remove (R12, B10).
 
 ## 3. Workflows
@@ -78,7 +78,7 @@ Out of scope: recognising faces, people, objects, text or scenes; judging aesthe
 1. An item is a screen capture when the platform marks it as a still screen capture; screen recordings are not included and appear in the large-videos list when large enough. On iOS the platform marks screenshot photos. On Android, where no such mark exists, an item is a screen capture when it sits in the platform's standard screenshots folder; this test reads the folder name only for the test and never stores it.
 2. The list is ordered oldest first. It is a single-item list reviewed in the deck; nothing is pre-marked.
 3. The list does not need a scan; it is computed from metadata.
-4. Screen recordings MAY form their own list, ordered largest first, only on a platform whose public reference documents a mark for them, read without the file name. Neither platform documents one today (`brick-clean-mvp.md` Decision 20), so the list is not offered and recordings stay in the large-videos list.
+4. Screen recordings MAY form their own list, ordered largest first, only on a platform whose public reference documents a mark for them, read without the file name. Neither platform documents one today (`kora-clean-mvp.md` Decision 20), so the list is not offered and recordings stay in the large-videos list.
 
 ### B6. Soft shots
 
@@ -166,7 +166,7 @@ A compound item is one thing in the user's eyes but several resources in the lib
 
 ## 6. Data (proposal, human-locked)
 
-Fingerprint, group, group member and scan, as listed in `brick-clean-mvp.md` section 7, and the protect mark and favourite flag added there. Fingerprints are keyed by asset, kind and version, so a restart or cancel never loses or duplicates work; look-alike videos add one fingerprint kind per sample position. Burst frames opened in the picker are asset records of kind "burst frame" that name their burst (B7.7), so they can be decided and batched like any item without clashing with the burst's own id (proposal, human-locked). No preview pixels are stored.
+Fingerprint, group, group member and scan, as listed in `kora-clean-mvp.md` section 7, and the protect mark and favourite flag added there. Fingerprints are keyed by asset, kind and version, so a restart or cancel never loses or duplicates work; look-alike videos add one fingerprint kind per sample position. Burst frames opened in the picker are asset records of kind "burst frame" that name their burst (B7.7), so they can be decided and batched like any item without clashing with the burst's own id (proposal, human-locked). No preview pixels are stored.
 
 ## 7. Acceptance checks
 
@@ -197,7 +197,7 @@ The owner accepted the recommended answers on 2026-12-09.
 1. Defaults: look-alike window 120 seconds, distance at most 10 of 64 bits, series limit 50, large video 100 MB or more, soft shots as in B6.1.
 2. Screen recordings are not in the screen-capture list (B5.1).
 3. A burst is one decision (B7.3).
-4. Identical copies are offered on both platforms. On iOS the adapter streams the bytes as in B3.3, or uses a private temporary copy deleted right after hashing (`brick-clean-mvp.md` Decisions 3).
+4. Identical copies are offered on both platforms. On iOS the adapter streams the bytes as in B3.3, or uses a private temporary copy deleted right after hashing (`kora-clean-mvp.md` Decisions 3).
 
 The owner approved the feature-audit additions on 2026-12-09:
 
@@ -207,7 +207,7 @@ The owner approved the feature-audit additions on 2026-12-09:
 8. Look-alike videos from three sample frames (B11), replacing the MVP's "videos are not grouped".
 9. A best-shot label on the kept member, and a burst picker; the burst remains one decision everywhere else (B4.4, B7.3, B7.6).
 10. Screen recordings get a list only where a platform documents their mark (B5.4).
-11. Every list and the burst picker are free; the paid tier is deferred (owner, 2026-12-09; `brick-clean-mvp.md` Decision 18).
+11. Every list and the burst picker are free; the paid tier is deferred (owner, 2026-12-09; `kora-clean-mvp.md` Decision 18).
 12. Burst picker moves to M7 and iOS only, through a native adapter; the representative is always kept (B7.6). Frame storage is superseded by Decision 14. Decided by the observer from Apple's PhotoKit reference when the cross-platform photo plugin turned out to have no burst support.
 13. Look-alike videos compare all three sample frames, never a single poster frame; iOS needs a native adapter and its videos stay "not yet scanned" until M7 (B11.5, B11.6).
 14. Burst frames are asset records of kind "burst frame" that name their burst, for non-representative frames only, outside sync and every queue (B7.7). This replaces the separate frame records of Decision 12, at the implementer's proposal, with the same behaviour.

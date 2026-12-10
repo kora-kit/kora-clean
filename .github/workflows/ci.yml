@@ -11,35 +11,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: brick-clean
+          path: kora-clean
       - uses: actions/checkout@v4
         with:
-          repository: Puvistyne-tech/brick-core
-          path: brick-core
+          repository: Puvistyne-tech/kora-core
+          path: kora-core
       - uses: actions/checkout@v4
         with:
-          repository: Puvistyne-tech/brick-ui
-          path: brick-ui
+          repository: Puvistyne-tech/kora-ui
+          path: kora-ui
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           flutter-version: 3.50.0
       - name: Rust
-        working-directory: brick-clean
+        working-directory: kora-clean
         run: |
           cargo fmt --all --check
           cargo clippy --workspace --all-targets --locked -- -D warnings
           cargo test --workspace --locked
-          cargo build -p brick_clean_domain --locked
+          cargo build -p kora_clean_domain --locked
       - name: Bindings are up to date
-        working-directory: brick-clean/apps/brick_clean
+        working-directory: kora-clean/apps/kora_clean
         run: |
           cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
           flutter pub get --enforce-lockfile
           flutter_rust_bridge_codegen generate
           git diff --exit-code
       - name: Flutter
-        working-directory: brick-clean/apps/brick_clean
+        working-directory: kora-clean/apps/kora_clean
         run: |
           dart format --set-exit-if-changed lib test test_bridge
           flutter analyze --fatal-infos
@@ -50,11 +50,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: brick-clean
+          path: kora-clean
       - uses: actions/checkout@v4
         with:
-          repository: Puvistyne-tech/brick-core
-          path: brick-core
+          repository: Puvistyne-tech/kora-core
+          path: kora-core
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
-          manifest-path: brick-clean/Cargo.toml
+          manifest-path: kora-clean/Cargo.toml

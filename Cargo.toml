@@ -1,17 +1,17 @@
 [workspace]
 resolver = "3"
-members = ["crates/brick-clean-domain"]
+members = ["crates/kora-clean-domain"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/Puvistyne-tech/brick-clean"
+repository = "https://github.com/Puvistyne-tech/kora-clean"
 rust-version = "1.88"
 publish = false
 
 [workspace.dependencies]
-brick-engine = { path = "../brick-core/crates/brick-engine" }
+kora-engine = { path = "../kora-core/crates/kora-engine" }
 flutter_rust_bridge = "=2.13.0"
 uuid = { version = "1", features = ["v7"] }
 sha2 = "0.11"
