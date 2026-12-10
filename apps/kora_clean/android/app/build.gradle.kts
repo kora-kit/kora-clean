@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "app.korakit.clean"
+    namespace = "app.kora.clean"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "app.korakit.clean"
+        applicationId = "app.kora.clean"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 30

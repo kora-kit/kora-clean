@@ -9,9 +9,9 @@ public final class KoraCleanMediaPlugin: NSObject, FlutterPlugin, FlutterStreamH
 
     public static func register(with registrar: FlutterPluginRegistrar) {
         let instance = KoraCleanMediaPlugin()
-        let channel = FlutterMethodChannel(name: "app.korakit.clean_media", binaryMessenger: registrar.messenger())
+        let channel = FlutterMethodChannel(name: "app.kora.clean_media", binaryMessenger: registrar.messenger())
         registrar.addMethodCallDelegate(instance, channel: channel)
-        let events = FlutterEventChannel(name: "app.korakit.clean_media/progress", binaryMessenger: registrar.messenger())
+        let events = FlutterEventChannel(name: "app.kora.clean_media/progress", binaryMessenger: registrar.messenger())
         events.setStreamHandler(instance)
     }
 

@@ -18,7 +18,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: app.korakit.clean_media
+        package: app.kora.clean_media
         pluginClass: KoraCleanMediaPlugin
       ios:
         pluginClass: KoraCleanMediaPlugin

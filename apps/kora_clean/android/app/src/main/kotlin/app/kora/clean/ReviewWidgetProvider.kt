@@ -1,4 +1,4 @@
-package app.korakit.clean
+package app.kora.clean
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager

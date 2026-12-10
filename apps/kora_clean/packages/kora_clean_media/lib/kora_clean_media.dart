@@ -26,8 +26,8 @@ final class NativeBurstFrame {
 final class KoraCleanMedia {
   const new();
 
-  static const _channel = MethodChannel('app.korakit.clean_media');
-  static const _progress = EventChannel('app.korakit.clean_media/progress');
+  static const _channel = MethodChannel('app.kora.clean_media');
+  static const _progress = EventChannel('app.kora.clean_media/progress');
 
   Future<Uint8List?> videoFrame(
     String platformId, {

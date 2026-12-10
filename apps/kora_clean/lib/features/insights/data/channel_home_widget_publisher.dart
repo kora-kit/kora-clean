@@ -7,7 +7,7 @@ import 'package:kora_clean/features/insights/domain/insights.dart';
 class ChannelHomeWidgetPublisher implements HomeWidgetPublisher {
   const new();
 
-  static const _channel = MethodChannel('app.korakit.clean/home_widget');
+  static const _channel = MethodChannel('app.kora.clean/home_widget');
 
   @override
   Future<void> publish(WidgetFigures? figures) async {

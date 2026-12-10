@@ -1,4 +1,4 @@
-package app.korakit.clean
+package app.kora.clean
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine

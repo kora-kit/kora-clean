@@ -1,4 +1,4 @@
-group = "app.korakit.clean_media"
+group = "app.kora.clean_media"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -26,7 +26,7 @@ plugins {
 }
 
 android {
-    namespace = "app.korakit.clean_media"
+    namespace = "app.kora.clean_media"
 
     compileSdk = 36
 

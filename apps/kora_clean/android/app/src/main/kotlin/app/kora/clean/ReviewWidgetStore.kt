@@ -1,4 +1,4 @@
-package app.korakit.clean
+package app.kora.clean
 
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -13,7 +13,7 @@ data class ReviewWidgetFigures(
 )
 
 object ReviewWidgetStore {
-    const val CHANNEL = "app.korakit.clean/home_widget"
+    const val CHANNEL = "app.kora.clean/home_widget"
     private const val PREFERENCES = "kora_clean_widget"
     private val KEYS = listOf("year", "month", "left", "reviewed", "streak")
 

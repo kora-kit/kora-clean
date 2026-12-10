@@ -1,4 +1,4 @@
-package app.korakit.clean_media
+package app.kora.clean_media
 
 import android.content.Context
 import android.os.Handler
@@ -22,9 +22,9 @@ class KoraCleanMediaPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Eve
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
-        channel = MethodChannel(binding.binaryMessenger, "app.korakit.clean_media")
+        channel = MethodChannel(binding.binaryMessenger, "app.kora.clean_media")
         channel.setMethodCallHandler(this)
-        events = EventChannel(binding.binaryMessenger, "app.korakit.clean_media/progress")
+        events = EventChannel(binding.binaryMessenger, "app.kora.clean_media/progress")
         events.setStreamHandler(this)
     }
 

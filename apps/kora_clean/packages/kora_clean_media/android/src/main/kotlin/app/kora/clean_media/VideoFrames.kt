@@ -1,4 +1,4 @@
-package app.korakit.clean_media
+package app.kora.clean_media
 
 import android.content.ContentUris
 import android.content.Context
