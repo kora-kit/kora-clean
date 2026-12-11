@@ -9,3 +9,4 @@ Third-party assets and bundled code in this repository, each with its author, so
 | SQLCipher with SQLite and LibTomCrypt, compiled in through `kora-core` | Zetetic LLC; the SQLite authors; the LibTomCrypt authors | [sqlcipher-src 420.0.0](https://crates.io/crates/sqlcipher-src), used unmodified | BSD-3-Clause; public domain (SQLite blessing); public domain or WTFPL |
 | OpenSSL, compiled in through `openssl-src` | The OpenSSL Project | [openssl-src](https://crates.io/crates/openssl-src), used unmodified | Apache-2.0 |
 | Material Icons glyphs referenced through `Icons.*` | Google | Bundled with the Flutter SDK and `material_ui` | Apache-2.0 |
+| App icon (`apps/kora_clean/assets/launcher/`, generated `android/app/src/main/res/` and `ios/Runner/Assets.xcassets/AppIcon.appiconset/` icons) | The Kora authors | Drawn by the owner, generated with `dart run flutter_launcher_icons` | MIT OR Apache-2.0 |
